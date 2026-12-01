@@ -7,6 +7,10 @@ import 'features/auth/presentation/cubit/auth_cubit.dart';
 
 import 'package:flutter/material.dart';
 
+import 'features/auth/domain/repositories/auth_repository.dart';
+import 'features/auth/presentation/cubit/password_recovery_cubit.dart';
+import 'features/auth/presentation/pages/forgot_password_screen.dart';
+
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -30,6 +34,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isAuthLoading =
+        context.watch<AuthCubit>().state.status == AuthStatus.loading;
     return BlocListener<AuthCubit, AuthState>(
       listener: (context, state) {
         if (state.status == AuthStatus.failure) {
@@ -222,7 +228,48 @@ class _LoginScreenState extends State<LoginScreen> {
                                           ),
                                         ),
                                       ),
+                                      Align(
+                                        alignment:
+                                            AlignmentDirectional.centerEnd,
+                                        child: TextButton(
+                                          onPressed: isAuthLoading
+                                              ? null
+                                              : () {
+                                                  FocusScope.of(context)
+                                                      .unfocus();
 
+                                                  final repository = context
+                                                      .read<AuthRepository>();
+
+                                                  final username =
+                                                      _usernameController.text
+                                                          .trim();
+
+                                                  Navigator.of(context).push(
+                                                    MaterialPageRoute<void>(
+                                                      builder: (_) => BlocProvider(
+                                                        create: (_) =>
+                                                            PasswordRecoveryCubit(
+                                                              repository,
+                                                            ),
+                                                        child:
+                                                            ForgotPasswordScreen(
+                                                              initialUsername:
+                                                                  username,
+                                                            ),
+                                                      ),
+                                                    ),
+                                                  );
+                                                },
+                                          child: const Text(
+                                            'نسيت كلمة المرور؟',
+                                            style: TextStyle(
+                                              color: Color(0xFF795735),
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
                                       const SizedBox(height: 16),
                                       SizedBox(
                                         width: double.infinity,
@@ -318,74 +365,81 @@ class _LoginScreenState extends State<LoginScreen> {
 
                                       const SizedBox(height: 8),
                                       OutlinedButton(
-                                        onPressed: () {
-                                          Navigator.pushReplacement(
-                                            context,
-                                            PageRouteBuilder<void>(
-                                              transitionDuration:
-                                                  const Duration(
-                                                    milliseconds: 950,
-                                                  ),
-                                              reverseTransitionDuration:
-                                                  const Duration(
-                                                    milliseconds: 400,
-                                                  ),
-                                              pageBuilder:
-                                                  (
-                                                    context,
-                                                    animation,
-                                                    secondaryAnimation,
-                                                  ) {
-                                                    return const MainNavigationScreen(
-                                                      role: UserRole.visitor,
-                                                    );
-                                                  },
-                                              transitionsBuilder:
-                                                  (
-                                                    context,
-                                                    animation,
-                                                    secondaryAnimation,
-                                                    child,
-                                                  ) {
-                                                    final fadeAnimation =
-                                                        CurvedAnimation(
-                                                          parent: animation,
-                                                          curve: const Interval(
-                                                            0.0,
-                                                            0.85,
-                                                            curve: Curves
-                                                                .easeInOut,
-                                                          ),
-                                                        );
+                                        onPressed: isAuthLoading
+                                            ? null
+                                            : () {
+                                                Navigator.pushReplacement(
+                                                  context,
+                                                  PageRouteBuilder<void>(
+                                                    transitionDuration:
+                                                        const Duration(
+                                                          milliseconds: 950,
+                                                        ),
+                                                    reverseTransitionDuration:
+                                                        const Duration(
+                                                          milliseconds: 400,
+                                                        ),
+                                                    pageBuilder:
+                                                        (
+                                                          context,
+                                                          animation,
+                                                          secondaryAnimation,
+                                                        ) {
+                                                          return const MainNavigationScreen(
+                                                            role: UserRole
+                                                                .visitor,
+                                                          );
+                                                        },
+                                                    transitionsBuilder:
+                                                        (
+                                                          context,
+                                                          animation,
+                                                          secondaryAnimation,
+                                                          child,
+                                                        ) {
+                                                          final fadeAnimation =
+                                                              CurvedAnimation(
+                                                                parent:
+                                                                    animation,
+                                                                curve: const Interval(
+                                                                  0.0,
+                                                                  0.85,
+                                                                  curve: Curves
+                                                                      .easeInOut,
+                                                                ),
+                                                              );
 
-                                                    final slideAnimation =
-                                                        CurvedAnimation(
-                                                          parent: animation,
-                                                          curve: Curves
-                                                              .easeOutCubic,
-                                                        );
+                                                          final slideAnimation =
+                                                              CurvedAnimation(
+                                                                parent:
+                                                                    animation,
+                                                                curve: Curves
+                                                                    .easeOutCubic,
+                                                              );
 
-                                                    return FadeTransition(
-                                                      opacity: fadeAnimation,
-                                                      child: SlideTransition(
-                                                        position:
-                                                            Tween<Offset>(
-                                                              begin:
-                                                                  const Offset(
-                                                                    0,
-                                                                    0.10,
+                                                          return FadeTransition(
+                                                            opacity:
+                                                                fadeAnimation,
+                                                            child: SlideTransition(
+                                                              position:
+                                                                  Tween<Offset>(
+                                                                    begin:
+                                                                        const Offset(
+                                                                          0,
+                                                                          0.10,
+                                                                        ),
+                                                                    end: Offset
+                                                                        .zero,
+                                                                  ).animate(
+                                                                    slideAnimation,
                                                                   ),
-                                                              end: Offset.zero,
-                                                            ).animate(
-                                                              slideAnimation,
+                                                              child: child,
                                                             ),
-                                                        child: child,
-                                                      ),
-                                                    );
-                                                  },
-                                            ),
-                                          );
-                                        },
+                                                          );
+                                                        },
+                                                  ),
+                                                );
+                                              },
 
                                         style: OutlinedButton.styleFrom(
                                           foregroundColor: const Color(

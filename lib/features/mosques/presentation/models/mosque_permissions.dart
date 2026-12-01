@@ -4,8 +4,11 @@ class MosquePermissions {
   const MosquePermissions._();
 
   static bool canViewOperationalDetails(UserRole role) {
-    // التفاصيل التشغيلية غير متاحة حتى تحديد صلاحياتها من API.
-    return false;
+    return true;
+  }
+
+  static bool canViewNeedDetails(UserRole role) {
+    return role == UserRole.authenticatedUser;
   }
 
   static bool canViewMosque({
@@ -13,7 +16,6 @@ class MosquePermissions {
     required String mosqueId,
     String? assignedMosqueId,
   }) {
-    // قائمة المساجد المعتمدة متاحة للجميع.
     return true;
   }
 }

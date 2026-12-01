@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 
 import '../storage/token_storage.dart';
+import 'api_auth_mode.dart';
 import 'api_endpoints.dart';
 
 class ApiClient {
@@ -16,34 +17,137 @@ class ApiClient {
     );
 
     dio.interceptors.add(
-      InterceptorsWrapper(
-        onRequest: (options, handler) async {
-          try {
-            if (options.extra['requiresAuth'] == true) {
-              final token = await _tokenStorage.readToken();
-
-              if (token == null || token.trim().isEmpty) {
-                handler.reject(
-                  DioException(
-                    requestOptions: options,
-                    error: 'لا توجد جلسة دخول. سجّل الدخول أولًا.',
-                  ),
-                );
-                return;
-              }
-
-              options.headers['Authorization'] = 'Bearer $token';
-            }
-
-            handler.next(options);
-          } catch (error) {
-            handler.reject(DioException(requestOptions: options, error: error));
-          }
-        },
-      ),
+      InterceptorsWrapper(onRequest: _onRequest, onError: _onError),
     );
   }
 
   final TokenStorage _tokenStorage;
+
   late final Dio dio;
+
+  void Function()? onSessionExpired;
+
+  Future<void> _onRequest(
+    RequestOptions options,
+    RequestInterceptorHandler handler,
+  ) async {
+    try {
+      final authMode = _resolveAuthMode(options);
+
+      options.headers.removeWhere(
+        (key, _) => key.toLowerCase() == 'authorization',
+      );
+
+      if (authMode == ApiAuthMode.none) {
+        handler.next(options);
+        return;
+      }
+
+      if (!_isTrustedApiUri(options.uri)) {
+        handler.reject(
+          DioException(requestOptions: options, error: 'عنوان API غير موثوق.'),
+        );
+        return;
+      }
+
+      final token = (await _tokenStorage.readToken())?.trim();
+
+      final hasToken = token != null && token.isNotEmpty;
+
+      if (!hasToken && authMode == ApiAuthMode.required) {
+        handler.reject(
+          DioException(
+            requestOptions: options,
+            error: 'لا توجد جلسة دخول. سجّل الدخول أولًا.',
+          ),
+        );
+        return;
+      }
+
+      if (hasToken) {
+        options.headers['Authorization'] = 'Bearer $token';
+
+        options.followRedirects = false;
+      }
+
+      handler.next(options);
+    } catch (error) {
+      handler.reject(DioException(requestOptions: options, error: error));
+    }
+  }
+
+  Future<void> _onError(
+    DioException error,
+    ErrorInterceptorHandler handler,
+  ) async {
+    final options = error.requestOptions;
+
+    final authMode = _resolveAuthMode(options);
+
+    final shouldInvalidate =
+        error.response?.statusCode == 401 &&
+        authMode != ApiAuthMode.none &&
+        options.extra['handleSessionExpiry'] != false &&
+        _isTrustedApiUri(options.uri);
+
+    if (!shouldInvalidate) {
+      handler.next(error);
+      return;
+    }
+
+    final authorization = options.headers['Authorization'];
+
+    if (authorization is! String || !authorization.startsWith('Bearer ')) {
+      handler.next(error);
+      return;
+    }
+
+    final failedToken = authorization.substring('Bearer '.length).trim();
+
+    if (failedToken.isEmpty) {
+      handler.next(error);
+      return;
+    }
+
+    try {
+      await _tokenStorage.invalidateIfMatches(
+        failedToken,
+        onInvalidated: () {
+          onSessionExpired?.call();
+        },
+      );
+    } catch (_) {
+      // Preserve the original API error.
+      // TokenStorage blocks reuse if deletion fails.
+    }
+
+    handler.next(error);
+  }
+
+  bool _isTrustedApiUri(Uri uri) {
+    final base = Uri.parse(ApiEndpoints.baseUrl);
+
+    final basePath = base.path.endsWith('/') ? base.path : '${base.path}/';
+
+    return uri.scheme == 'https' &&
+        uri.scheme == base.scheme &&
+        uri.host == base.host &&
+        uri.port == base.port &&
+        uri.path.startsWith(basePath);
+  }
+
+  ApiAuthMode _resolveAuthMode(RequestOptions options) {
+    final mode = options.extra['authMode'];
+
+    if (mode is ApiAuthMode) {
+      return mode;
+    }
+
+    // Backward compatibility.
+    if (options.extra['requiresAuth'] == true) {
+      return ApiAuthMode.required;
+    }
+
+    return ApiAuthMode.none;
+  }
 }

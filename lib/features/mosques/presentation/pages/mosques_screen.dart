@@ -22,6 +22,9 @@ import '../widgets/mosques_list_skeleton.dart';
 import '../../data/repositories/mosque_needs_repository.dart';
 import '../cubit/mosque_needs/mosque_needs_cubit.dart';
 
+import '../../../auth/presentation/cubit/auth_cubit.dart';
+import '../models/mosque_permissions.dart';
+
 class MosquesScreen extends StatefulWidget {
   const MosquesScreen({
     super.key,
@@ -119,7 +122,6 @@ class _MosquesScreenState extends State<MosquesScreen> {
                 ],
               ),
             ),
-
             const SizedBox(height: 8),
 
             Row(
@@ -133,21 +135,26 @@ class _MosquesScreenState extends State<MosquesScreen> {
                     value: _sort,
                     isExpanded: true,
                     underline: const SizedBox.shrink(),
-                    items: const [
-                      DropdownMenuItem(value: 'newest', child: Text('الأحدث')),
-                      DropdownMenuItem(
+
+                    items: [
+                      const DropdownMenuItem(
+                        value: 'newest',
+                        child: Text('الأحدث'),
+                      ),
+                      const DropdownMenuItem(
                         value: 'name_asc',
                         child: Text('الاسم: أ - ي'),
                       ),
-                      DropdownMenuItem(
+                      const DropdownMenuItem(
                         value: 'name_desc',
                         child: Text('الاسم: ي - أ'),
                       ),
-                      DropdownMenuItem(
+                      const DropdownMenuItem(
                         value: 'most_needy',
                         child: Text('الأكثر احتياجًا'),
                       ),
                     ],
+
                     onChanged: (value) {
                       if (value != null) _changeSort(value);
                     },
@@ -221,6 +228,7 @@ class _MosquesScreenState extends State<MosquesScreen> {
                           serviceStatus: mosque.serviceStatus,
                           openNeedsCount: mosque.openNeedsCount,
                           mosqueType: mosque.mosqueType,
+                          showOperationalDetails: true,
 
                           onTap: () {
                             if (widget.selectionMode) {
@@ -228,6 +236,20 @@ class _MosquesScreenState extends State<MosquesScreen> {
                               return;
                             }
 
+                            final authState = context.read<AuthCubit>().state;
+
+                            final routeRole =
+                                widget.role == UserRole.authenticatedUser &&
+                                    authState.status ==
+                                        AuthStatus.authenticated &&
+                                    authState.user != null
+                                ? UserRole.authenticatedUser
+                                : UserRole.visitor;
+
+                            final canViewNeedDetails =
+                                MosquePermissions.canViewNeedDetails(routeRole);
+
+                            // Load public mosque details for all users.
                             Navigator.of(context).push(
                               MaterialPageRoute<void>(
                                 builder: (routeContext) => MultiBlocProvider(
@@ -239,14 +261,16 @@ class _MosquesScreenState extends State<MosquesScreen> {
                                         ),
                                       )..loadMosque(mosque.id),
                                     ),
-                                    BlocProvider<MosqueNeedsCubit>(
-                                      create: (_) => MosqueNeedsCubit(
-                                        MosqueNeedsRepository(
-                                          routeContext.read<ApiClient>(),
-                                        ),
-                                      )..loadNeeds(mosque.id),
-                                    ),
+                                    if (canViewNeedDetails)
+                                      BlocProvider<MosqueNeedsCubit>(
+                                        create: (_) => MosqueNeedsCubit(
+                                          MosqueNeedsRepository(
+                                            routeContext.read<ApiClient>(),
+                                          ),
+                                        )..loadNeeds(mosque.id),
+                                      ),
                                   ],
+
                                   child:
                                       BlocBuilder<
                                         MosqueDetailsCubit,
@@ -315,7 +339,7 @@ class _MosquesScreenState extends State<MosquesScreen> {
                                                   updatedMosque.neighborhood,
                                               locationUrl:
                                                   updatedMosque.locationUrl,
-                                              role: widget.role,
+                                              role: routeRole,
                                               mosque: updatedMosque,
                                             );
                                           }

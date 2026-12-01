@@ -20,22 +20,25 @@ import 'inventory_review_screen.dart';
 import '../../../requests/data/repositories/service_catalog_repository.dart';
 import '../../../requests/presentation/cubit/catalog/catalog_cubit.dart';
 import '../../../requests/presentation/cubit/catalog/catalog_state.dart';
+import '../../../auth/presentation/widgets/auth_guard.dart';
 
 class InventoryScreen extends StatelessWidget {
   const InventoryScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider(
-      providers: [
-        BlocProvider(create: (_) => InventoryCubit()),
-        BlocProvider(
-          create: (context) =>
-              CatalogCubit(ServiceCatalogRepository(context.read<ApiClient>()))
-                ..loadCatalog(),
-        ),
-      ],
-      child: const _InventoryContent(),
+    return AuthGuard(
+      builder: (context) => MultiBlocProvider(
+        providers: [
+          BlocProvider(create: (_) => InventoryCubit()),
+          BlocProvider(
+            create: (context) => CatalogCubit(
+              ServiceCatalogRepository(context.read<ApiClient>()),
+            )..loadCatalog(),
+          ),
+        ],
+        child: const _InventoryContent(),
+      ),
     );
   }
 }
@@ -101,10 +104,12 @@ class _InventoryContentState extends State<_InventoryContent> {
 
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => InventoryReviewScreen(
-          draft: draft,
-          mosqueName: _selectedMosque!.name,
-          entries: state.entries,
+        builder: (_) => AuthGuard(
+          builder: (_) => InventoryReviewScreen(
+            draft: draft,
+            mosqueName: _selectedMosque!.name,
+            entries: state.entries,
+          ),
         ),
       ),
     );

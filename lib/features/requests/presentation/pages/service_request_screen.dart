@@ -25,16 +25,20 @@ import '../../data/repositories/request_photo_repository.dart';
 import '../../data/repositories/request_repository.dart';
 import '../../data/services/request_submission_service.dart';
 
+import '../../../auth/presentation/widgets/auth_guard.dart';
+
 class ServiceRequestScreen extends StatelessWidget {
   const ServiceRequestScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) =>
-          CatalogCubit(ServiceCatalogRepository(context.read<ApiClient>()))
-            ..loadCatalog(),
-      child: const _ServiceRequestContent(),
+    return AuthGuard(
+      builder: (context) => BlocProvider(
+        create: (context) =>
+            CatalogCubit(ServiceCatalogRepository(context.read<ApiClient>()))
+              ..loadCatalog(),
+        child: const _ServiceRequestContent(),
+      ),
     );
   }
 }
@@ -142,32 +146,34 @@ class _ServiceRequestContentState extends State<_ServiceRequestContent> {
 
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => RequestReviewScreen(
-          draft: draft,
-          mosqueName: _selectedMosque!.name,
-          mosqueNeighborhood: _selectedMosque!.neighborhood,
-          categories: categories,
-          needPhotos: photos,
-          onConfirm: () async {
-            final requestId = await submissionService.submit(
-              draft: draft,
-              needPhotos: photos,
-            );
+        builder: (_) => AuthGuard(
+          builder: (reviewContext) => RequestReviewScreen(
+            draft: draft,
+            mosqueName: _selectedMosque!.name,
+            mosqueNeighborhood: _selectedMosque!.neighborhood,
+            categories: categories,
+            needPhotos: photos,
+            onConfirm: () async {
+              final requestId = await submissionService.submit(
+                draft: draft,
+                needPhotos: photos,
+              );
 
-            if (mounted) {
-              setState(() {
-                _selected.clear();
-                _needPhotos.clear();
-                _selectedMosque = null;
+              if (mounted) {
+                setState(() {
+                  _selected.clear();
+                  _needPhotos.clear();
+                  _selectedMosque = null;
 
-                _nameController.clear();
-                _phoneController.clear();
-                _roleController.clear();
-              });
-            }
+                  _nameController.clear();
+                  _phoneController.clear();
+                  _roleController.clear();
+                });
+              }
 
-            return requestId;
-          },
+              return requestId;
+            },
+          ),
         ),
       ),
     );

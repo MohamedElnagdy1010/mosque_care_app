@@ -11,6 +11,11 @@ import '../widgets/home_role_actions_section.dart';
 import '../widgets/home_services_section.dart';
 import '../widgets/home_stats_section.dart';
 
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../auth/presentation/cubit/auth_cubit.dart';
+import '../../../auth/presentation/pages/profile_screen.dart';
+
 class HomeScreen extends StatelessWidget {
   const HomeScreen({
     super.key,
@@ -28,11 +33,31 @@ class HomeScreen extends StatelessWidget {
   static const Color darkBrown = Color(0xFF4A2A16);
   static const Color gold = Color(0xFFD6A343);
 
+  void _openProfile(BuildContext context) {
+    final authState = context.read<AuthCubit>().state;
+
+    if (authState.status == AuthStatus.loading) {
+      return;
+    }
+
+    if (authState.status != AuthStatus.authenticated ||
+        authState.user == null) {
+      onLogin?.call();
+      return;
+    }
+
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ProfileScreen(onLogout: onLogout),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFFFF4E2),
-      appBar: const HomeAppbar(),
+      appBar: HomeAppbar(onProfilePressed: () => _openProfile(context)),
       drawer: HomeDrawer(
         role: role,
         onTabSelected: onTabSelected,
@@ -45,7 +70,7 @@ class HomeScreen extends StatelessWidget {
             children: [
               HomeHeroBanner(),
               Gap(12),
-              HomeStatsSection(),
+              HomeStatsSection(role: role),
               Gap(20),
               HomeServicesSection(onTabSelected: onTabSelected, role: role),
               Padding(

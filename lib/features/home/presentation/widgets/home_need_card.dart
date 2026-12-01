@@ -8,6 +8,7 @@ class HomeNeedCard extends StatelessWidget {
     required this.image,
     this.progress,
     this.onTap,
+    this.priorityCount,
 
     this.openBuilder,
   });
@@ -18,6 +19,8 @@ class HomeNeedCard extends StatelessWidget {
   final VoidCallback? onTap;
 
   final WidgetBuilder? openBuilder;
+
+  final int? priorityCount;
 
   static const darkBrown = Color(0xFF4A2A16);
   static const gold = Color(0xFFD6A343);
@@ -114,7 +117,18 @@ class HomeNeedCard extends StatelessWidget {
                     fontSize: 10,
                   ),
                 ),
+                if (priorityCount != null && priorityCount! > 0)
+                  Text(
+                    '$priorityCount احتياج ذو أولوية',
+                    style: const TextStyle(
+                      fontSize: 9,
+                      color: Color(0xFFB45309),
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+
                 const SizedBox(height: 5),
+
                 if (progress != null) ...[
                   LinearProgressIndicator(
                     value: progress!.clamp(0.0, 1.0),
@@ -128,7 +142,11 @@ class HomeNeedCard extends StatelessWidget {
                     '${(progress! * 100).round()}%',
                     style: const TextStyle(fontSize: 9, color: darkBrown),
                   ),
-                ],
+                ] else
+                  const Text(
+                    'لا تتوفر نسبة إنجاز',
+                    style: TextStyle(fontSize: 9, color: darkBrown),
+                  ),
               ],
             ),
           ),

@@ -22,7 +22,7 @@ class RiwaqImpactScreen extends StatelessWidget {
               SizedBox(height: 20),
               ImpactIntroCard(),
               SizedBox(height: 20),
-              HomeStatsSection(),
+              HomeStatsSection(role: role),
               SizedBox(height: 24),
               ImpactServicesSection(
                 onViewAll: () {

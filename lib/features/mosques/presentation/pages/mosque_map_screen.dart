@@ -2,16 +2,63 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
-import '../../data/repositories/local_mosque_repository.dart';
 import '../../domain/utils/mosque_location_validator.dart';
 
-class MosqueMapScreen extends StatelessWidget {
-  const MosqueMapScreen({super.key});
+import 'package:flutter_bloc/flutter_bloc.dart';
 
-  static final _mosquesFuture = LocalMosqueRepository().getMosques().then(
-    (mosques) =>
-        mosques.where(MosqueLocationValidator.hasValidCoordinates).toList(),
-  );
+import '../../../../core/network/api_client.dart';
+import '../../../home/presentation/models/user_role.dart';
+import '../../data/repositories/remote_mosque_repository.dart';
+import '../../domain/entities/mosque.dart';
+
+class MosqueMapScreen extends StatefulWidget {
+  const MosqueMapScreen({super.key, required this.role});
+
+  final UserRole role;
+
+  @override
+  State<MosqueMapScreen> createState() => _MosqueMapScreenState();
+}
+
+class _MosqueMapScreenState extends State<MosqueMapScreen> {
+  late final Future<List<Mosque>> _mosquesFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _mosquesFuture = _loadMosques();
+  }
+
+  Future<List<Mosque>> _loadMosques() async {
+    final repository = RemoteMosqueRepository(context.read<ApiClient>());
+
+    final mosques = <Mosque>[];
+    final existingIds = <String>{};
+
+    int page = 1;
+
+    while (true) {
+      final result = await repository.getDirectoryPage(page: page, perPage: 20);
+
+      if (!mounted) return [];
+
+      if (result.page != page) {
+        throw const FormatException('رقم صفحة المساجد غير صالح.');
+      }
+
+      mosques.addAll(
+        result.items.where((mosque) => existingIds.add(mosque.id)),
+      );
+
+      if (page >= result.totalPages || result.items.isEmpty) {
+        break;
+      }
+
+      page++;
+    }
+
+    return mosques.where(MosqueLocationValidator.hasValidCoordinates).toList();
+  }
 
   @override
   Widget build(BuildContext context) {

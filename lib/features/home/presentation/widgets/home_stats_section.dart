@@ -6,9 +6,12 @@ import '../../data/models/home_statistics_model.dart';
 import '../../data/repositories/home_statistics_repository.dart';
 import '../cubit/home_statistics_cubit.dart';
 import 'home_stat_item.dart';
+import '../models/user_role.dart';
 
 class HomeStatsSection extends StatelessWidget {
-  const HomeStatsSection({super.key});
+  const HomeStatsSection({super.key, required this.role});
+
+  final UserRole role;
 
   @override
   Widget build(BuildContext context) {

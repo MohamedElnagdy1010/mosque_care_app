@@ -1,15 +1,17 @@
+import 'package:dio/dio.dart';
+
+import '../../../../core/storage/token_storage.dart';
 import '../../domain/entities/auth_user.dart';
 import '../../domain/repositories/auth_repository.dart';
-import '../../../../core/storage/token_storage.dart';
 import '../datasources/auth_remote_data_source.dart';
-
-import 'package:dio/dio.dart';
+import '../models/auth_user_model.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
   AuthRepositoryImpl({
     required this._remoteDataSource,
     required this._tokenStorage,
   });
+
   final AuthRemoteDataSource _remoteDataSource;
   final TokenStorage _tokenStorage;
 
@@ -23,13 +25,27 @@ class AuthRepositoryImpl implements AuthRepository {
       password: password,
     );
 
-    await _tokenStorage.saveToken(response.token);
+    await _tokenStorage.saveToken(response.token.trim());
 
-    return AuthUser(
-      email: response.email,
-      nicename: response.nicename,
-      displayName: response.displayName,
-    );
+    try {
+      return await _getCurrentUser();
+    } catch (_) {
+      try {
+        await _remoteDataSource.logout();
+      } catch (_) {
+        // Continue local cleanup if remote logout fails.
+      } finally {
+        await _tokenStorage.deleteToken();
+      }
+
+      rethrow;
+    }
+  }
+
+  Future<AuthUser> _getCurrentUser() async {
+    final data = await _remoteDataSource.getCurrentUser();
+
+    return AuthUserModel.fromJson(data);
   }
 
   @override
@@ -41,56 +57,21 @@ class AuthRepositoryImpl implements AuthRepository {
     }
 
     try {
-      final data = await _remoteDataSource.getCurrentUser();
-
-      final userData = data['user'] is Map
-          ? Map<String, dynamic>.from(data['user'] as Map)
-          : data;
-
-      final hasIdentity = [
-        'id',
-        'user_id',
-        'email',
-        'user_email',
-        'display_name',
-        'name',
-        'roles',
-      ].any((key) => userData.containsKey(key));
-
-      if (!hasIdentity) {
-        throw const FormatException('صيغة بيانات الحساب غير متوقعة.');
-      }
-
-      final rolesValue = userData['roles'];
-
-      final roles = rolesValue is List
-          ? rolesValue.map((role) => role.toString()).toList()
-          : <String>[];
-
-      String getString(List<String> keys) {
-        for (final key in keys) {
-          final value = userData[key];
-          if (value != null && value.toString().trim().isNotEmpty) {
-            return value.toString();
-          }
-        }
-        return '';
-      }
-
-      return AuthUser(
-        email: getString(['email', 'user_email']),
-        nicename: getString(['nicename', 'user_nicename', 'username', 'name']),
-        displayName: getString(['display_name', 'displayName', 'name']),
-        roles: roles,
-      );
+      return await _getCurrentUser();
     } on DioException catch (error) {
       if (error.response?.statusCode == 401) {
         await _tokenStorage.deleteToken();
+
         return null;
       }
 
       rethrow;
     }
+  }
+
+  @override
+  Future<void> forgotPassword({required String userLogin}) {
+    return _remoteDataSource.forgotPassword(userLogin: userLogin);
   }
 
   @override

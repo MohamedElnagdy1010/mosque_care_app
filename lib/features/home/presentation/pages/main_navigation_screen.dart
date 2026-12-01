@@ -4,7 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/network/api_client.dart';
 import '../../../auth/presentation/cubit/auth_cubit.dart';
 import '../../../mosques/data/repositories/remote_mosque_repository.dart';
-
 import '../../../mosques/presentation/cubit/mosques/mosques_cubit.dart';
 import '../../../mosques/presentation/pages/mosques_screen.dart';
 import '../models/user_role.dart';
@@ -24,6 +23,9 @@ class MainNavigationScreen extends StatefulWidget {
 
 class _MainNavigationScreenState extends State<MainNavigationScreen> {
   int _currentIndex = 0;
+
+  bool _isNavigatingToLogin = false;
+
   Future<void> _confirmLogout() async {
     final confirmed = await showDialog<bool>(
       context: context,
@@ -44,20 +46,39 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
     );
 
     if (confirmed != true || !mounted) return;
-    await context.read<AuthCubit>().logout();
+
+    final authCubit = context.read<AuthCubit>();
+
+    if (authCubit.state.status == AuthStatus.loading) {
+      return;
+    }
+
+    await authCubit.logout();
 
     if (!mounted) return;
 
-    _goToLogin();
+    _goToLogin(message: authCubit.state.errorMessage);
   }
 
-  void _goToLogin() {
-    if (!mounted) return;
+  void _goToLogin({String? message}) {
+    if (!mounted || _isNavigatingToLogin) {
+      return;
+    }
 
-    Navigator.of(context).pushAndRemoveUntil(
+    _isNavigatingToLogin = true;
+
+    final messenger = ScaffoldMessenger.of(context);
+
+    Navigator.of(context, rootNavigator: true).pushAndRemoveUntil(
       MaterialPageRoute<void>(builder: (_) => const LoginScreen()),
       (route) => false,
     );
+
+    if (message != null && message.trim().isNotEmpty) {
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(message)));
+    }
   }
 
   void _selectTab(int index) {
@@ -71,53 +92,65 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
   @override
   Widget build(BuildContext context) {
     final authState = context.watch<AuthCubit>().state;
-    final role = authState.user == null ? UserRole.visitor : widget.role;
 
-    return PopScope(
-      canPop: _currentIndex == 0,
-      onPopInvokedWithResult: (didPop, result) {
-        if (!didPop && _currentIndex != 0) {
-          _selectTab(0);
-        }
+    final role =
+        authState.status == AuthStatus.authenticated && authState.user != null
+        ? UserRole.authenticatedUser
+        : UserRole.visitor;
+
+    return BlocListener<AuthCubit, AuthState>(
+      listenWhen: (previous, current) =>
+          !previous.sessionExpired && current.sessionExpired,
+      listener: (context, state) {
+        _goToLogin(message: state.errorMessage);
       },
-      child: Scaffold(
-        backgroundColor: const Color(0xFFFFF4E2),
-        body: TweenAnimationBuilder<double>(
-          tween: Tween<double>(begin: 0.0, end: 1.0),
-          duration: const Duration(milliseconds: 900),
-          curve: Curves.easeOutCubic,
-          builder: (context, value, child) {
-            return Opacity(
-              opacity: value,
-              child: Transform.translate(
-                offset: Offset(0, 24 * (1 - value)),
-                child: child,
+      child: PopScope(
+        canPop: _currentIndex == 0,
+        onPopInvokedWithResult: (didPop, result) {
+          if (!didPop && _currentIndex != 0) {
+            _selectTab(0);
+          }
+        },
+        child: Scaffold(
+          backgroundColor: const Color(0xFFFFF4E2),
+          body: TweenAnimationBuilder<double>(
+            tween: Tween<double>(begin: 0.0, end: 1.0),
+            duration: const Duration(milliseconds: 900),
+            curve: Curves.easeOutCubic,
+            builder: (context, value, child) {
+              return Opacity(
+                opacity: value,
+                child: Transform.translate(
+                  offset: Offset(0, 24 * (1 - value)),
+                  child: child,
+                ),
+              );
+            },
+            child: [
+              HomeScreen(
+                role: role,
+                onTabSelected: _selectTab,
+                onLogin: () => _goToLogin(),
+                onLogout: authState.status == AuthStatus.loading
+                    ? null
+                    : _confirmLogout,
               ),
-            );
-          },
-          child: [
-            HomeScreen(
-              role: role,
-              onTabSelected: _selectTab,
-              onLogin: _goToLogin,
-              onLogout: authState.status == AuthStatus.loading
-                  ? null
-                  : _confirmLogout,
-            ),
-            BlocProvider(
-              create: (context) => MosquesCubit(
-                RemoteMosqueRepository(context.read<ApiClient>()),
-              )..loadMosques(),
-              child: MosquesScreen(role: role),
-            ),
-            const _TemporaryPage(title: 'تبرع'),
-            const _TemporaryPage(title: 'الأخبار'),
-            const _TemporaryPage(title: 'المزيد'),
-          ][_currentIndex],
-        ),
-        bottomNavigationBar: HomeBottomNavBar(
-          currentIndex: _currentIndex,
-          onItemSelected: _selectTab,
+              BlocProvider(
+                key: ValueKey(role),
+                create: (context) => MosquesCubit(
+                  RemoteMosqueRepository(context.read<ApiClient>()),
+                )..loadMosques(),
+                child: MosquesScreen(role: role),
+              ),
+              const _TemporaryPage(title: 'تبرع'),
+              const _TemporaryPage(title: 'الأخبار'),
+              const _TemporaryPage(title: 'المزيد'),
+            ][_currentIndex],
+          ),
+          bottomNavigationBar: HomeBottomNavBar(
+            currentIndex: _currentIndex,
+            onItemSelected: _selectTab,
+          ),
         ),
       ),
     );

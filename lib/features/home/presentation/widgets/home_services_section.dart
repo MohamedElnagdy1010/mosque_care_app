@@ -70,7 +70,7 @@ class HomeServicesSection extends StatelessWidget {
                   } else if (index == 2) {
                     Navigator.of(context).push(
                       MaterialPageRoute(
-                        builder: (_) => const MosqueMapScreen(),
+                        builder: (_) => MosqueMapScreen(role: role),
                       ),
                     );
                   } else if (index == 3) {

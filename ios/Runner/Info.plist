@@ -6,8 +6,8 @@
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
-	<key>CFBundleDisplayName</key>
-	<string>Mosque Care App</string>
+  <key>CFBundleDisplayName</key>
+  <string>خادم</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -66,5 +66,10 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+  <key>NSCameraUsageDescription</key>
+<string>يستخدم تطبيق خادم الكاميرا لتصوير احتياجات المساجد وتوثيق أعمال العناية والصيانة والموجودات.</string>
+
+<key>NSPhotoLibraryUsageDescription</key>
+<string>يستخدم تطبيق خادم مكتبة الصور لإرفاق صور المساجد والاحتياجات والموجودات بطلبات الخدمة والتوثيق.</string>
 </dict>
 </plist>

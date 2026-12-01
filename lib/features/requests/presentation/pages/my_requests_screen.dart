@@ -8,16 +8,20 @@ import '../cubit/my_requests/my_requests_state.dart';
 import '../widgets/my_request_card.dart';
 import 'request_details_screen.dart';
 
+import '../../../auth/presentation/widgets/auth_guard.dart';
+
 class MyRequestsScreen extends StatelessWidget {
   const MyRequestsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) =>
-          MyRequestsCubit(RequestRepository(context.read<ApiClient>()))
-            ..loadRequests(),
-      child: const _MyRequestsContent(),
+    return AuthGuard(
+      builder: (context) => BlocProvider(
+        create: (context) =>
+            MyRequestsCubit(RequestRepository(context.read<ApiClient>()))
+              ..loadRequests(),
+        child: const _MyRequestsContent(),
+      ),
     );
   }
 }
@@ -109,8 +113,10 @@ class _MyRequestsContent extends StatelessWidget {
                       onTap: () async {
                         await Navigator.of(context).push(
                           MaterialPageRoute<void>(
-                            builder: (_) =>
-                                RequestDetailsScreen(requestId: request.id),
+                            builder: (_) => AuthGuard(
+                              builder: (_) =>
+                                  RequestDetailsScreen(requestId: request.id),
+                            ),
                           ),
                         );
 

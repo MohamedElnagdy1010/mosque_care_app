@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
 class HomeAppbar extends StatelessWidget implements PreferredSizeWidget {
-  const HomeAppbar({super.key});
+  const HomeAppbar({super.key, this.onProfilePressed});
 
+  final VoidCallback? onProfilePressed;
   static const Color darkBrown = Color(0xFF4A2A16);
 
   @override
@@ -57,7 +58,8 @@ class HomeAppbar extends StatelessWidget implements PreferredSizeWidget {
 
           // الحساب
           IconButton(
-            onPressed: () {},
+            onPressed: onProfilePressed,
+            tooltip: 'حسابي',
             icon: const Icon(Icons.person_outline_rounded, color: darkBrown),
           ),
         ],
