@@ -4,6 +4,7 @@ import 'package:image_picker/image_picker.dart';
 
 import '../cubit/inventory_cubit.dart';
 import 'inventory_photo_grid.dart';
+import '../../domain/policies/inventory_photo_policy.dart';
 
 class InventoryPhotoPicker extends StatefulWidget {
   const InventoryPhotoPicker({super.key, required this.entry});
@@ -207,6 +208,15 @@ class _InventoryPhotoPickerState extends State<InventoryPhotoPicker> {
               : 'تم الوصول إلى الحد الأقصى للصور.',
           style: const TextStyle(color: Color(0xFF8A7868), fontSize: 12),
         ),
+
+        if (!InventoryPhotoPolicy.supportsMultiplePhotos) ...[
+          const SizedBox(height: 8),
+          const Text(
+            'يمكن اختيار عدة صور للمعاينة، لكن الإرسال '
+            'يدعم حاليًا صورة واحدة لكل عنصر.',
+            style: TextStyle(color: Color(0xFF996019), fontSize: 12),
+          ),
+        ],
       ],
     );
   }

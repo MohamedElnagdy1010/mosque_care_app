@@ -22,6 +22,12 @@ import '../../../requests/presentation/cubit/catalog/catalog_cubit.dart';
 import '../../../requests/presentation/cubit/catalog/catalog_state.dart';
 import '../../../auth/presentation/widgets/auth_guard.dart';
 
+import '../../../requests/data/repositories/request_photo_repository.dart';
+
+import '../../data/models/inventory_submission_model.dart';
+import '../../data/repositories/inventory_repository.dart';
+import '../../data/services/inventory_submission_service.dart';
+
 class InventoryScreen extends StatelessWidget {
   const InventoryScreen({super.key});
 
@@ -84,7 +90,7 @@ class _InventoryContentState extends State<_InventoryContent> {
     });
   }
 
-  void _reviewInventory(InventoryState state) {
+  Future<void> _reviewInventory(InventoryState state) async {
     final draft = InventoryDraft(
       mosqueId: int.tryParse(_selectedMosque?.id ?? '') ?? 0,
       supervisorName: _nameController.text,
@@ -99,20 +105,50 @@ class _InventoryContentState extends State<_InventoryContent> {
     if (error != null) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(error)));
+
       return;
     }
 
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
+    FocusScope.of(context).unfocus();
+
+    final apiClient = context.read<ApiClient>();
+
+    final submissionService = InventorySubmissionService(
+      photoRepository: RequestPhotoRepository(apiClient),
+      inventoryRepository: InventoryRepository(apiClient),
+    );
+
+    final entries = List<InventoryEntry>.unmodifiable(state.entries);
+
+    final itemPhotos = entries
+        .map((entry) => entry.photos.toList())
+        .toList(growable: false);
+
+    final mosqueName = _selectedMosque!.name;
+
+    final result = await Navigator.of(context).push<InventorySubmissionResult>(
+      MaterialPageRoute<InventorySubmissionResult>(
         builder: (_) => AuthGuard(
           builder: (_) => InventoryReviewScreen(
             draft: draft,
-            mosqueName: _selectedMosque!.name,
-            entries: state.entries,
+            mosqueName: mosqueName,
+            entries: entries,
+            onConfirm: () {
+              return submissionService.submit(
+                draft: draft,
+                itemPhotos: itemPhotos,
+              );
+            },
           ),
         ),
       ),
     );
+
+    if (!mounted || result == null) return;
+
+    // Close the completed form.
+    // Opening InventoryScreen again creates a fresh Cubit.
+    Navigator.of(context).pop();
   }
 
   @override
