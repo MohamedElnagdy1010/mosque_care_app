@@ -115,6 +115,7 @@ class _RequestReviewScreenState extends State<RequestReviewScreen> {
 
   Widget _buildReviewContent() {
     final draft = widget.draft;
+    final newMosque = draft.newMosque;
 
     return ListView(
       padding: const EdgeInsets.all(16),
@@ -145,13 +146,47 @@ class _RequestReviewScreenState extends State<RequestReviewScreen> {
         ),
 
         const SizedBox(height: 14),
-
         _sectionCard(
           title: 'بيانات المسجد',
           icon: Icons.mosque_outlined,
           children: [
+            _detailRow(
+              'حالة المسجد',
+              draft.isNewMosque ? 'مسجد جديد' : 'مسجد مسجل',
+            ),
+
             _detailRow('اسم المسجد', widget.mosqueName),
+
             _detailRow('الحي', widget.mosqueNeighborhood),
+
+            if (newMosque != null) ...[
+              _detailRow('نوع المسجد', newMosque.type),
+
+              if (newMosque.hasCoordinates)
+                _detailRow(
+                  'الموقع',
+                  '${newMosque.latitude!.toStringAsFixed(6)}, '
+                      '${newMosque.longitude!.toStringAsFixed(6)}',
+                ),
+
+              if (newMosque.imamName.isNotEmpty)
+                _detailRow('اسم الإمام', newMosque.imamName),
+
+              if (newMosque.imamPhone.isNotEmpty)
+                _detailRow('جوال الإمام', newMosque.imamPhone),
+
+              if (newMosque.muezzinName.isNotEmpty)
+                _detailRow('اسم المؤذن', newMosque.muezzinName),
+
+              if (newMosque.muezzinPhone.isNotEmpty)
+                _detailRow('جوال المؤذن', newMosque.muezzinPhone),
+
+              const Text(
+                'سيتم إرسال بيانات المسجد الجديد '
+                'للإدارة للمراجعة والاعتماد.',
+                style: TextStyle(color: _brown, fontWeight: FontWeight.w600),
+              ),
+            ],
           ],
         ),
 
@@ -320,10 +355,13 @@ class _RequestReviewScreenState extends State<RequestReviewScreen> {
               ),
             ),
             const SizedBox(height: 12),
-            const Text(
-              'تم استلام طلبك وسيتم مراجعته من قبل الإدارة.',
+            Text(
+              widget.draft.isNewMosque
+                  ? 'تم استلام طلب الخدمة وبيانات المسجد الجديد، '
+                        'وسيتم مراجعتها من قبل الإدارة.'
+                  : 'تم استلام طلبك وسيتم مراجعته من قبل الإدارة.',
               textAlign: TextAlign.center,
-              style: TextStyle(color: Color(0xFF8A7868), fontSize: 15),
+              style: const TextStyle(color: Color(0xFF8A7868), fontSize: 15),
             ),
             const SizedBox(height: 24),
             Container(

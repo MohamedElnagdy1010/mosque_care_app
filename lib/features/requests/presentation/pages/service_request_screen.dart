@@ -26,6 +26,9 @@ import '../../data/repositories/request_repository.dart';
 import '../../data/services/request_submission_service.dart';
 
 import '../../../auth/presentation/widgets/auth_guard.dart';
+import '../../domain/entities/new_mosque_draft.dart';
+import '../widgets/request_mosque_selector.dart';
+import 'new_mosque_screen.dart';
 
 class ServiceRequestScreen extends StatelessWidget {
   const ServiceRequestScreen({super.key});
@@ -63,6 +66,7 @@ class _ServiceRequestContentState extends State<_ServiceRequestContent> {
   final _roleController = TextEditingController();
 
   Mosque? _selectedMosque;
+  NewMosqueDraft? _newMosque;
 
   Future<void> _chooseMosque() async {
     final selected = await Navigator.of(context).push<Mosque>(
@@ -83,6 +87,22 @@ class _ServiceRequestContentState extends State<_ServiceRequestContent> {
 
     setState(() {
       _selectedMosque = selected;
+      _newMosque = null;
+    });
+  }
+
+  Future<void> _addNewMosque() async {
+    final draft = await Navigator.of(context).push<NewMosqueDraft>(
+      MaterialPageRoute<NewMosqueDraft>(
+        builder: (_) => NewMosqueScreen(initialDraft: _newMosque),
+      ),
+    );
+
+    if (!mounted || draft == null) return;
+
+    setState(() {
+      _newMosque = draft;
+      _selectedMosque = null;
     });
   }
 
@@ -124,6 +144,7 @@ class _ServiceRequestContentState extends State<_ServiceRequestContent> {
       supervisorPhone: _phoneController.text,
       supervisorRole: _roleController.text,
       mosqueId: int.tryParse(_selectedMosque?.id ?? '') ?? 0,
+      newMosque: _newMosque,
       needs: _selected.values.toList(),
     );
 
@@ -134,6 +155,11 @@ class _ServiceRequestContentState extends State<_ServiceRequestContent> {
           .showSnackBar(SnackBar(content: Text(error)));
       return;
     }
+
+    final mosqueName = draft.newMosque?.name ?? _selectedMosque!.name;
+
+    final mosqueNeighborhood =
+        draft.newMosque?.district ?? _selectedMosque!.neighborhood;
 
     final apiClient = context.read<ApiClient>();
 
@@ -149,8 +175,8 @@ class _ServiceRequestContentState extends State<_ServiceRequestContent> {
         builder: (_) => AuthGuard(
           builder: (reviewContext) => RequestReviewScreen(
             draft: draft,
-            mosqueName: _selectedMosque!.name,
-            mosqueNeighborhood: _selectedMosque!.neighborhood,
+            mosqueName: mosqueName,
+            mosqueNeighborhood: mosqueNeighborhood,
             categories: categories,
             needPhotos: photos,
             onConfirm: () async {
@@ -164,6 +190,8 @@ class _ServiceRequestContentState extends State<_ServiceRequestContent> {
                   _selected.clear();
                   _needPhotos.clear();
                   _selectedMosque = null;
+
+                  _newMosque = null;
 
                   _nameController.clear();
                   _phoneController.clear();
@@ -272,68 +300,25 @@ class _ServiceRequestContentState extends State<_ServiceRequestContent> {
                     if (index == 0) {
                       return Column(
                         children: [
-                          Container(
-                            width: double.infinity,
-                            padding: const EdgeInsets.all(16),
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(16),
-                              border: Border.all(
-                                color: const Color(0xFFE8D9C3),
-                              ),
-                            ),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const Text(
-                                  'المسجد المطلوب خدمته',
-                                  style: TextStyle(
-                                    fontSize: 17,
-                                    fontWeight: FontWeight.bold,
-                                    color: _brown,
-                                  ),
-                                ),
-                                const SizedBox(height: 12),
-                                if (_selectedMosque != null) ...[
-                                  Text(
-                                    _selectedMosque!.name,
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                      color: _brown,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 4),
-                                  Text(
-                                    _selectedMosque!.neighborhood,
-                                    style: const TextStyle(
-                                      color: Color(0xFF9B8B7A),
-                                    ),
-                                  ),
-                                  const SizedBox(height: 10),
-                                ],
-                                OutlinedButton.icon(
-                                  onPressed: _chooseMosque,
-                                  icon: const Icon(Icons.mosque_outlined),
-                                  label: Text(
-                                    _selectedMosque == null
-                                        ? 'اختيار المسجد'
-                                        : 'تغيير المسجد',
-                                  ),
-                                ),
-                              ],
-                            ),
+                          RequestMosqueSelector(
+                            selectedMosque: _selectedMosque,
+                            newMosque: _newMosque,
+                            onChooseExisting: _chooseMosque,
+                            onAddNew: _addNewMosque,
                           ),
+
                           const SizedBox(height: 14),
+
                           RequestSupervisorFields(
                             nameController: _nameController,
                             phoneController: _phoneController,
                             roleController: _roleController,
                           ),
+
                           const SizedBox(height: 14),
                         ],
                       );
                     }
-
                     if (index == 1) {
                       return const Padding(
                         padding: EdgeInsets.only(top: 8, bottom: 16),

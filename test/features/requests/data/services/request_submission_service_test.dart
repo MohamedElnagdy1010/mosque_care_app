@@ -2,12 +2,15 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image_picker/image_picker.dart';
+
 import 'package:mosque_care_app/features/requests/data/repositories/request_photo_repository.dart';
 import 'package:mosque_care_app/features/requests/data/repositories/request_repository.dart';
 import 'package:mosque_care_app/features/requests/data/services/request_submission_service.dart';
+
+import 'package:mosque_care_app/features/requests/domain/entities/new_mosque_draft.dart';
 import 'package:mosque_care_app/features/requests/domain/entities/request_draft.dart';
-import 'package:mosque_care_app/features/requests/domain/entities/requests_page.dart';
 import 'package:mosque_care_app/features/requests/domain/entities/request_details.dart';
+import 'package:mosque_care_app/features/requests/domain/entities/requests_page.dart';
 
 class FakeRequestPhotoRepository implements RequestPhotoRepository {
   FakeRequestPhotoRepository(this.upload);
@@ -27,6 +30,7 @@ class FakeRequestRepository implements RequestRepository {
 
   final Future<int> Function(RequestDraft draft) submit;
   final submittedDrafts = <RequestDraft>[];
+
   @override
   Future<RequestDetails> getRequestDetails(int id) async {
     throw UnimplementedError(
@@ -105,10 +109,12 @@ void main() {
 
       expect(requestId, 1508);
       expect(photoRepository.uploadedPhotos.length, 2);
+
       expect(
         photoRepository.uploadedPhotos.map((photo) => photo.path).toList(),
         ['/tmp/cleaning.jpg', '/tmp/ac.png'],
       );
+
       final submittedDraft = requestRepository.submittedDrafts.single;
 
       expect(submittedDraft.needs.map((need) => need.photoId).toList(), [
@@ -254,6 +260,97 @@ void main() {
 
       expect(photoRepository.uploadedPhotos, isEmpty);
       expect(requestRepository.submittedDrafts, isEmpty);
+      expect(service.isSubmitting, isFalse);
+    });
+
+    // New Mosque Submission Test
+    test('يحافظ على بيانات المسجد الجديد بعد رفع صور الاحتياجات', () async {
+      final photoRepository = FakeRequestPhotoRepository((_) async => 301);
+
+      final requestRepository = FakeRequestRepository((_) async => 1511);
+
+      final service = RequestSubmissionService(
+        photoRepository: photoRepository,
+        requestRepository: requestRepository,
+      );
+
+      const newMosque = NewMosqueDraft(
+        name: 'مسجد تجريبي جديد',
+        type: 'مسجد',
+        district: 'طويق',
+        latitude: 24.4686,
+        longitude: 46.2736,
+        imamName: 'إمام المسجد',
+        imamPhone: '0501234567',
+        muezzinName: 'مؤذن المسجد',
+        muezzinPhone: '0551234567',
+      );
+
+      final draft = RequestDraft(
+        supervisorName: 'محمد أحمد',
+        supervisorPhone: '0501234567',
+        supervisorRole: 'مشرف',
+        mosqueId: 0,
+        newMosque: newMosque,
+        generalNotes: 'ملاحظات عامة',
+        needs: const [
+          RequestNeedDraft(
+            catalogCategory: 'cleaning',
+            itemKey: 'mosqueCleaning',
+            priority: 'high',
+            notes: 'تنظيف المسجد',
+          ),
+        ],
+      );
+
+      final requestId = await service.submit(
+        draft: draft,
+        needPhotos: {'cleaning::mosqueCleaning': XFile('/tmp/cleaning.jpg')},
+      );
+
+      expect(requestId, 1511);
+
+      expect(photoRepository.uploadedPhotos.length, 1);
+
+      expect(photoRepository.uploadedPhotos.single.path, '/tmp/cleaning.jpg');
+
+      expect(requestRepository.submittedDrafts.length, 1);
+
+      final submittedDraft = requestRepository.submittedDrafts.single;
+
+      expect(submittedDraft.isNewMosque, isTrue);
+      expect(submittedDraft.mosqueId, 0);
+      expect(submittedDraft.newMosque, isNotNull);
+
+      expect(submittedDraft.newMosque!.toApiJson(), newMosque.toApiJson());
+
+      expect(submittedDraft.supervisorName, draft.supervisorName);
+
+      expect(submittedDraft.supervisorPhone, draft.supervisorPhone);
+
+      expect(submittedDraft.supervisorRole, draft.supervisorRole);
+
+      expect(submittedDraft.generalNotes, draft.generalNotes);
+
+      final submittedNeed = submittedDraft.needs.single;
+
+      expect(submittedNeed.photoId, 301);
+      expect(submittedNeed.catalogCategory, 'cleaning');
+      expect(submittedNeed.itemKey, 'mosqueCleaning');
+      expect(submittedNeed.priority, 'high');
+      expect(submittedNeed.notes, 'تنظيف المسجد');
+
+      final payload = submittedDraft.toApiJson();
+
+      expect(payload['mosque_mode'], 'new');
+      expect(payload['mosque_name'], newMosque.name);
+      expect(payload.containsKey('mosque_id'), isFalse);
+
+      expect((payload['needs'] as List).single['photo'], 301);
+
+      // Original draft must remain unchanged.
+      expect(draft.needs.single.photoId, 0);
+
       expect(service.isSubmitting, isFalse);
     });
   });
