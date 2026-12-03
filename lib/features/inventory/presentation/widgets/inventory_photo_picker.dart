@@ -4,12 +4,16 @@ import 'package:image_picker/image_picker.dart';
 
 import '../cubit/inventory_cubit.dart';
 import 'inventory_photo_grid.dart';
-import '../../domain/policies/inventory_photo_policy.dart';
 
 class InventoryPhotoPicker extends StatefulWidget {
-  const InventoryPhotoPicker({super.key, required this.entry});
+  const InventoryPhotoPicker({
+    super.key,
+    required this.entry,
+    required this.remainingPhotos,
+  });
 
   final InventoryEntry entry;
+  final int remainingPhotos;
 
   @override
   State<InventoryPhotoPicker> createState() => _InventoryPhotoPickerState();
@@ -50,10 +54,9 @@ class _InventoryPhotoPickerState extends State<InventoryPhotoPicker> {
     }
   }
 
-  Future<void> _pickPhotos({required bool fromCamera}) async {
-    if (_isPicking || !widget.entry.canAddPhoto) {
-      return;
-    }
+  Future<void> _pickPhotos(ImageSource source) async {
+    final remaining = widget.remainingPhotos;
+    if (_isPicking || remaining <= 0) return;
 
     final cubit = context.read<InventoryCubit>();
     final entryId = widget.entry.id;
@@ -61,66 +64,36 @@ class _InventoryPhotoPickerState extends State<InventoryPhotoPicker> {
     setState(() => _isPicking = true);
 
     try {
-      final List<XFile> selectedPhotos;
-
-      if (fromCamera) {
-        final photo = await _picker.pickImage(
-          source: ImageSource.camera,
+      final List<XFile> photos;
+      if (source == ImageSource.gallery && remaining > 1) {
+        photos = await _picker.pickMultiImage(
+          limit: remaining,
           imageQuality: 85,
           maxWidth: 1600,
         );
-
-        selectedPhotos = photo == null ? [] : [photo];
       } else {
-        selectedPhotos = await _picker.pickMultiImage(
+        final photo = await _picker.pickImage(
+          source: source,
           imageQuality: 85,
           maxWidth: 1600,
         );
+        photos = [?photo];
       }
 
-      if (!mounted || cubit.isClosed || selectedPhotos.isEmpty) {
-        return;
+      if (!mounted || cubit.isClosed || photos.isEmpty) return;
+
+      final valid = <XFile>[];
+      for (final photo in photos) {
+        if (await _isValidPhoto(photo)) valid.add(photo);
       }
-
-      final validPhotos = <XFile>[];
-      int invalidCount = 0;
-
-      for (final photo in selectedPhotos) {
-        if (await _isValidPhoto(photo)) {
-          validPhotos.add(photo);
-        } else {
-          invalidCount++;
-        }
-      }
-
       if (!mounted || cubit.isClosed) return;
 
-      final addedCount = cubit.addPhotos(entryId, validPhotos);
-
-      final skippedCount = validPhotos.length - addedCount;
-
-      final messages = <String>[];
-
-      if (addedCount > 0) {
-        messages.add('تمت إضافة $addedCount صورة.');
+      final added = cubit.addPhotos(entryId, valid);
+      if (valid.length != photos.length) {
+        _showMessage('تُقبل صور JPEG وPNG وWebP حتى 5 MB لكل صورة.');
       }
-
-      if (invalidCount > 0) {
-        messages.add(
-          'تم استبعاد $invalidCount صورة '
-          'بسبب النوع أو الحجم غير المدعوم.',
-        );
-      }
-
-      if (skippedCount > 0) {
-        messages.add(
-          'لم تتم إضافة $skippedCount صورة '
-          'بسبب التكرار أو الحد الأقصى.',
-        );
-      }
-
-      if (messages.isNotEmpty) {
-        _showMessage(messages.join('\n'));
+      if (added < valid.length) {
+        _showMessage('تم تخطي الصور المكررة أو التي تتجاوز الحد المتاح.');
       }
     } catch (_) {
       _showMessage('تعذر اختيار الصور.');
@@ -136,7 +109,7 @@ class _InventoryPhotoPickerState extends State<InventoryPhotoPicker> {
     final entry = widget.entry;
     final cubit = context.read<InventoryCubit>();
 
-    final canPick = entry.canAddPhoto && !_isPicking;
+    final canPick = widget.remainingPhotos > 0 && !_isPicking;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -153,14 +126,6 @@ class _InventoryPhotoPickerState extends State<InventoryPhotoPicker> {
                   fontWeight: FontWeight.bold,
                   fontSize: 15,
                 ),
-              ),
-            ),
-            Text(
-              '${entry.photos.length}'
-              ' / ${InventoryEntry.maxPhotos}',
-              style: const TextStyle(
-                color: _brown,
-                fontWeight: FontWeight.w600,
               ),
             ),
           ],
@@ -183,7 +148,9 @@ class _InventoryPhotoPickerState extends State<InventoryPhotoPicker> {
           children: [
             Expanded(
               child: OutlinedButton.icon(
-                onPressed: canPick ? () => _pickPhotos(fromCamera: true) : null,
+                onPressed: canPick
+                    ? () => _pickPhotos(ImageSource.camera)
+                    : null,
                 icon: const Icon(Icons.camera_alt_outlined),
                 label: const Text('الكاميرا'),
               ),
@@ -192,7 +159,7 @@ class _InventoryPhotoPickerState extends State<InventoryPhotoPicker> {
             Expanded(
               child: OutlinedButton.icon(
                 onPressed: canPick
-                    ? () => _pickPhotos(fromCamera: false)
+                    ? () => _pickPhotos(ImageSource.gallery)
                     : null,
                 icon: const Icon(Icons.photo_library_outlined),
                 label: const Text('المعرض'),
@@ -202,21 +169,9 @@ class _InventoryPhotoPickerState extends State<InventoryPhotoPicker> {
         ),
         const SizedBox(height: 6),
         Text(
-          entry.canAddPhoto
-              ? 'يمكن إضافة ${entry.remainingPhotos} '
-                    'صور إضافية، بحد أقصى 5 MB للصورة.'
-              : 'تم الوصول إلى الحد الأقصى للصور.',
+          'المتاح للمجموعة ${widget.remainingPhotos} صور. الحد 5 MB للصورة.',
           style: const TextStyle(color: Color(0xFF8A7868), fontSize: 12),
         ),
-
-        if (!InventoryPhotoPolicy.supportsMultiplePhotos) ...[
-          const SizedBox(height: 8),
-          const Text(
-            'يمكن اختيار عدة صور للمعاينة، لكن الإرسال '
-            'يدعم حاليًا صورة واحدة لكل عنصر.',
-            style: TextStyle(color: Color(0xFF996019), fontSize: 12),
-          ),
-        ],
       ],
     );
   }

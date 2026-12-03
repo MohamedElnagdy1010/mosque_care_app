@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../inventory/presentation/pages/inventory_history_screen.dart';
 import '../../../inventory/presentation/pages/inventory_screen.dart';
 import '../../../requests/presentation/pages/my_requests_screen.dart';
 import '../../../requests/presentation/pages/service_request_screen.dart';
@@ -119,6 +120,13 @@ class ProfileScreen extends StatelessWidget {
                       title: 'توثيق الموجودات',
                       icon: Icons.inventory_2_outlined,
                       page: const InventoryScreen(),
+                    ),
+                    const Divider(height: 1),
+                    _actionTile(
+                      context,
+                      title: 'سجل توثيقاتي',
+                      icon: Icons.history,
+                      page: const InventoryHistoryScreen(),
                     ),
                   ],
                 ),

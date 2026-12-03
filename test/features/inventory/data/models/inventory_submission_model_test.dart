@@ -9,7 +9,6 @@ InventoryDraft validDraft() {
     mosqueId: 1486,
     supervisorName: 'محمد أحمد',
     supervisorPhone: '0501234567',
-    supervisorRole: 'مشرف',
     items: [
       const InventoryItemDraft().copyWith(
         categoryKey: 'maintenance_hvac',
@@ -29,7 +28,9 @@ void main() {
     test('builds independent inventory payload', () {
       final model = InventorySubmissionModel(
         draft: validDraft(),
-        photoIds: [123],
+        photoIds: [
+          [123, 124, 123],
+        ],
       );
 
       final json = model.toJson();
@@ -46,19 +47,20 @@ void main() {
       expect(item['item_title'], 'مكيف');
       expect(item['qty_total'], 10);
       expect(item['qty_damaged'], 2);
-      expect(item['photo'], 123);
+      expect(item['photo_ids'], [123, 124]);
+      expect(item.containsKey('photo'), isFalse);
       expect(item['notes'], 'يحتاج إلى صيانة');
     });
 
     test('supports inventory without photos', () {
       final model = InventorySubmissionModel(
         draft: validDraft(),
-        photoIds: [0],
+        photoIds: [[]],
       );
 
       final json = model.toJson();
 
-      expect((json['inventory'] as List).single['photo'], 0);
+      expect((json['inventory'] as List).single['photo_ids'], isEmpty);
     });
 
     test('rejects mismatched photo IDs', () {
@@ -70,7 +72,9 @@ void main() {
     test('rejects negative photo IDs', () {
       final model = InventorySubmissionModel(
         draft: validDraft(),
-        photoIds: [-1],
+        photoIds: [
+          [-1],
+        ],
       );
 
       expect(model.toJson, throwsA(isA<FormatException>()));

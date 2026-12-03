@@ -40,14 +40,14 @@ Future<void> main() async {
 
           return authCubit;
         },
-        child: KhademApp(preferences: preferences),
+        child: RiwaqApp(preferences: preferences),
       ),
     ),
   );
 }
 
-class KhademApp extends StatelessWidget {
-  const KhademApp({super.key, required this.preferences});
+class RiwaqApp extends StatelessWidget {
+  const RiwaqApp({super.key, required this.preferences});
   final SharedPreferences preferences;
 
   @override

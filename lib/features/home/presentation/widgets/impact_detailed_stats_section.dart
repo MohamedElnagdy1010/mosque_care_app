@@ -18,10 +18,8 @@ class ImpactDetailedStatsSection extends StatelessWidget {
     'المرافق',
   ];
 
-  static const demoValues = <double>[45, 32, 28, 18, 25, 14, 22, 60, 35, 16];
   @override
   Widget build(BuildContext context) {
-    final chartValues = values.isEmpty ? demoValues : values;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Column(
@@ -45,7 +43,7 @@ class ImpactDetailedStatsSection extends StatelessWidget {
               borderRadius: BorderRadius.circular(18),
               border: Border.all(color: const Color(0xFFD6A343)),
             ),
-            child: chartValues.isEmpty
+            child: values.isEmpty
                 ? const Center(
                     child: Text(
                       'ستظهر إحصائيات الخدمات عند توفر البيانات',
@@ -55,12 +53,12 @@ class ImpactDetailedStatsSection extends StatelessWidget {
                 : BarChart(
                     BarChartData(
                       barGroups: [
-                        for (var i = 0; i < chartValues.length; i++)
+                        for (var i = 0; i < values.length; i++)
                           BarChartGroupData(
                             x: i,
                             barRods: [
                               BarChartRodData(
-                                toY: chartValues[i],
+                                toY: values[i],
                                 width: 20,
                                 color: const Color(0xFFB58A4A),
                                 borderRadius: BorderRadius.circular(6),

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../association_links.dart';
 import '../models/user_role.dart';
 import '../models/role_action_item.dart';
+import '../pages/all_needs_screen.dart';
 import 'role_action_card.dart';
 
 import '../../../requests/presentation/pages/service_request_screen.dart';
@@ -36,7 +38,9 @@ class HomeRoleActionsSection extends StatelessWidget {
         RoleActionItem(
           title: 'الاحتياجات',
           icon: Icons.volunteer_activism_outlined,
-          onTap: () {},
+          onTap: () => Navigator.of(context).push<void>(
+            MaterialPageRoute<void>(builder: (_) => AllNeedsScreen(role: role)),
+          ),
         ),
         RoleActionItem(
           title: 'الأخبار',
@@ -46,7 +50,7 @@ class HomeRoleActionsSection extends StatelessWidget {
         RoleActionItem(
           title: 'تواصل معنا',
           icon: Icons.support_agent_outlined,
-          onTap: () {},
+          onTap: () => AssociationLinks.open(context, AssociationLinks.contact),
         ),
       ];
     }

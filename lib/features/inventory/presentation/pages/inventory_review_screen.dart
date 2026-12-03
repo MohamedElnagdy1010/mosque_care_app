@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 
+import '../../../mosques/domain/entities/mosque.dart';
 import '../../data/models/inventory_submission_model.dart';
 import '../../domain/entities/inventory_draft.dart';
 import '../../domain/policies/inventory_photo_policy.dart';
@@ -8,18 +9,19 @@ import '../../domain/policies/inventory_photo_policy.dart';
 import '../cubit/inventory_cubit.dart';
 import '../widgets/inventory_photo_grid.dart';
 import '../widgets/inventory_submission_success.dart';
+import 'inventory_history_screen.dart';
 
 class InventoryReviewScreen extends StatefulWidget {
   const InventoryReviewScreen({
     super.key,
     required this.draft,
-    required this.mosqueName,
+    required this.mosque,
     required this.entries,
     required this.onConfirm,
   });
 
   final InventoryDraft draft;
-  final String mosqueName;
+  final Mosque mosque;
   final List<InventoryEntry> entries;
 
   final Future<InventorySubmissionResult> Function() onConfirm;
@@ -33,7 +35,6 @@ class _InventoryReviewScreenState extends State<InventoryReviewScreen> {
   static const _background = Color(0xFFFFF4E2);
 
   bool _isSubmitting = false;
-  bool _acceptedApiLimitations = false;
   bool _submissionFailed = false;
 
   String? _submitError;
@@ -55,8 +56,15 @@ class _InventoryReviewScreenState extends State<InventoryReviewScreen> {
       !_isSubmitting &&
       !_submissionFailed &&
       _photoError == null &&
-      _acceptedApiLimitations &&
       _result == null;
+
+  void _openHistory() {
+    Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => InventoryHistoryScreen(initialMosque: widget.mosque),
+      ),
+    );
+  }
 
   Future<void> _confirmSubmission() async {
     if (!_canSubmit) return;
@@ -91,6 +99,14 @@ class _InventoryReviewScreenState extends State<InventoryReviewScreen> {
           _submitError = 'انتهت جلسة الدخول. يرجى تسجيل الدخول مجددًا.';
         } else if (error.response?.statusCode == 403) {
           _submitError = 'ليس لديك صلاحية إرسال هذا التوثيق.';
+        } else if (error.response?.statusCode == 409) {
+          _submitError = 'يوجد توثيق مطابق. راجع سجل توثيقاتي.';
+        } else if (error.response?.statusCode == 422) {
+          final data = error.response?.data;
+          final message = data is Map ? data['message'] : null;
+          _submitError = message is String && message.trim().isNotEmpty
+              ? message.trim()
+              : 'راجع بيانات التوثيق والصور قبل إعادة الإرسال.';
         } else {
           _submitError =
               'تعذر تأكيد إرسال التوثيق. '
@@ -130,14 +146,15 @@ class _InventoryReviewScreenState extends State<InventoryReviewScreen> {
           backgroundColor: _background,
           foregroundColor: _brown,
         ),
-        body: result != null
-            ? InventorySubmissionSuccess(
-                result: result,
-                onDone: () {
-                  Navigator.of(context).pop(result);
-                },
-              )
-            : _buildReview(),
+        body: SafeArea(
+          child: result != null
+              ? InventorySubmissionSuccess(
+                  result: result,
+                  onViewHistory: _openHistory,
+                  onDone: () => Navigator.of(context).pop(result),
+                )
+              : _buildReview(),
+        ),
       ),
     );
   }
@@ -149,10 +166,9 @@ class _InventoryReviewScreenState extends State<InventoryReviewScreen> {
       padding: const EdgeInsets.all(16),
       children: [
         _section('بيانات المسجد والمشرف', [
-          Text('المسجد: ${widget.mosqueName}'),
+          Text('المسجد: ${widget.mosque.name}'),
           Text('المشرف: ${draft.supervisorName}'),
           Text('الجوال: ${draft.supervisorPhone}'),
-          Text('الصفة: ${draft.supervisorRole}'),
         ]),
         const SizedBox(height: 14),
 
@@ -204,43 +220,18 @@ class _InventoryReviewScreenState extends State<InventoryReviewScreen> {
             ]),
           ),
 
-        if (draft.generalNotes.trim().isNotEmpty)
-          _section('الملاحظات العامة', [Text(draft.generalNotes)]),
-
         const SizedBox(height: 16),
 
         if (photoError != null) _warningCard(photoError),
 
-        _section('تنبيه قبل الإرسال', [
-          const Text(
-            'واجهة الخادم الحالية لا تستقبل صفة المشرف '
-            'كحقل مستقل.',
-          ),
-
-          if (draft.generalNotes.trim().isNotEmpty)
-            const Text(
-              'الملاحظات العامة لن تُرسل حاليًا. '
-              'يمكنك العودة وإضافتها إلى ملاحظات العناصر.',
-            ),
-
-          CheckboxListTile(
-            contentPadding: EdgeInsets.zero,
-            controlAffinity: ListTileControlAffinity.leading,
-            value: _acceptedApiLimitations,
-            onChanged: _isSubmitting
-                ? null
-                : (value) {
-                    setState(() {
-                      _acceptedApiLimitations = value ?? false;
-                    });
-                  },
-            title: const Text('أوافق على الإرسال بالحقول المدعومة حاليًا.'),
-          ),
-        ]),
-
         if (_submitError != null) ...[
           const SizedBox(height: 12),
           _warningCard(_submitError!),
+          OutlinedButton.icon(
+            onPressed: _openHistory,
+            icon: const Icon(Icons.history),
+            label: const Text('مراجعة سجل توثيقاتي'),
+          ),
         ],
 
         const SizedBox(height: 16),

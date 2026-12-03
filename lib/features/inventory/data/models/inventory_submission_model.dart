@@ -1,11 +1,14 @@
 import '../../domain/entities/inventory_draft.dart';
+import '../../domain/policies/inventory_photo_policy.dart';
 
 class InventorySubmissionModel {
-  InventorySubmissionModel({required this.draft, required List<int> photoIds})
-    : photoIds = List.unmodifiable(photoIds);
+  InventorySubmissionModel({
+    required this.draft,
+    required List<List<int>> photoIds,
+  }) : photoIds = List.unmodifiable(photoIds.map(List<int>.unmodifiable));
 
   final InventoryDraft draft;
-  final List<int> photoIds;
+  final List<List<int>> photoIds;
 
   Map<String, dynamic> toJson() {
     final error = draft.validate();
@@ -18,7 +21,12 @@ class InventorySubmissionModel {
       throw const FormatException('عدد معرّفات الصور لا يطابق عدد الموجودات.');
     }
 
-    if (photoIds.any((id) => id < 0)) {
+    final photoError = InventoryPhotoPolicy.validateForSubmission(
+      photoIds.map((ids) => ids.length),
+    );
+    if (photoError != null) throw FormatException(photoError);
+
+    if (photoIds.expand((ids) => ids).any((id) => id <= 0)) {
       throw const FormatException('يوجد معرّف صورة غير صالح.');
     }
 
@@ -33,7 +41,7 @@ class InventorySubmissionModel {
           'item_title': item.title.trim(),
           'qty_total': item.qtyTotal,
           'qty_damaged': item.qtyDamaged,
-          'photo': photoIds[index],
+          'photo_ids': photoIds[index].toSet().toList(),
           'notes': item.notes.trim(),
         };
       }),

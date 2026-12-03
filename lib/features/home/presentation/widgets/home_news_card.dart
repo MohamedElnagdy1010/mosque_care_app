@@ -6,15 +6,13 @@ class HomeNewsCard extends StatelessWidget {
     required this.title,
     required this.description,
     required this.image,
-    required this.date,
-    this.onTap,
+    required this.onTap,
   });
 
   final String title;
   final String description;
   final String image;
-  final String date;
-  final VoidCallback? onTap;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -63,20 +61,7 @@ class HomeNewsCard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 8),
-                    Row(
-                      children: [
-                        const Icon(
-                          Icons.calendar_today_outlined,
-                          size: 13,
-                          color: brown,
-                        ),
-                        const SizedBox(width: 5),
-                        Text(
-                          date,
-                          style: const TextStyle(fontSize: 10, color: brown),
-                        ),
-                      ],
-                    ),
+                    const Icon(Icons.open_in_new, size: 16, color: brown),
                   ],
                 ),
               ),

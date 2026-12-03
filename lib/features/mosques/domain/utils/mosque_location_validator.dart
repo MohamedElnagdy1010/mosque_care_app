@@ -11,7 +11,8 @@ class MosqueLocationValidator {
       return false;
     }
 
-    return latitude.isFinite &&
+    return (latitude != 0 || longitude != 0) &&
+        latitude.isFinite &&
         longitude.isFinite &&
         latitude >= -90 &&
         latitude <= 90 &&

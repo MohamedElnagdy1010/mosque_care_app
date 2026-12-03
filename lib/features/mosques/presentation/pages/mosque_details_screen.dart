@@ -76,6 +76,10 @@ class MosqueDetailsScreen extends StatelessWidget {
     final showOperationalDetails =
         MosquePermissions.canViewOperationalDetails(effectiveRole) &&
         canViewMosque;
+    final visit = lastVisit;
+    final mosqueRequests = requests
+        .where((request) => request.mosqueId == mosqueId)
+        .toList();
     final districtName = neighborhood.trim();
 
     final districtLabel = districtName.isEmpty
@@ -235,40 +239,27 @@ class MosqueDetailsScreen extends StatelessWidget {
                       MosqueNeedsCard(mosqueId: mosqueId)
                     else
                       MosqueNeedsLockedCard(onLogin: () => _openLogin(context)),
-                    const SizedBox(height: 14),
-
-                    MosqueLastVisitCard(
-                      visitDate:
-                          lastVisit != null &&
-                              lastVisit!.mosqueId == mosqueId &&
-                              lastVisit!.status == 'مكتملة'
-                          ? '${lastVisit!.visitDate.day}/'
-                                '${lastVisit!.visitDate.month}/'
-                                '${lastVisit!.visitDate.year}'
-                          : null,
-                      serviceType:
-                          lastVisit != null &&
-                              lastVisit!.mosqueId == mosqueId &&
-                              lastVisit!.status == 'مكتملة'
-                          ? lastVisit!.serviceType
-                          : null,
-                      visitStatus:
-                          lastVisit != null &&
-                              lastVisit!.mosqueId == mosqueId &&
-                              lastVisit!.status == 'مكتملة'
-                          ? lastVisit!.status
-                          : null,
-                    ),
+                    if (visit != null &&
+                        visit.mosqueId == mosqueId &&
+                        visit.status == 'مكتملة') ...[
+                      const SizedBox(height: 14),
+                      MosqueLastVisitCard(
+                        visitDate:
+                            '${visit.visitDate.day}/${visit.visitDate.month}/${visit.visitDate.year}',
+                        serviceType: visit.serviceType,
+                        visitStatus: visit.status,
+                      ),
+                    ],
                   ],
 
                   // Keep account-specific request history protected.
                   if (effectiveRole == UserRole.authenticatedUser &&
-                      canViewMosque) ...[
+                      canViewMosque &&
+                      mosqueRequests.isNotEmpty) ...[
                     const SizedBox(height: 14),
 
                     MosqueRecentRequestsCard(
-                      requests: requests
-                          .where((request) => request.mosqueId == mosqueId)
+                      requests: mosqueRequests
                           .map(
                             (request) => MosqueRequestItem(
                               title: request.title,

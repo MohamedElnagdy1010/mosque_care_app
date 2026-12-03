@@ -10,20 +10,8 @@ import '../cubit/mosques/mosques_state.dart';
 import '../widgets/mosque_card.dart';
 import '../widgets/mosque_search_bar.dart';
 
-import 'mosque_details_screen.dart';
-import '../../../../core/network/api_client.dart';
-import '../../data/repositories/remote_mosque_repository.dart';
-import '../cubit/mosque_details/mosque_details_cubit.dart';
-import '../cubit/mosque_details/mosque_details_state.dart';
-import '../widgets/mosque_details_skeleton.dart';
-
 import '../widgets/mosques_list_skeleton.dart';
-
-import '../../data/repositories/mosque_needs_repository.dart';
-import '../cubit/mosque_needs/mosque_needs_cubit.dart';
-
-import '../../../auth/presentation/cubit/auth_cubit.dart';
-import '../models/mosque_permissions.dart';
+import 'mosque_details_route.dart';
 
 class MosquesScreen extends StatefulWidget {
   const MosquesScreen({
@@ -236,118 +224,10 @@ class _MosquesScreenState extends State<MosquesScreen> {
                               return;
                             }
 
-                            final authState = context.read<AuthCubit>().state;
-
-                            final routeRole =
-                                widget.role == UserRole.authenticatedUser &&
-                                    authState.status ==
-                                        AuthStatus.authenticated &&
-                                    authState.user != null
-                                ? UserRole.authenticatedUser
-                                : UserRole.visitor;
-
-                            final canViewNeedDetails =
-                                MosquePermissions.canViewNeedDetails(routeRole);
-
-                            // Load public mosque details for all users.
                             Navigator.of(context).push(
-                              MaterialPageRoute<void>(
-                                builder: (routeContext) => MultiBlocProvider(
-                                  providers: [
-                                    BlocProvider<MosqueDetailsCubit>(
-                                      create: (_) => MosqueDetailsCubit(
-                                        RemoteMosqueRepository(
-                                          routeContext.read<ApiClient>(),
-                                        ),
-                                      )..loadMosque(mosque.id),
-                                    ),
-                                    if (canViewNeedDetails)
-                                      BlocProvider<MosqueNeedsCubit>(
-                                        create: (_) => MosqueNeedsCubit(
-                                          MosqueNeedsRepository(
-                                            routeContext.read<ApiClient>(),
-                                          ),
-                                        )..loadNeeds(mosque.id),
-                                      ),
-                                  ],
-
-                                  child:
-                                      BlocBuilder<
-                                        MosqueDetailsCubit,
-                                        MosqueDetailsState
-                                      >(
-                                        builder: (context, state) {
-                                          if (state is MosqueDetailsInitial ||
-                                              state is MosqueDetailsLoading) {
-                                            return const MosqueDetailsSkeleton();
-                                          }
-
-                                          if (state is MosqueDetailsError) {
-                                            return Scaffold(
-                                              backgroundColor: const Color(
-                                                0xFFFFF4E2,
-                                              ),
-                                              appBar: AppBar(
-                                                title: const Text(
-                                                  'تفاصيل المسجد',
-                                                ),
-                                                backgroundColor: const Color(
-                                                  0xFFFFF4E2,
-                                                ),
-                                              ),
-                                              body: Center(
-                                                child: Column(
-                                                  mainAxisSize:
-                                                      MainAxisSize.min,
-                                                  children: [
-                                                    Text(
-                                                      state.message,
-                                                      textAlign:
-                                                          TextAlign.center,
-                                                    ),
-                                                    const SizedBox(height: 12),
-                                                    OutlinedButton.icon(
-                                                      onPressed: () {
-                                                        context
-                                                            .read<
-                                                              MosqueDetailsCubit
-                                                            >()
-                                                            .loadMosque(
-                                                              mosque.id,
-                                                            );
-                                                      },
-                                                      icon: const Icon(
-                                                        Icons.refresh,
-                                                      ),
-                                                      label: const Text(
-                                                        'إعادة المحاولة',
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            );
-                                          }
-
-                                          if (state is MosqueDetailsLoaded) {
-                                            final updatedMosque = state.mosque;
-
-                                            return MosqueDetailsScreen(
-                                              mosqueId: updatedMosque.id,
-                                              name: updatedMosque.name,
-                                              neighborhood:
-                                                  updatedMosque.neighborhood,
-                                              locationUrl:
-                                                  updatedMosque.locationUrl,
-                                              role: routeRole,
-                                              mosque: updatedMosque,
-                                            );
-                                          }
-
-                                          return const SizedBox.shrink();
-                                        },
-                                      ),
-                                ),
+                              mosqueDetailsRoute(
+                                mosqueId: mosque.id,
+                                role: widget.role,
                               ),
                             );
                           },

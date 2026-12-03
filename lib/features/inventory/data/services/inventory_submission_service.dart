@@ -51,33 +51,23 @@ class InventorySubmissionService {
       throw FormatException(photoError);
     }
 
-    // The current API payload supports one photo ID.
-    // Prevent accidental data loss if the policy changes
-    // before the API model is updated.
-    if (photos.any((files) => files.length > 1)) {
-      throw const FormatException(
-        'صيغة الإرسال الحالية لا تدعم الصور المتعددة.',
-      );
-    }
-
     _isSubmitting = true;
 
     try {
-      final photoIds = <int>[];
+      final photoIds = <List<int>>[];
 
       for (final files in photos) {
-        if (files.isEmpty) {
-          photoIds.add(0);
-          continue;
+        final itemIds = <int>[];
+        for (final file in files) {
+          final photoId = await photoRepository.uploadPhoto(file);
+
+          if (photoId <= 0) {
+            throw const FormatException('لم يتم استلام معرّف صورة صالح.');
+          }
+          itemIds.add(photoId);
         }
 
-        final photoId = await photoRepository.uploadPhoto(files.single);
-
-        if (photoId <= 0) {
-          throw const FormatException('لم يتم استلام معرّف صورة صالح.');
-        }
-
-        photoIds.add(photoId);
+        photoIds.add(itemIds);
       }
 
       final submission = InventorySubmissionModel(

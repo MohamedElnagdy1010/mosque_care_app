@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:url_launcher/url_launcher.dart';
+
+import '../../../../core/widgets/riwaq_osm_layer.dart';
 
 class MosqueLocationPickerScreen extends StatefulWidget {
   const MosqueLocationPickerScreen({super.key, this.initialLocation});
@@ -50,65 +51,36 @@ class _MosqueLocationPickerScreenState
             ),
           ),
           Expanded(
-            child: Stack(
+            child: FlutterMap(
+              options: MapOptions(
+                initialCenter: location ?? _defaultCenter,
+                initialZoom: 15,
+                maxZoom: 19,
+                onTap: (_, point) {
+                  setState(() {
+                    _selectedLocation = point;
+                  });
+                },
+              ),
               children: [
-                FlutterMap(
-                  options: MapOptions(
-                    initialCenter: location ?? _defaultCenter,
-                    initialZoom: 15,
-                    maxZoom: 19,
-                    onTap: (_, point) {
-                      setState(() {
-                        _selectedLocation = point;
-                      });
-                    },
-                  ),
-                  children: [
-                    TileLayer(
-                      urlTemplate:
-                          'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                      userAgentPackageName: 'com.example.mosqueCareApp',
-                    ),
-                    if (location != null)
-                      MarkerLayer(
-                        markers: [
-                          Marker(
-                            point: location,
-                            width: 48,
-                            height: 48,
-                            alignment: Alignment.topCenter,
-                            child: const Icon(
-                              Icons.location_on,
-                              color: _brown,
-                              size: 48,
-                            ),
-                          ),
-                        ],
-                      ),
-                  ],
-                ),
-                Positioned(
-                  bottom: 4,
-                  right: 4,
-                  child: Material(
-                    color: Colors.white,
-                    child: InkWell(
-                      onTap: () async {
-                        await launchUrl(
-                          Uri.parse('https://www.openstreetmap.org/copyright'),
-                          mode: LaunchMode.externalApplication,
-                        );
-                      },
-                      child: const Padding(
-                        padding: EdgeInsets.all(4),
-                        child: Text(
-                          '© OpenStreetMap contributors',
-                          style: TextStyle(fontSize: 10),
+                const RiwaqOsmTileLayer(),
+                if (location != null)
+                  MarkerLayer(
+                    markers: [
+                      Marker(
+                        point: location,
+                        width: 48,
+                        height: 48,
+                        alignment: Alignment.topCenter,
+                        child: const Icon(
+                          Icons.location_on,
+                          color: _brown,
+                          size: 48,
                         ),
                       ),
-                    ),
+                    ],
                   ),
-                ),
+                const RiwaqOsmAttribution(),
               ],
             ),
           ),

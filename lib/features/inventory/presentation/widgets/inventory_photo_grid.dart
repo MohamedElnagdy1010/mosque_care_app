@@ -1,15 +1,22 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
 class InventoryPhotoGrid extends StatelessWidget {
-  const InventoryPhotoGrid({super.key, required this.photos, this.onRemove});
+  const InventoryPhotoGrid({super.key, required this.photos, this.onRemove})
+    : photoUrls = const [];
+
+  const InventoryPhotoGrid.network({super.key, required this.photoUrls})
+    : photos = const [],
+      onRemove = null;
 
   final List<XFile> photos;
+  final List<String> photoUrls;
   final ValueChanged<String>? onRemove;
 
-  void _previewPhoto(BuildContext context, XFile photo) {
+  void _previewPhoto(BuildContext context, ImageProvider image) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => Scaffold(
@@ -23,8 +30,8 @@ class InventoryPhotoGrid extends StatelessWidget {
             child: InteractiveViewer(
               minScale: 0.5,
               maxScale: 5,
-              child: Image.file(
-                File(photo.path),
+              child: Image(
+                image: image,
                 fit: BoxFit.contain,
                 errorBuilder: (_, error, stackTrace) {
                   return const Text(
@@ -42,45 +49,53 @@ class InventoryPhotoGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (photos.isEmpty) {
+    final isRemote = photoUrls.isNotEmpty;
+    final count = isRemote ? photoUrls.length : photos.length;
+    if (count == 0) {
       return const SizedBox.shrink();
     }
 
     return GridView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      itemCount: photos.length,
+      itemCount: count,
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 3,
         crossAxisSpacing: 8,
         mainAxisSpacing: 8,
       ),
       itemBuilder: (context, index) {
-        final photo = photos[index];
+        final path = isRemote ? photoUrls[index] : photos[index].path;
+        final ImageProvider image = isRemote || kIsWeb
+            ? NetworkImage(path)
+            : FileImage(File(path));
 
         return Stack(
-          key: ValueKey(photo.path),
+          key: ValueKey(path),
           fit: StackFit.expand,
           children: [
-            GestureDetector(
-              onTap: () => _previewPhoto(context, photo),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(12),
-                child: Image.file(
-                  File(photo.path),
-                  fit: BoxFit.cover,
-                  cacheWidth: 400,
-                  errorBuilder: (_, error, stackTrace) {
-                    return const ColoredBox(
-                      color: Color(0xFFF3EBDD),
-                      child: Center(
-                        child: Icon(
-                          Icons.broken_image_outlined,
-                          color: Colors.grey,
+            Semantics(
+              label: 'معاينة الصورة ${index + 1}',
+              button: true,
+              child: GestureDetector(
+                onTap: () => _previewPhoto(context, image),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: Image(
+                    image: ResizeImage.resizeIfNeeded(400, null, image),
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, error, stackTrace) {
+                      return const ColoredBox(
+                        color: Color(0xFFF3EBDD),
+                        child: Center(
+                          child: Icon(
+                            Icons.broken_image_outlined,
+                            color: Colors.grey,
+                          ),
                         ),
-                      ),
-                    );
-                  },
+                      );
+                    },
+                  ),
                 ),
               ),
             ),
@@ -100,7 +115,7 @@ class InventoryPhotoGrid extends StatelessWidget {
                     ),
                     iconSize: 20,
                     color: Colors.white,
-                    onPressed: () => onRemove!(photo.path),
+                    onPressed: () => onRemove!(path),
                     icon: const Icon(Icons.close),
                   ),
                 ),

@@ -43,7 +43,7 @@ class _HomeHeroBannerState extends State<HomeHeroBanner> {
   static const banners = [
     HeroBannerItem(
       image: 'assets/images/home/banner_1.png',
-      title: 'رِواق للعناية ببيوت الله',
+      title: 'خادم للعناية ببيوت الله',
       description: 'نظافة وصيانة وعناية مستدامة بالمساجد',
     ),
     HeroBannerItem(

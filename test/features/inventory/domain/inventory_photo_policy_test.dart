@@ -4,33 +4,19 @@ import 'package:mosque_care_app/features/inventory/domain/policies/inventory_pho
 
 void main() {
   group('InventoryPhotoPolicy', () {
-    test('supports five photos locally', () {
-      expect(InventoryPhotoPolicy.maxLocalPhotos, 5);
-    });
-
-    test('current API supports one photo', () {
-      expect(InventoryPhotoPolicy.maxApiPhotos, 1);
-
-      expect(InventoryPhotoPolicy.supportsMultiplePhotos, isFalse);
-    });
-
     test('allows inventory without photos', () {
       expect(InventoryPhotoPolicy.validateForSubmission([0, 0, 0]), isNull);
     });
 
-    test('allows one photo per item', () {
-      expect(InventoryPhotoPolicy.validateForSubmission([1, 0, 1]), isNull);
+    test('allows up to ten photos per item', () {
+      expect(InventoryPhotoPolicy.validateForSubmission([1, 0, 10]), isNull);
     });
 
-    test('rejects multiple photos for current API', () {
+    test('rejects more than ten photos per item', () {
       expect(
-        InventoryPhotoPolicy.validateForSubmission([1, 3]),
+        InventoryPhotoPolicy.validateForSubmission([1, 11]),
         contains('العنصر 2'),
       );
-    });
-
-    test('rejects more than five photos', () {
-      expect(InventoryPhotoPolicy.validateForSubmission([6]), isNotNull);
     });
 
     test('rejects negative photo counts', () {

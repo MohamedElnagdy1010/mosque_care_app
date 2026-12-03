@@ -11,11 +11,6 @@ import '../widgets/home_role_actions_section.dart';
 import '../widgets/home_services_section.dart';
 import '../widgets/home_stats_section.dart';
 
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../auth/presentation/cubit/auth_cubit.dart';
-import '../../../auth/presentation/pages/profile_screen.dart';
-
 class HomeScreen extends StatelessWidget {
   const HomeScreen({
     super.key,
@@ -23,41 +18,23 @@ class HomeScreen extends StatelessWidget {
     this.onTabSelected,
     this.onLogin,
     this.onLogout,
+    this.onProfile,
   });
 
   final UserRole role;
   final ValueChanged<int>? onTabSelected;
   final VoidCallback? onLogin;
   final VoidCallback? onLogout;
+  final VoidCallback? onProfile;
 
   static const Color darkBrown = Color(0xFF4A2A16);
   static const Color gold = Color(0xFFD6A343);
-
-  void _openProfile(BuildContext context) {
-    final authState = context.read<AuthCubit>().state;
-
-    if (authState.status == AuthStatus.loading) {
-      return;
-    }
-
-    if (authState.status != AuthStatus.authenticated ||
-        authState.user == null) {
-      onLogin?.call();
-      return;
-    }
-
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => ProfileScreen(onLogout: onLogout),
-      ),
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFFFF4E2),
-      appBar: HomeAppbar(onProfilePressed: () => _openProfile(context)),
+      appBar: HomeAppbar(onProfilePressed: onProfile),
       drawer: HomeDrawer(
         role: role,
         onTabSelected: onTabSelected,

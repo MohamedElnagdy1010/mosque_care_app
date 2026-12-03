@@ -6,10 +6,12 @@ class InventorySubmissionSuccess extends StatelessWidget {
   const InventorySubmissionSuccess({
     super.key,
     required this.result,
+    required this.onViewHistory,
     required this.onDone,
   });
 
   final InventorySubmissionResult result;
+  final VoidCallback onViewHistory;
   final VoidCallback onDone;
 
   static const _brown = Color(0xFF4A2A16);
@@ -75,6 +77,12 @@ class InventorySubmissionSuccess extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 24),
+          OutlinedButton.icon(
+            onPressed: onViewHistory,
+            icon: const Icon(Icons.history),
+            label: const Text('عرض سجل توثيقاتي'),
+          ),
+          const SizedBox(height: 8),
           ElevatedButton.icon(
             onPressed: onDone,
             icon: const Icon(Icons.check),

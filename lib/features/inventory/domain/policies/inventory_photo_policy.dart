@@ -1,13 +1,7 @@
 class InventoryPhotoPolicy {
   InventoryPhotoPolicy._();
 
-  // Maximum number supported by the application.
-  static const int maxLocalPhotos = 5;
-
-  // Maximum number currently supported by the API.
-  static const int maxApiPhotos = 1;
-
-  static bool get supportsMultiplePhotos => maxApiPhotos > 1;
+  static const int maxPhotosPerItem = 10;
 
   static String? validateForSubmission(Iterable<int> photoCounts) {
     var index = 0;
@@ -15,14 +9,13 @@ class InventoryPhotoPolicy {
     for (final count in photoCounts) {
       index++;
 
-      if (count < 0 || count > maxLocalPhotos) {
+      if (count < 0) {
         return 'العنصر $index: عدد الصور غير صالح.';
       }
 
-      if (count > maxApiPhotos) {
+      if (count > maxPhotosPerItem) {
         return 'العنصر $index يحتوي على $count صور. '
-            'يدعم الخادم حاليًا صورة واحدة لكل عنصر. '
-            'يرجى العودة للتعديل.';
+            'الحد الأقصى $maxPhotosPerItem صور لكل عنصر.';
       }
     }
 

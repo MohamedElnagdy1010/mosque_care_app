@@ -5,6 +5,8 @@ class HomeAppbar extends StatelessWidget implements PreferredSizeWidget {
 
   final VoidCallback? onProfilePressed;
   static const Color darkBrown = Color(0xFF4A2A16);
+  static const double _logoWidth = 95;
+  static const double _profileWidth = 48;
 
   @override
   Size get preferredSize => const Size.fromHeight(85);
@@ -17,52 +19,61 @@ class HomeAppbar extends StatelessWidget implements PreferredSizeWidget {
       automaticallyImplyLeading: true,
       toolbarHeight: 85,
       titleSpacing: 12,
-      title: Row(
-        children: [
-          // اسم التطبيق
-          Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Image.asset(
-                'assets/images/home/name.png',
-                height: 42,
-                fit: BoxFit.contain,
+      title: LayoutBuilder(
+        builder: (context, constraints) => Row(
+          children: [
+            SizedBox(
+              width: (constraints.maxWidth - _logoWidth - _profileWidth)
+                  .clamp(0, 104)
+                  .toDouble(),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const SizedBox(
+                    height: 42,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        'خادم',
+                        style: TextStyle(
+                          fontSize: 30,
+                          color: darkBrown,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      'منصة العناية ببيوت الله',
+                      style: TextStyle(fontSize: 10, color: darkBrown),
+                    ),
+                  ),
+                ],
               ),
-              const Text(
-                'منصة العناية ببيوت الله',
-                style: TextStyle(fontSize: 10, color: darkBrown),
-              ),
-            ],
-          ),
-
-          const Spacer(),
-
-          // شعار الجمعية
-          Image.asset(
-            'assets/images/home/logo.png',
-            height: 80,
-            width: 95,
-            fit: BoxFit.contain,
-          ),
-
-          const Spacer(),
-
-          // الإشعارات
-          IconButton(
-            onPressed: () {},
-            icon: const Icon(
-              Icons.notifications_none_rounded,
-              color: darkBrown,
             ),
-          ),
-
-          // الحساب
-          IconButton(
-            onPressed: onProfilePressed,
-            tooltip: 'حسابي',
-            icon: const Icon(Icons.person_outline_rounded, color: darkBrown),
-          ),
-        ],
+            const Spacer(),
+            Image.asset(
+              'assets/images/home/logo.png',
+              height: 80,
+              width: _logoWidth,
+              fit: BoxFit.contain,
+            ),
+            const Spacer(),
+            SizedBox(
+              width: _profileWidth,
+              child: IconButton(
+                onPressed: onProfilePressed,
+                tooltip: 'حسابي',
+                icon: const Icon(
+                  Icons.person_outline_rounded,
+                  color: darkBrown,
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

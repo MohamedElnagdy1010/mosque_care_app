@@ -8,11 +8,8 @@ import '../cubit/catalog/catalog_state.dart';
 import '../../domain/entities/request_draft.dart';
 import '../widgets/request_supervisor_fields.dart';
 
-import '../../../home/presentation/models/user_role.dart';
 import '../../../mosques/domain/entities/mosque.dart';
-import '../../../mosques/data/repositories/remote_mosque_repository.dart';
-import '../../../mosques/presentation/cubit/mosques/mosques_cubit.dart';
-import '../../../mosques/presentation/pages/mosques_screen.dart';
+import '../../../mosques/presentation/pages/mosque_picker_route.dart';
 
 import '../widgets/request_selected_needs_section.dart';
 
@@ -69,19 +66,7 @@ class _ServiceRequestContentState extends State<_ServiceRequestContent> {
   NewMosqueDraft? _newMosque;
 
   Future<void> _chooseMosque() async {
-    final selected = await Navigator.of(context).push<Mosque>(
-      MaterialPageRoute<Mosque>(
-        builder: (routeContext) => BlocProvider(
-          create: (context) =>
-              MosquesCubit(RemoteMosqueRepository(context.read<ApiClient>()))
-                ..loadMosques(),
-          child: const MosquesScreen(
-            role: UserRole.authenticatedUser,
-            selectionMode: true,
-          ),
-        ),
-      ),
-    );
+    final selected = await pickMosque(context);
 
     if (!mounted || selected == null) return;
 

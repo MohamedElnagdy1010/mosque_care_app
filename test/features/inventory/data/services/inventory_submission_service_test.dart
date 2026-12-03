@@ -24,7 +24,7 @@ class FakePhotoRepository implements RequestPhotoRepository {
   }
 }
 
-class FakeInventoryRepository implements InventoryRepository {
+class FakeInventoryRepository extends Fake implements InventoryRepository {
   FakeInventoryRepository(this.submit);
 
   final Future<InventorySubmissionResult> Function(InventorySubmissionModel)
@@ -46,7 +46,6 @@ InventoryDraft validDraft({int mosqueId = 1486}) {
     mosqueId: mosqueId,
     supervisorName: 'محمد أحمد',
     supervisorPhone: '0501234567',
-    supervisorRole: 'مشرف',
     items: [
       const InventoryItemDraft().copyWith(
         categoryKey: 'maintenance_hvac',
@@ -74,7 +73,8 @@ void main() {
   late InventorySubmissionService service;
 
   setUp(() {
-    photoRepository = FakePhotoRepository((_) async => 301);
+    var nextPhotoId = 301;
+    photoRepository = FakePhotoRepository((_) async => nextPhotoId++);
 
     inventoryRepository = FakeInventoryRepository(
       (_) async => InventorySubmissionResult(inventoryIds: [501, 502]),
@@ -90,17 +90,20 @@ void main() {
     final result = await service.submit(
       draft: validDraft(),
       itemPhotos: [
-        [XFile('/tmp/ac.jpg')],
-        [],
+        [XFile('/tmp/ac.jpg'), XFile('/tmp/ac2.jpg')],
+        [XFile('/tmp/bulb.jpg')],
       ],
     );
 
     expect(result.inventoryIds, [501, 502]);
-    expect(photoRepository.uploadedPhotos.length, 1);
+    expect(photoRepository.uploadedPhotos.length, 3);
 
     final submission = inventoryRepository.submissions.single;
 
-    expect(submission.photoIds, [301, 0]);
+    expect(submission.photoIds, [
+      [301, 302],
+      [303],
+    ]);
     expect(submission.draft.totalQuantity, 30);
     expect(submission.draft.damagedQuantity, 7);
     expect(service.isSubmitting, isFalse);
@@ -111,16 +114,16 @@ void main() {
 
     expect(photoRepository.uploadedPhotos, isEmpty);
 
-    expect(inventoryRepository.submissions.single.photoIds, [0, 0]);
+    expect(inventoryRepository.submissions.single.photoIds, [[], []]);
   });
 
-  test('rejects multiple photos before any upload', () async {
+  test('rejects more than ten photos before any upload', () async {
     await expectLater(
       service.submit(
         draft: validDraft(),
         itemPhotos: [
           [XFile('/tmp/ac.jpg')],
-          [XFile('/tmp/bulb1.jpg'), XFile('/tmp/bulb2.jpg')],
+          List.generate(11, (index) => XFile('/tmp/bulb_$index.jpg')),
         ],
       ),
       throwsA(isA<FormatException>()),

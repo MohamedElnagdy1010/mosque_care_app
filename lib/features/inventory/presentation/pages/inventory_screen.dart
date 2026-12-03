@@ -2,31 +2,24 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/network/api_client.dart';
-
-import '../../../home/presentation/models/user_role.dart';
-
+import '../../../auth/presentation/cubit/auth_cubit.dart';
+import '../../../auth/presentation/widgets/auth_guard.dart';
 import '../../../mosques/domain/entities/mosque.dart';
-import '../../../mosques/data/repositories/remote_mosque_repository.dart';
-import '../../../mosques/presentation/cubit/mosques/mosques_cubit.dart';
-import '../../../mosques/presentation/pages/mosques_screen.dart';
-
-import '../../../requests/presentation/widgets/request_supervisor_fields.dart';
-
-import '../../domain/entities/inventory_draft.dart';
-import '../cubit/inventory_cubit.dart';
-import '../widgets/inventory_item_card.dart';
-import 'inventory_review_screen.dart';
-
+import '../../../mosques/presentation/pages/mosque_picker_route.dart';
+import '../../../requests/data/repositories/request_photo_repository.dart';
 import '../../../requests/data/repositories/service_catalog_repository.dart';
 import '../../../requests/presentation/cubit/catalog/catalog_cubit.dart';
 import '../../../requests/presentation/cubit/catalog/catalog_state.dart';
-import '../../../auth/presentation/widgets/auth_guard.dart';
-
-import '../../../requests/data/repositories/request_photo_repository.dart';
-
+import '../../../requests/presentation/widgets/request_supervisor_fields.dart';
 import '../../data/models/inventory_submission_model.dart';
 import '../../data/repositories/inventory_repository.dart';
 import '../../data/services/inventory_submission_service.dart';
+import '../../domain/entities/inventory_draft.dart';
+import '../cubit/inventory_cubit.dart';
+import '../widgets/inventory_category_selector.dart';
+import '../widgets/inventory_load_error.dart';
+import 'inventory_history_screen.dart';
+import 'inventory_review_screen.dart';
 
 class InventoryScreen extends StatelessWidget {
   const InventoryScreen({super.key});
@@ -62,26 +55,25 @@ class _InventoryContentState extends State<_InventoryContent> {
 
   final _nameController = TextEditingController();
   final _phoneController = TextEditingController();
-  final _roleController = TextEditingController();
-  final _notesController = TextEditingController();
 
   Mosque? _selectedMosque;
 
-  Future<void> _chooseMosque() async {
-    final apiClient = context.read<ApiClient>();
-
-    final selected = await Navigator.of(context).push<Mosque>(
-      MaterialPageRoute<Mosque>(
-        builder: (_) => BlocProvider(
-          create: (_) =>
-              MosquesCubit(RemoteMosqueRepository(apiClient))..loadMosques(),
-          child: const MosquesScreen(
-            role: UserRole.authenticatedUser,
-            selectionMode: true,
-          ),
-        ),
-      ),
+  @override
+  void initState() {
+    super.initState();
+    final user = context.read<AuthCubit>().state.user;
+    _nameController.text = user?.displayName.trim() ?? '';
+    final phone = user?.phone.trim().replaceFirst(
+      RegExp(r'^\+966(?=5\d{8}$)'),
+      '0',
     );
+    if (phone != null && RegExp(r'^05\d{8}$').hasMatch(phone)) {
+      _phoneController.text = phone;
+    }
+  }
+
+  Future<void> _chooseMosque() async {
+    final selected = await pickMosque(context);
 
     if (!mounted || selected == null) return;
 
@@ -91,12 +83,11 @@ class _InventoryContentState extends State<_InventoryContent> {
   }
 
   Future<void> _reviewInventory(InventoryState state) async {
+    final mosque = _selectedMosque;
     final draft = InventoryDraft(
-      mosqueId: int.tryParse(_selectedMosque?.id ?? '') ?? 0,
+      mosqueId: int.tryParse(mosque?.id ?? '') ?? 0,
       supervisorName: _nameController.text,
       supervisorPhone: _phoneController.text,
-      supervisorRole: _roleController.text,
-      generalNotes: _notesController.text,
       items: state.entries.map((entry) => entry.item).toList(),
     );
 
@@ -124,14 +115,12 @@ class _InventoryContentState extends State<_InventoryContent> {
         .map((entry) => entry.photos.toList())
         .toList(growable: false);
 
-    final mosqueName = _selectedMosque!.name;
-
     final result = await Navigator.of(context).push<InventorySubmissionResult>(
       MaterialPageRoute<InventorySubmissionResult>(
         builder: (_) => AuthGuard(
           builder: (_) => InventoryReviewScreen(
             draft: draft,
-            mosqueName: mosqueName,
+            mosque: mosque!,
             entries: entries,
             onConfirm: () {
               return submissionService.submit(
@@ -146,8 +135,6 @@ class _InventoryContentState extends State<_InventoryContent> {
 
     if (!mounted || result == null) return;
 
-    // Close the completed form.
-    // Opening InventoryScreen again creates a fresh Cubit.
     Navigator.of(context).pop();
   }
 
@@ -155,65 +142,11 @@ class _InventoryContentState extends State<_InventoryContent> {
   void dispose() {
     _nameController.dispose();
     _phoneController.dispose();
-    _roleController.dispose();
-    _notesController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final catalogState = context.watch<CatalogCubit>().state;
-
-    if (catalogState is! CatalogLoaded) {
-      return Scaffold(
-        backgroundColor: _background,
-        appBar: AppBar(
-          title: const Text('توثيق الموجودات'),
-          centerTitle: true,
-          backgroundColor: _background,
-          foregroundColor: _brown,
-        ),
-        body: Center(
-          child: catalogState is CatalogError
-              ? Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(catalogState.message, textAlign: TextAlign.center),
-                      const SizedBox(height: 14),
-                      OutlinedButton.icon(
-                        onPressed: () {
-                          context.read<CatalogCubit>().loadCatalog();
-                        },
-                        icon: const Icon(Icons.refresh),
-                        label: const Text('إعادة المحاولة'),
-                      ),
-                    ],
-                  ),
-                )
-              : const CircularProgressIndicator(),
-        ),
-      );
-    }
-
-    final categories = catalogState.catalog.categories
-        .where((category) => category.items.isNotEmpty)
-        .toList();
-
-    if (categories.isEmpty) {
-      return Scaffold(
-        backgroundColor: _background,
-        appBar: AppBar(
-          title: const Text('توثيق الموجودات'),
-          centerTitle: true,
-          backgroundColor: _background,
-          foregroundColor: _brown,
-        ),
-        body: const Center(child: Text('لا توجد خدمات متاحة للتوثيق حاليًا.')),
-      );
-    }
-
     return Scaffold(
       backgroundColor: _background,
       appBar: AppBar(
@@ -221,110 +154,132 @@ class _InventoryContentState extends State<_InventoryContent> {
         centerTitle: true,
         backgroundColor: _background,
         foregroundColor: _brown,
+        actions: [
+          IconButton(
+            tooltip: 'سجل توثيقاتي',
+            icon: const Icon(Icons.history),
+            onPressed: () => Navigator.of(context).push<void>(
+              MaterialPageRoute<void>(
+                builder: (_) =>
+                    InventoryHistoryScreen(initialMosque: _selectedMosque),
+              ),
+            ),
+          ),
+        ],
       ),
-      body: BlocBuilder<InventoryCubit, InventoryState>(
-        builder: (context, state) {
-          final cubit = context.read<InventoryCubit>();
+      body: SafeArea(child: _buildBody(context)),
+    );
+  }
 
-          return ListView(
-            padding: const EdgeInsets.all(16),
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            children: [
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      'بيانات المسجد',
-                      style: TextStyle(
-                        color: _brown,
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                      ),
+  Widget _buildBody(BuildContext context) {
+    final catalogState = context.watch<CatalogCubit>().state;
+
+    if (catalogState is! CatalogLoaded) {
+      return catalogState is CatalogError
+          ? InventoryLoadError(
+              message: catalogState.message,
+              onRetry: context.read<CatalogCubit>().loadCatalog,
+            )
+          : const Center(child: CircularProgressIndicator());
+    }
+
+    final categories = catalogState.catalog.categories
+        .where((category) => category.items.isNotEmpty)
+        .toList();
+
+    if (categories.isEmpty) {
+      return const Center(child: Text('لا توجد خدمات متاحة للتوثيق حاليًا.'));
+    }
+
+    return BlocBuilder<InventoryCubit, InventoryState>(
+      builder: (context, state) {
+        final cubit = context.read<InventoryCubit>();
+
+        return ListView(
+          padding: const EdgeInsets.all(16),
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'بيانات المسجد',
+                    style: TextStyle(
+                      color: _brown,
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
                     ),
-                    const SizedBox(height: 12),
-                    if (_selectedMosque != null) ...[
-                      Text(_selectedMosque!.name),
-                      Text(_selectedMosque!.neighborhood),
-                      const SizedBox(height: 10),
-                    ],
-                    OutlinedButton.icon(
-                      onPressed: _chooseMosque,
-                      icon: const Icon(Icons.mosque_outlined),
-                      label: Text(
-                        _selectedMosque == null
-                            ? 'اختيار المسجد'
-                            : 'تغيير المسجد',
-                      ),
-                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  if (_selectedMosque != null) ...[
+                    Text(_selectedMosque!.name),
+                    Text(_selectedMosque!.neighborhood),
+                    const SizedBox(height: 10),
                   ],
-                ),
-              ),
-              const SizedBox(height: 14),
-              RequestSupervisorFields(
-                nameController: _nameController,
-                phoneController: _phoneController,
-                roleController: _roleController,
-              ),
-              const SizedBox(height: 20),
-              Text(
-                'الموجودات (${state.entries.length}/30)',
-                style: const TextStyle(
-                  color: _brown,
-                  fontSize: 19,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const SizedBox(height: 12),
-              for (var i = 0; i < state.entries.length; i++)
-                InventoryItemCard(
-                  key: ValueKey(state.entries[i].id),
-                  entry: state.entries[i],
-                  index: i + 1,
-                  categories: categories,
-                ),
-              OutlinedButton.icon(
-                onPressed: state.canAdd ? cubit.addItem : null,
-                icon: const Icon(Icons.add_circle_outline),
-                label: const Text('إضافة عنصر آخر'),
-              ),
-              const SizedBox(height: 16),
-              TextFormField(
-                controller: _notesController,
-                maxLines: 3,
-                decoration: InputDecoration(
-                  labelText: 'الملاحظات العامة',
-                  filled: true,
-                  fillColor: Colors.white,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
+                  OutlinedButton.icon(
+                    onPressed: _chooseMosque,
+                    icon: const Icon(Icons.mosque_outlined),
+                    label: Text(
+                      _selectedMosque == null
+                          ? 'اختيار المسجد'
+                          : 'تغيير المسجد',
+                    ),
                   ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+            RequestSupervisorFields(
+              nameController: _nameController,
+              phoneController: _phoneController,
+              title: 'بيانات المشرف',
+            ),
+            const SizedBox(height: 20),
+            Text(
+              'الموجودات (${state.entries.length}/${InventoryDraft.maxItems})',
+              style: const TextStyle(
+                color: _brown,
+                fontSize: 19,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 12),
+            for (final group in state.groups.entries)
+              InventoryCategorySelector(
+                key: ValueKey(group.key),
+                entries: group.value,
+                categories: categories,
+                selectionLimit: state.selectionLimit(group.value.length),
+              ),
+            OutlinedButton.icon(
+              onPressed: state.canAdd ? cubit.addItem : null,
+              icon: const Icon(Icons.add_circle_outline),
+              label: const Text('إضافة مجموعة أخرى'),
+            ),
+            const SizedBox(height: 20),
+            ElevatedButton.icon(
+              onPressed: () => _reviewInventory(state),
+              icon: const Icon(Icons.fact_check_outlined),
+              label: const Text('مراجعة التوثيق'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: _brown,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.all(16),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
                 ),
               ),
-              const SizedBox(height: 20),
-              ElevatedButton.icon(
-                onPressed: () => _reviewInventory(state),
-                icon: const Icon(Icons.fact_check_outlined),
-                label: const Text('مراجعة التوثيق'),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: _brown,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.all(16),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 20),
-            ],
-          );
-        },
-      ),
+            ),
+            const SizedBox(height: 20),
+          ],
+        );
+      },
     );
   }
 }

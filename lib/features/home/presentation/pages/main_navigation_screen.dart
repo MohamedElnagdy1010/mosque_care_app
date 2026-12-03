@@ -3,12 +3,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/network/api_client.dart';
 import '../../../auth/presentation/cubit/auth_cubit.dart';
+import '../../../auth/presentation/pages/profile_screen.dart';
 import '../../../mosques/data/repositories/remote_mosque_repository.dart';
 import '../../../mosques/presentation/cubit/mosques/mosques_cubit.dart';
 import '../../../mosques/presentation/pages/mosques_screen.dart';
+import '../association_links.dart';
 import '../models/user_role.dart';
 import '../widgets/home_bottom_nav_bar.dart';
+import 'association_web_screen.dart';
 import 'home_screen.dart';
+import 'more_screen.dart';
 
 import 'package:mosque_care_app/login_screen.dart';
 
@@ -89,6 +93,23 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
     });
   }
 
+  void _openProfile() {
+    final authState = context.read<AuthCubit>().state;
+    if (authState.status == AuthStatus.loading) return;
+
+    if (authState.status != AuthStatus.authenticated ||
+        authState.user == null) {
+      _goToLogin();
+      return;
+    }
+
+    Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => ProfileScreen(onLogout: _confirmLogout),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final authState = context.watch<AuthCubit>().state;
@@ -131,6 +152,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
                 role: role,
                 onTabSelected: _selectTab,
                 onLogin: () => _goToLogin(),
+                onProfile: _openProfile,
                 onLogout: authState.status == AuthStatus.loading
                     ? null
                     : _confirmLogout,
@@ -142,38 +164,23 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
                 )..loadMosques(),
                 child: MosquesScreen(role: role),
               ),
-              const _TemporaryPage(title: 'تبرع'),
-              const _TemporaryPage(title: 'الأخبار'),
-              const _TemporaryPage(title: 'المزيد'),
+              AssociationWebScreen(
+                title: 'تبرع',
+                actionLabel: 'التبرع عبر متجر الجمعية',
+                url: AssociationLinks.donation,
+              ),
+              AssociationWebScreen(
+                title: 'الأخبار',
+                actionLabel: 'عرض أخبار الجمعية',
+                url: AssociationLinks.news,
+              ),
+              MoreScreen(role: role, onProfile: _openProfile),
             ][_currentIndex],
           ),
           bottomNavigationBar: HomeBottomNavBar(
             currentIndex: _currentIndex,
             onItemSelected: _selectTab,
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _TemporaryPage extends StatelessWidget {
-  const _TemporaryPage({required this.title});
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFFFFF4E2),
-      appBar: AppBar(
-        title: Text(title),
-        backgroundColor: const Color(0xFFFFF4E2),
-      ),
-      body: Center(
-        child: Text(
-          'صفحة $title قيد التطوير',
-          style: const TextStyle(fontSize: 20, color: Color(0xFF4A2A16)),
         ),
       ),
     );
