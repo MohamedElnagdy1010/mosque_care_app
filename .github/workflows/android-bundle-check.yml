@@ -27,6 +27,7 @@ jobs:
           channel: stable
           flutter-version: '3.47.6'
           cache: true
+      - uses: android-actions/setup-android@v3
       - name: Install Android SDK packages
         run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0' 'ndk;28.2.13676358'
       - name: Build the debug APK without an upload key
