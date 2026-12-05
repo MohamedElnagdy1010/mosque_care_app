@@ -1,0 +1,65 @@
+name: Khadem Android bundle check
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [develop, codex/khadem-ios-prep]
+    paths:
+      - android/**
+      - lib/**
+      - pubspec.yaml
+      - pubspec.lock
+      - .github/workflows/android-bundle-check.yml
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.47.6'
+          cache: true
+      - name: Install Android SDK packages
+        run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0' 'ndk;28.2.13676358'
+      - name: Build the debug APK without an upload key
+        run: |
+          flutter pub get --enforce-lockfile
+          flutter build apk --debug --no-pub
+      - name: Verify that a release requires its own upload key
+        working-directory: android
+        run: |
+          if ./gradlew :app:preReleaseBuild > "$RUNNER_TEMP/khadem-unsigned.log" 2>&1; then
+            echo 'Release unexpectedly passed without an upload key.'
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/khadem-unsigned.log"
+          grep -F 'Create android/key.properties with storeFile' "$RUNNER_TEMP/khadem-unsigned.log"
+      - name: Verify release signing with a temporary test key
+        run: |
+          set -euo pipefail
+          key="$RUNNER_TEMP/khadem-test-upload.jks"
+          password=$(openssl rand -hex 18)
+          echo "::add-mask::$password"
+          trap 'rm -f "$key" android/key.properties' EXIT
+          keytool -genkeypair -keystore "$key" -storetype JKS -alias khadem-test \
+            -keyalg RSA -keysize 2048 -validity 7 -dname 'CN=Khadem CI' \
+            -storepass "$password" -keypass "$password"
+          {
+            printf 'storeFile=%s\n' "$key"
+            printf 'storePassword=%s\n' "$password"
+            printf 'keyAlias=khadem-test\n'
+            printf 'keyPassword=%s\n' "$password"
+          } > android/key.properties
+          flutter build appbundle --release --no-pub
+          bundle=build/app/outputs/bundle/release/app-release.aab
+          keytool -printcert -jarfile "$bundle" > "$RUNNER_TEMP/khadem-bundle-signer.txt"
+          grep -F 'CN=Khadem CI' "$RUNNER_TEMP/khadem-bundle-signer.txt"
+          jarsigner -verify "$bundle"
