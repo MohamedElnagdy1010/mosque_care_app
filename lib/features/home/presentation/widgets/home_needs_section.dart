@@ -17,16 +17,17 @@ class HomeNeedsSection extends StatelessWidget {
   final UserRole role;
 
   static const _cards = [
-    ('فرش المساجد', 'assets/images/home/need_carpet.png', 'carpets'),
-    ('المكيفات', 'assets/images/home/need_ac.png', 'air_conditioning'),
-    ('الإضاءة', 'assets/images/home/need_lighting.png', 'electrical'),
-    ('سقيا الماء', 'assets/images/home/need_water.png', 'water'),
-    ('السباكة', '', 'plumbing'),
-    ('الصوتيات', '', 'audio'),
-    ('الأبواب والنوافذ', '', 'doors_windows'),
-    ('الترميم والعزل', '', 'renovation'),
-    ('النظافة والتعطير', '', 'cleaning'),
-    ('المرافق الخارجية', '', 'outdoor'),
+    ('المكيفات', 'assets/images/home/Air_conditioners.jpg', 'air_conditioning'),
+    ('الإضاءة', 'assets/images/home/led.jpeg', 'electrical'),
+    ('السباكة', 'assets/images/home/plumber.jpg', 'plumbing'),
+    ('الترميم والعزل', 'assets/images/home/Restoration.jpg', 'renovation'),
+    ('النظافة والتعطير', 'assets/images/home/cleaner.jpg', 'cleaning'),
+    //  ('فرش المساجد', 'assets/images/home/need_carpet.png', 'carpets'),
+    //  ('سقيا الماء', 'assets/images/home/need_water.png', 'water'),
+    //  ('الصوتيات', '', 'audio'),
+    //  ('الأبواب والنوافذ', '', 'doors_windows'),
+
+    //  ('المرافق الخارجية', '', 'outdoor'),
   ];
 
   @override
