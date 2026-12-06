@@ -55,7 +55,7 @@ class HomeScreen extends StatelessWidget {
                   horizontal: 8.0,
                   vertical: 10,
                 ),
-                child: Image.asset('assets/images/home/banner_4.png'),
+                child: Image.asset('assets/images/home/banner_4.webp'),
               ),
               Gap(15),
               HomeNeedsSection(role: role),

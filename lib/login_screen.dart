@@ -91,7 +91,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   },
                   blendMode: BlendMode.dstIn,
                   child: Image.asset(
-                    'assets/images/role_bottom_decoration.png',
+                    'assets/images/role_bottom_decoration.webp',
                     width: double.infinity,
                     fit: BoxFit.fitWidth,
                   ),
@@ -133,7 +133,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               child: SizedBox(
                                 height: constraints.maxHeight * 0.34,
                                 child: Image.asset(
-                                  'assets/images/role_mosque.png',
+                                  'assets/images/role_mosque.webp',
                                   width: double.infinity,
                                   fit: BoxFit.cover,
                                   alignment: Alignment.topCenter,
