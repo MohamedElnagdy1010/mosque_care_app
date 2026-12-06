@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../association_links.dart';
+import '../widgets/association_logo.dart';
 
 class AssociationWebScreen extends StatelessWidget {
   const AssociationWebScreen({
@@ -25,11 +26,7 @@ class AssociationWebScreen extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Image.asset(
-                  'assets/images/home/logo.png',
-                  height: 104,
-                  semanticLabel: 'جمعية العناية بالمساجد بمحافظة المزاحمية',
-                ),
+                const AssociationLogo(height: 104),
                 const SizedBox(height: 24),
                 FilledButton.icon(
                   onPressed: () => AssociationLinks.open(context, url),
