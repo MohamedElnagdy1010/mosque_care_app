@@ -42,17 +42,17 @@ class _HomeHeroBannerState extends State<HomeHeroBanner> {
 
   static const banners = [
     HeroBannerItem(
-      image: 'assets/images/home/banner_1.png',
+      image: 'assets/images/home/banner_1.webp',
       title: 'خادم للعناية ببيوت الله',
       description: 'نظافة وصيانة وعناية مستدامة بالمساجد',
     ),
     HeroBannerItem(
-      image: 'assets/images/home/banner_2.png',
+      image: 'assets/images/home/banner_2.webp',
       title: 'نظافة وتعطير المساجد',
       description: 'عناية مستمرة ببيوت الله وراحة المصلين',
     ),
     HeroBannerItem(
-      image: 'assets/images/home/banner_3.png',
+      image: 'assets/images/home/banner_3.webp',
       title: 'صيانة مرافق المساجد',
       description: 'صيانة المكيفات والكهرباء والسباكة',
     ),

@@ -20,17 +20,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     (
       'العناية ببيوت الله',
       'جمعية العناية بالمساجد بمحافظة المزاحمية، تعمل على خدمة المساجد والعناية بمرافقها، وتهيئة بيئة مناسبة للمصلين.',
-      'assets/images/onboarding_1.jpg',
+      'assets/images/onboarding_1.webp',
     ),
     (
       'خدمات النظافة والعناية',
       'نهتم بنظافة المساجد وتعطيرها، وغسيل الفرش والسجاد، وسقيا الماء؛ للمحافظة على نظافة بيوت الله وراحة المصلين.',
-      'assets/images/onboarding_2.jpg',
+      'assets/images/onboarding_2.webp',
     ),
     (
       'الصيانة وخدمة المساجد',
       'نساهم في صيانة المكيفات والكهرباء والسباكة والصوتيات ومرافق المساجد، مع إتاحة طلبات الخدمة للأئمة والمؤذنين المعتمدين.',
-      'assets/images/onboarding_3.jpg',
+      'assets/images/onboarding_3.webp',
     ),
   ];
 
