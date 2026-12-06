@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Mosque Care App</string>
+	<string>خادم</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -15,7 +15,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>mosque_care_app</string>
+	<string>خادم</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -66,5 +66,9 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>يستخدم تطبيق خادم الكاميرا لتصوير احتياجات المساجد وتوثيق أعمال العناية والصيانة والموجودات.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>يستخدم تطبيق خادم مكتبة الصور لإرفاق صور المساجد والاحتياجات والموجودات بطلبات الخدمة والتوثيق.</string>
 </dict>
 </plist>

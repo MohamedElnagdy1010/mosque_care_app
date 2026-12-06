@@ -3,13 +3,26 @@ class ApiEndpoints {
 
   static const baseUrl = 'https://wordpress.aait-sa.com/khadm-ele/wp-json/';
 
-  static const login = 'khadim/v1/auth/login';
-  static const logout = 'khadim/v1/auth/logout';
+  static const _prefix = 'khadim/v1';
 
-  static const profile = 'khadim/v1/me';
-  static const mosques = 'khadim/v1/mosques';
-  static const catalog = 'khadim/v1/catalog';
-  static const requests = 'khadim/v1/requests';
-  static const photos = 'khadim/v1/photos';
-  static const statistics = 'khadim/v1/statistics';
+  // Authentication
+  static const login = '$_prefix/auth/login';
+  static const logout = '$_prefix/auth/logout';
+  static const forgotPassword = '$_prefix/auth/forgot-password';
+  static const resetPassword = '$_prefix/auth/reset-password';
+
+  // Public APIs
+  static const health = '$_prefix/health';
+  static const mosques = '$_prefix/mosques';
+  static const mosqueFilters = '$_prefix/mosques/filters';
+  static const catalogCategories = '$_prefix/catalog/categories';
+  static const needs = '$_prefix/needs';
+  static const statistics = '$_prefix/statistics';
+
+  // Protected APIs
+  static const profile = '$_prefix/me';
+  static const catalog = '$_prefix/catalog';
+  static const requests = '$_prefix/requests';
+  static const photos = '$_prefix/photos';
+  static const inventory = '$_prefix/inventory';
 }

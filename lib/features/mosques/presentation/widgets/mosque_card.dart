@@ -10,6 +10,7 @@ class MosqueCard extends StatelessWidget {
     this.serviceStatus,
     this.openNeedsCount,
     this.mosqueType,
+    this.showOperationalDetails = false,
   });
 
   final String name;
@@ -21,6 +22,7 @@ class MosqueCard extends StatelessWidget {
   final int? openNeedsCount;
   final String? mosqueType;
 
+  final bool showOperationalDetails;
   static const _brown = Color(0xFF4A2A16);
   static const _gold = Color(0xFFD6A343);
   static const _muted = Color(0xFF9B8B7A);
@@ -114,16 +116,20 @@ class MosqueCard extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 10),
-                    Wrap(
-                      spacing: 6,
-                      runSpacing: 6,
-                      children: [
-                        _infoChip(_statusLabel),
-                        if (openNeedsCount != null)
-                          _infoChip('$openNeedsCount احتياجات مفتوحة'),
-                      ],
-                    ),
+
+                    if (showOperationalDetails) ...[
+                      const SizedBox(height: 10),
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 6,
+                        children: [
+                          _infoChip(_statusLabel),
+                          if (openNeedsCount != null)
+                            _infoChip('$openNeedsCount احتياجات مفتوحة'),
+                        ],
+                      ),
+                    ],
+
                     const SizedBox(height: 10),
                     const Row(
                       mainAxisSize: MainAxisSize.min,

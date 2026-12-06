@@ -48,14 +48,7 @@ class RequestSubmissionService {
         updatedNeeds.add(need.copyWith(photoId: photoId));
       }
 
-      final updatedDraft = RequestDraft(
-        supervisorName: draft.supervisorName,
-        supervisorPhone: draft.supervisorPhone,
-        supervisorRole: draft.supervisorRole,
-        mosqueId: draft.mosqueId,
-        needs: updatedNeeds,
-        generalNotes: draft.generalNotes,
-      );
+      final updatedDraft = draft.withNeeds(updatedNeeds);
 
       return await requestRepository.submitRequest(updatedDraft);
     } finally {

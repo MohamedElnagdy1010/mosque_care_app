@@ -33,7 +33,7 @@ class HomeDrawer extends StatelessWidget {
                   Image.asset('assets/images/home/logo.png', height: 90),
                   const SizedBox(height: 12),
                   const Text(
-                    'رِواق',
+                    'خادم',
                     style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.bold,

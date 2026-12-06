@@ -16,6 +16,8 @@ class MosqueNeedsLoaded extends MosqueNeedsState {
     required this.total,
     required this.page,
     required this.totalPages,
+    this.isLoadingMore = false,
+    this.loadMoreError = false,
   });
 
   final List<Map<String, dynamic>> items;
@@ -23,8 +25,29 @@ class MosqueNeedsLoaded extends MosqueNeedsState {
   final int page;
   final int totalPages;
 
+  final bool isLoadingMore;
+  final bool loadMoreError;
+
   bool get isEmpty => items.isEmpty;
   bool get hasMore => page < totalPages;
+
+  MosqueNeedsLoaded copyWith({
+    List<Map<String, dynamic>>? items,
+    int? total,
+    int? page,
+    int? totalPages,
+    bool? isLoadingMore,
+    bool? loadMoreError,
+  }) {
+    return MosqueNeedsLoaded(
+      items: items ?? this.items,
+      total: total ?? this.total,
+      page: page ?? this.page,
+      totalPages: totalPages ?? this.totalPages,
+      isLoadingMore: isLoadingMore ?? this.isLoadingMore,
+      loadMoreError: loadMoreError ?? this.loadMoreError,
+    );
+  }
 }
 
 class MosqueNeedsError extends MosqueNeedsState {

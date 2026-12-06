@@ -3,158 +3,212 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../requests/data/models/service_catalog_model.dart';
 import '../cubit/inventory_cubit.dart';
+import 'inventory_item_card.dart';
+import 'inventory_subservice_picker.dart';
 
 class InventoryCategorySelector extends StatelessWidget {
   const InventoryCategorySelector({
     super.key,
-    required this.entry,
+    required this.entries,
     required this.categories,
+    required this.selectionLimit,
   });
 
-  final InventoryEntry entry;
+  final List<InventoryEntry> entries;
   final List<ServiceCatalogCategory> categories;
+  final int selectionLimit;
 
   static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
+  static const _maxPhotos = InventoryState.maxPhotosPerGroup;
 
-  ServiceCatalogCategory? get selectedCategory {
-    for (final category in categories) {
-      if (category.key == entry.item.categoryKey) {
-        return category;
-      }
-    }
-
-    return null;
-  }
-
-  InputDecoration _decoration(String label) {
-    return InputDecoration(
-      labelText: label,
-      labelStyle: const TextStyle(color: _brown, fontSize: 12),
-      filled: true,
-      fillColor: const Color(0xFFFFF9F0),
-      contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 14),
-      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: _gold),
+  Future<bool> _confirmRemoval(BuildContext context, String action) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(action),
+        content: const Text(
+          'سيتم حذف بيانات البنود المستبعدة وصورها من هذا التوثيق.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('إلغاء'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('متابعة'),
+          ),
+        ],
       ),
     );
+    return confirmed == true;
+  }
+
+  bool _hasDetails(InventoryEntry entry) {
+    final item = entry.item;
+    return entry.photos.isNotEmpty ||
+        item.notes.isNotEmpty ||
+        item.qtyTotal != 1 ||
+        item.qtyDamaged != 0 ||
+        (item.isOther && item.title.isNotEmpty);
   }
 
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<InventoryCubit>();
-    final category = selectedCategory;
-    final items = category?.items ?? const <ServiceCatalogItem>[];
+    final groupId = entries.first.groupId;
+    final category = categories
+        .where((item) => item.key == entries.first.item.categoryKey)
+        .firstOrNull;
+    final selected = entries
+        .where((entry) => entry.item.itemKey.isNotEmpty)
+        .toList();
+    final photoCount = entries.fold<int>(
+      0,
+      (sum, entry) => sum + entry.photos.length,
+    );
 
-    final selectedItemKey = items.any((item) => item.key == entry.item.itemKey)
-        ? entry.item.itemKey
-        : null;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
+    return Card(
+      color: Colors.white,
+      margin: const EdgeInsets.only(bottom: 14),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: const BorderSide(color: Color(0xFFE8D9C3)),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(
-              child: InputDecorator(
-                decoration: _decoration('الخدمة الرئيسية'),
-                child: DropdownButtonHideUnderline(
-                  child: DropdownButton<String>(
-                    value: category?.key,
-                    isExpanded: true,
-                    isDense: true,
-                    hint: const Text(
-                      'اختر الخدمة',
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 13),
+            Row(
+              children: [
+                Expanded(
+                  child: InputDecorator(
+                    decoration: InputDecoration(
+                      labelText: 'الخدمة الرئيسية',
+                      filled: true,
+                      fillColor: const Color(0xFFFFF9F0),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                     ),
-                    iconEnabledColor: _gold,
-                    items: categories.map((category) {
-                      return DropdownMenuItem<String>(
-                        value: category.key,
-                        child: Text(
-                          category.name,
+                    child: DropdownButtonHideUnderline(
+                      child: DropdownButton<String>(
+                        isExpanded: true,
+                        isDense: true,
+                        value: category?.key,
+                        hint: const Text(
+                          'اختر الخدمة',
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontSize: 13, color: _brown),
                         ),
-                      );
-                    }).toList(),
-                    onChanged: (value) {
-                      if (value == null) return;
-
-                      final selected = categories.firstWhere(
-                        (category) => category.key == value,
-                      );
-
-                      cubit.selectCategory(
-                        entry.id,
-                        categoryKey: selected.key,
-                        categoryName: selected.name,
-                      );
-                    },
+                        items: [
+                          for (final item in categories)
+                            DropdownMenuItem(
+                              value: item.key,
+                              child: Text(
+                                item.name,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                        ],
+                        onChanged: (key) async {
+                          if (key == null || key == category?.key) return;
+                          if (entries.any(_hasDetails) &&
+                              !await _confirmRemoval(
+                                context,
+                                'تغيير الخدمة الرئيسية؟',
+                              )) {
+                            return;
+                          }
+                          if (!context.mounted) return;
+                          final item = categories.firstWhere(
+                            (item) => item.key == key,
+                          );
+                          cubit.selectCategory(
+                            groupId,
+                            categoryKey: key,
+                            categoryName: item.name,
+                          );
+                        },
+                      ),
+                    ),
                   ),
                 ),
-              ),
+                IconButton(
+                  tooltip: 'حذف المجموعة',
+                  icon: const Icon(Icons.delete_outline, color: _brown),
+                  onPressed: () async {
+                    if (entries.any(_hasDetails) &&
+                        !await _confirmRemoval(
+                          context,
+                          'حذف مجموعة التوثيق؟',
+                        )) {
+                      return;
+                    }
+                    if (context.mounted) cubit.removeGroup(groupId);
+                  },
+                ),
+              ],
             ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: InputDecorator(
-                decoration: _decoration('الخدمة الفرعية'),
-                child: DropdownButtonHideUnderline(
-                  child: DropdownButton<String>(
-                    value: selectedItemKey,
-                    isExpanded: true,
-                    isDense: true,
-                    iconEnabledColor: _gold,
-                    hint: const Text(
-                      'اختر العنصر',
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 13),
+            if (category != null) ...[
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                icon: const Icon(Icons.checklist),
+                label: const Text('اختيار الخدمات الفرعية'),
+                onPressed: () async {
+                  FocusScope.of(context).unfocus();
+                  final keys = await showModalBottomSheet<Set<String>>(
+                    context: context,
+                    isScrollControlled: true,
+                    useSafeArea: true,
+                    showDragHandle: true,
+                    builder: (_) => InventorySubservicePicker(
+                      category: category,
+                      initialKeys: selected
+                          .map((entry) => entry.item.itemKey)
+                          .toSet(),
+                      limit: selectionLimit,
                     ),
-                    items: items.map((item) {
-                      return DropdownMenuItem<String>(
-                        value: item.key,
-                        child: Text(
-                          item.name,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontSize: 13, color: _brown),
-                        ),
-                      );
-                    }).toList(),
-                    onChanged: items.isEmpty
-                        ? null
-                        : (value) {
-                            if (value == null) return;
-
-                            final selected = items.firstWhere(
-                              (item) => item.key == value,
-                            );
-
-                            cubit.selectServiceItem(
-                              entry.id,
-                              itemKey: selected.key,
-                              itemName: selected.name,
-                            );
-                          },
+                  );
+                  if (!context.mounted || keys == null) return;
+                  if (selected.any(
+                        (entry) =>
+                            !keys.contains(entry.item.itemKey) &&
+                            _hasDetails(entry),
+                      ) &&
+                      !await _confirmRemoval(
+                        context,
+                        'حذف البنود غير المحددة؟',
+                      )) {
+                    return;
+                  }
+                  if (!context.mounted) return;
+                  cubit.selectGroupItems(groupId, {
+                    for (final item in category.items)
+                      if (keys.contains(item.key)) item.key: item.name,
+                  });
+                },
+              ),
+              if (selected.isNotEmpty) ...[
+                Padding(
+                  padding: const EdgeInsets.only(top: 4, bottom: 8),
+                  child: Text(
+                    'البنود المختارة ${selected.length} · صور المجموعة $photoCount من $_maxPhotos',
+                    style: const TextStyle(color: _brown),
                   ),
                 ),
-              ),
-            ),
+                for (var index = 0; index < selected.length; index++)
+                  InventoryItemCard(
+                    key: ValueKey(selected[index].id),
+                    entry: selected[index],
+                    initiallyExpanded: index == 0,
+                    remainingPhotos: _maxPhotos - photoCount,
+                  ),
+              ],
+            ],
           ],
         ),
-        if (entry.item.isOther) ...[
-          const SizedBox(height: 14),
-          TextFormField(
-            key: ValueKey('${entry.id}-${entry.item.categoryKey}-other'),
-            initialValue: entry.item.title,
-            decoration: _decoration('حدد اسم العنصر'),
-            onChanged: (value) => cubit.updateItem(entry.id, title: value),
-          ),
-        ],
-      ],
+      ),
     );
   }
 }

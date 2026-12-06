@@ -1,18 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../widgets/mosque_service_status_card.dart';
 import '../../../home/presentation/models/user_role.dart';
+
 import '../../domain/entities/mosque.dart';
 import '../../domain/entities/mosque_request.dart';
+import '../../domain/entities/mosque_visit.dart';
+
 import '../models/mosque_permissions.dart';
 import '../models/mosque_request_item.dart';
-import '../../domain/entities/mosque_visit.dart';
+
 import '../widgets/mosque_info_card.dart';
+import '../widgets/mosque_service_status_card.dart';
+import '../widgets/mosque_needs_card.dart';
 import '../widgets/mosque_last_visit_card.dart';
 import '../widgets/mosque_recent_requests_card.dart';
 
-import '../widgets/mosque_needs_card.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mosque_care_app/login_screen.dart';
+
+import '../../../auth/presentation/cubit/auth_cubit.dart';
+import '../widgets/mosque_needs_locked_card.dart';
 
 class MosqueDetailsScreen extends StatelessWidget {
   const MosqueDetailsScreen({
@@ -38,20 +46,45 @@ class MosqueDetailsScreen extends StatelessWidget {
   final MosqueVisit? lastVisit;
   final List<MosqueRequest> requests;
 
+  void _openLogin(BuildContext context) {
+    Navigator.of(context, rootNavigator: true).pushAndRemoveUntil(
+      MaterialPageRoute<void>(builder: (_) => const LoginScreen()),
+      (route) => false,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final authState = context.watch<AuthCubit>().state;
+
+    final effectiveRole =
+        role == UserRole.authenticatedUser &&
+            authState.status == AuthStatus.authenticated &&
+            authState.user != null
+        ? UserRole.authenticatedUser
+        : UserRole.visitor;
+
+    final canViewNeedDetails = MosquePermissions.canViewNeedDetails(
+      effectiveRole,
+    );
     final canViewMosque = MosquePermissions.canViewMosque(
-      role: role,
+      role: effectiveRole,
       mosqueId: mosqueId,
       assignedMosqueId: assignedMosqueId,
     );
 
     final showOperationalDetails =
-        MosquePermissions.canViewOperationalDetails(role) && canViewMosque;
-
+        MosquePermissions.canViewOperationalDetails(effectiveRole) &&
+        canViewMosque;
+    final visit = lastVisit;
+    final mosqueRequests = requests
+        .where((request) => request.mosqueId == mosqueId)
+        .toList();
     final districtName = neighborhood.trim();
 
-    final districtLabel = districtName.startsWith('حي ')
+    final districtLabel = districtName.isEmpty
+        ? 'الحي غير محدد'
+        : districtName.startsWith('حي ')
         ? districtName
         : 'حي $districtName';
 
@@ -87,6 +120,7 @@ class MosqueDetailsScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  // Mosque header
                   Container(
                     padding: const EdgeInsets.all(24),
                     decoration: BoxDecoration(
@@ -101,7 +135,9 @@ class MosqueDetailsScreen extends StatelessWidget {
                           size: 60,
                           color: Color(0xFF8A5A2B),
                         ),
+
                         const SizedBox(height: 14),
+
                         Text(
                           name,
                           textAlign: TextAlign.center,
@@ -111,7 +147,9 @@ class MosqueDetailsScreen extends StatelessWidget {
                             color: Color(0xFF4A2A16),
                           ),
                         ),
+
                         const SizedBox(height: 8),
+
                         Text(
                           '$districtLabel - المزاحمية',
                           textAlign: TextAlign.center,
@@ -121,6 +159,7 @@ class MosqueDetailsScreen extends StatelessWidget {
                           ),
                         ),
 
+                        // Mosque location
                         if (hasCoordinates) ...[
                           const SizedBox(height: 12),
 
@@ -147,6 +186,7 @@ class MosqueDetailsScreen extends StatelessWidget {
                                 }
                               } catch (e) {
                                 debugPrint('MAP LAUNCH ERROR: $e');
+
                                 if (context.mounted) {
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     const SnackBar(
@@ -175,7 +215,7 @@ class MosqueDetailsScreen extends StatelessWidget {
 
                   const SizedBox(height: 20),
 
-                  // المعلومات العامة: تظهر لجميع الأدوار
+                  // Public mosque information
                   MosqueInfoCard(
                     imamName: mosque?.imamName ?? 'غير محدد',
                     muezzinName: mosque?.muezzinName ?? 'غير محدد',
@@ -183,48 +223,43 @@ class MosqueDetailsScreen extends StatelessWidget {
                         mosque?.registrationSource ?? 'غير محدد',
                     mosqueType: mosque?.mosqueType ?? 'غير محدد',
                   ),
+
                   const SizedBox(height: 14),
 
-                  MosqueServiceStatusCard(
-                    serviceStatus: mosque?.serviceStatus,
-                    openNeedsCount: mosque?.openNeedsCount,
-                  ),
-                  const SizedBox(height: 14),
-
-                  MosqueNeedsCard(mosqueId: mosqueId),
-
-                  // المعلومات التشغيلية: تظهر للأدوار المصرح لها فقط
+                  // Public operational details
                   if (showOperationalDetails) ...[
-                    const SizedBox(height: 14),
-
-                    MosqueLastVisitCard(
-                      visitDate:
-                          lastVisit != null &&
-                              lastVisit!.mosqueId == mosqueId &&
-                              lastVisit!.status == 'مكتملة'
-                          ? '${lastVisit!.visitDate.day}/'
-                                '${lastVisit!.visitDate.month}/'
-                                '${lastVisit!.visitDate.year}'
-                          : null,
-                      serviceType:
-                          lastVisit != null &&
-                              lastVisit!.mosqueId == mosqueId &&
-                              lastVisit!.status == 'مكتملة'
-                          ? lastVisit!.serviceType
-                          : null,
-                      visitStatus:
-                          lastVisit != null &&
-                              lastVisit!.mosqueId == mosqueId &&
-                              lastVisit!.status == 'مكتملة'
-                          ? lastVisit!.status
-                          : null,
+                    MosqueServiceStatusCard(
+                      serviceStatus: mosque?.serviceStatus,
+                      openNeedsCount: mosque?.openNeedsCount,
                     ),
 
                     const SizedBox(height: 14),
 
+                    if (canViewNeedDetails)
+                      MosqueNeedsCard(mosqueId: mosqueId)
+                    else
+                      MosqueNeedsLockedCard(onLogin: () => _openLogin(context)),
+                    if (visit != null &&
+                        visit.mosqueId == mosqueId &&
+                        visit.status == 'مكتملة') ...[
+                      const SizedBox(height: 14),
+                      MosqueLastVisitCard(
+                        visitDate:
+                            '${visit.visitDate.day}/${visit.visitDate.month}/${visit.visitDate.year}',
+                        serviceType: visit.serviceType,
+                        visitStatus: visit.status,
+                      ),
+                    ],
+                  ],
+
+                  // Keep account-specific request history protected.
+                  if (effectiveRole == UserRole.authenticatedUser &&
+                      canViewMosque &&
+                      mosqueRequests.isNotEmpty) ...[
+                    const SizedBox(height: 14),
+
                     MosqueRecentRequestsCard(
-                      requests: requests
-                          .where((request) => request.mosqueId == mosqueId)
+                      requests: mosqueRequests
                           .map(
                             (request) => MosqueRequestItem(
                               title: request.title,

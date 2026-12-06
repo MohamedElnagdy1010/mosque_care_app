@@ -18,12 +18,14 @@ class HomeScreen extends StatelessWidget {
     this.onTabSelected,
     this.onLogin,
     this.onLogout,
+    this.onProfile,
   });
 
   final UserRole role;
   final ValueChanged<int>? onTabSelected;
   final VoidCallback? onLogin;
   final VoidCallback? onLogout;
+  final VoidCallback? onProfile;
 
   static const Color darkBrown = Color(0xFF4A2A16);
   static const Color gold = Color(0xFFD6A343);
@@ -32,7 +34,7 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFFFF4E2),
-      appBar: const HomeAppbar(),
+      appBar: HomeAppbar(onProfilePressed: onProfile),
       drawer: HomeDrawer(
         role: role,
         onTabSelected: onTabSelected,
@@ -45,7 +47,7 @@ class HomeScreen extends StatelessWidget {
             children: [
               HomeHeroBanner(),
               Gap(12),
-              HomeStatsSection(),
+              HomeStatsSection(role: role),
               Gap(20),
               HomeServicesSection(onTabSelected: onTabSelected, role: role),
               Padding(

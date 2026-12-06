@@ -4,6 +4,9 @@ import '../../../data/repositories/remote_mosque_repository.dart';
 import '../../../domain/repositories/mosque_repository.dart';
 import 'mosques_state.dart';
 
+import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
+
 class MosquesCubit extends Cubit<MosquesState> {
   MosquesCubit(this.repository) : super(const MosquesInitial());
 
@@ -22,6 +25,7 @@ class MosquesCubit extends Cubit<MosquesState> {
     String sort = 'newest',
     int? categoryId,
   }) async {
+    if (isClosed) return;
     _search = search.trim();
     _status = status;
     _sort = sort;
@@ -57,18 +61,55 @@ class MosquesCubit extends Cubit<MosquesState> {
 
         if (isClosed || revision != _revision) return;
 
+        final query = _search.toLowerCase();
+
+        final filteredMosques = mosques.where((mosque) {
+          if (query.isEmpty) return true;
+
+          return mosque.name.toLowerCase().contains(query) ||
+              mosque.neighborhood.toLowerCase().contains(query);
+        }).toList();
+
+        switch (_sort) {
+          case 'name_asc':
+            filteredMosques.sort((a, b) => a.name.compareTo(b.name));
+            break;
+
+          case 'name_desc':
+            filteredMosques.sort((a, b) => b.name.compareTo(a.name));
+            break;
+
+          default:
+            break;
+        }
+
         emit(
-          MosquesLoaded(mosques, page: 1, totalPages: 1, total: mosques.length),
+          MosquesLoaded(
+            filteredMosques,
+            page: 1,
+            totalPages: 1,
+            total: filteredMosques.length,
+          ),
         );
       }
-    } catch (_) {
+    } catch (error) {
+      debugPrint('MOSQUES ERROR TYPE: ${error.runtimeType}');
+
+      if (error is DioException) {
+        debugPrint('MOSQUES URL: ${error.requestOptions.uri}');
+        debugPrint(
+          'MOSQUES AUTH: ${error.requestOptions.extra['requiresAuth']}',
+        );
+        debugPrint('MOSQUES HTTP STATUS: ${error.response?.statusCode}');
+        debugPrint('MOSQUES ERROR TYPE: ${error.type}');
+        debugPrint('MOSQUES MESSAGE: ${error.message}');
+      } else {
+        debugPrint('MOSQUES ERROR: $error');
+      }
+
       if (isClosed || revision != _revision) return;
 
-      emit(
-        const MosquesError(
-          'تعذر تحميل المساجد، تحقق من الاتصال وحاول مرة أخرى.',
-        ),
-      );
+      emit(const MosquesError('تعذر تحميل المساجد، حاول مرة أخرى.'));
     }
   }
 

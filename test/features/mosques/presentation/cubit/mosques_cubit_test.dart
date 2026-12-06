@@ -4,7 +4,6 @@ import 'package:mosque_care_app/features/mosques/data/repositories/local_mosque_
 import 'package:mosque_care_app/features/mosques/presentation/cubit/mosques/mosques_cubit.dart';
 import 'package:mosque_care_app/features/mosques/presentation/cubit/mosques/mosques_state.dart';
 
-
 void main() {
   group('MosquesCubit', () {
     blocTest<MosquesCubit, MosquesState>(

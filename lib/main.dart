@@ -12,6 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'splash_screen.dart';
 import 'onboarding_screen.dart';
+import 'features/auth/domain/repositories/auth_repository.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -26,18 +27,27 @@ Future<void> main() async {
   );
 
   runApp(
-    RepositoryProvider<ApiClient>(
-      create: (_) => apiClient,
+    MultiRepositoryProvider(
+      providers: [
+        RepositoryProvider<ApiClient>.value(value: apiClient),
+        RepositoryProvider<AuthRepository>.value(value: authRepository),
+      ],
       child: BlocProvider<AuthCubit>(
-        create: (_) => AuthCubit(authRepository),
-        child: KhademApp(preferences: preferences),
+        create: (_) {
+          final authCubit = AuthCubit(authRepository);
+
+          apiClient.onSessionExpired = authCubit.handleSessionExpired;
+
+          return authCubit;
+        },
+        child: RiwaqApp(preferences: preferences),
       ),
     ),
   );
 }
 
-class KhademApp extends StatelessWidget {
-  const KhademApp({super.key, required this.preferences});
+class RiwaqApp extends StatelessWidget {
+  const RiwaqApp({super.key, required this.preferences});
   final SharedPreferences preferences;
 
   @override

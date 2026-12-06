@@ -5,12 +5,14 @@ class RequestSupervisorFields extends StatelessWidget {
     super.key,
     required this.nameController,
     required this.phoneController,
-    required this.roleController,
+    this.roleController,
+    this.title = 'بيانات مقدم الطلب',
   });
 
   final TextEditingController nameController;
   final TextEditingController phoneController;
-  final TextEditingController roleController;
+  final TextEditingController? roleController;
+  final String title;
 
   static const _brown = Color(0xFF4A2A16);
   static const _gold = Color(0xFFD6A343);
@@ -27,9 +29,9 @@ class RequestSupervisorFields extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'بيانات مقدم الطلب',
-            style: TextStyle(
+          Text(
+            title,
+            style: const TextStyle(
               color: _brown,
               fontSize: 17,
               fontWeight: FontWeight.bold,
@@ -48,7 +50,9 @@ class RequestSupervisorFields extends StatelessWidget {
           TextFormField(
             controller: phoneController,
             keyboardType: TextInputType.phone,
-            textInputAction: TextInputAction.next,
+            textInputAction: roleController == null
+                ? TextInputAction.done
+                : TextInputAction.next,
             maxLength: 10,
             decoration: _decoration(
               'رقم الجوال',
@@ -56,13 +60,14 @@ class RequestSupervisorFields extends StatelessWidget {
             ).copyWith(counterText: '', hintText: '05XXXXXXXX'),
           ),
 
-          const SizedBox(height: 12),
-
-          TextFormField(
-            controller: roleController,
-            textInputAction: TextInputAction.done,
-            decoration: _decoration('الصفة', Icons.badge_outlined),
-          ),
+          if (roleController != null) ...[
+            const SizedBox(height: 12),
+            TextFormField(
+              controller: roleController,
+              textInputAction: TextInputAction.done,
+              decoration: _decoration('الصفة', Icons.badge_outlined),
+            ),
+          ],
         ],
       ),
     );

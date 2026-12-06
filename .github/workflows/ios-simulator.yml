@@ -1,0 +1,65 @@
+name: Khadem iPhone Simulator
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [develop]
+    paths:
+      - ios/**
+      - lib/**
+      - test/**
+      - pubspec.yaml
+      - pubspec.lock
+      - .github/workflows/ios-simulator.yml
+
+permissions:
+  contents: read
+
+jobs:
+  iphone:
+    runs-on: macos-26
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.47.6'
+      - name: Check the project
+        run: |
+          xcodebuild -version
+          flutter pub get --enforce-lockfile
+          flutter analyze --no-pub
+          flutter test --no-pub
+      - name: Build for the iPhone simulator
+        run: flutter build ios --simulator --debug --no-codesign --no-pub
+      - name: Launch on an iPhone and capture the first screen
+        shell: bash
+        run: |
+          set -euo pipefail
+          device=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          runtimes = json.load(sys.stdin)["devices"]
+          iphones = [device for runtime, devices in runtimes.items() if ".iOS-" in runtime
+                     for device in devices if device["name"].startswith("iPhone")]
+          if not iphones:
+              sys.exit("No iPhone simulator runtime is installed")
+          preferred = next((device for device in iphones if device["name"].endswith("e")), iphones[0])
+          print(preferred["udid"])
+          ')
+          app=build/ios/iphonesimulator/Runner.app
+          bundle_id=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Info.plist")
+          xcrun simctl bootstatus "$device" -b
+          xcrun simctl install "$device" "$app"
+          xcrun simctl launch "$device" "$bundle_id"
+          sleep 8
+          xcrun simctl spawn "$device" launchctl list | grep -F "UIKitApplication:$bundle_id["
+          mkdir -p build/iphone-qa
+          xcrun simctl io "$device" screenshot build/iphone-qa/khadem-iphone.png
+      - uses: actions/upload-artifact@v6
+        with:
+          name: khadem-iphone-qa
+          path: build/iphone-qa/khadem-iphone.png
+          if-no-files-found: error

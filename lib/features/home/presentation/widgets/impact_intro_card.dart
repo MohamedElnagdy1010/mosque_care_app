@@ -30,7 +30,7 @@ class ImpactIntroCard extends StatelessWidget {
           ),
           SizedBox(height: 8),
           Text(
-            'نستعرض أثر خدمات رِواق في العناية ببيوت الله، '
+            'نستعرض أثر خدمات خادم في العناية ببيوت الله، '
             'من أعمال النظافة والصيانة إلى تلبية احتياجات المساجد.',
             style: TextStyle(color: Colors.white, fontSize: 14, height: 1.7),
           ),

@@ -3,13 +3,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/network/api_client.dart';
 import '../../../auth/presentation/cubit/auth_cubit.dart';
+import '../../../auth/presentation/pages/profile_screen.dart';
 import '../../../mosques/data/repositories/remote_mosque_repository.dart';
-
 import '../../../mosques/presentation/cubit/mosques/mosques_cubit.dart';
 import '../../../mosques/presentation/pages/mosques_screen.dart';
+import '../association_links.dart';
 import '../models/user_role.dart';
 import '../widgets/home_bottom_nav_bar.dart';
+import 'association_web_screen.dart';
 import 'home_screen.dart';
+import 'more_screen.dart';
 
 import 'package:mosque_care_app/login_screen.dart';
 
@@ -24,6 +27,9 @@ class MainNavigationScreen extends StatefulWidget {
 
 class _MainNavigationScreenState extends State<MainNavigationScreen> {
   int _currentIndex = 0;
+
+  bool _isNavigatingToLogin = false;
+
   Future<void> _confirmLogout() async {
     final confirmed = await showDialog<bool>(
       context: context,
@@ -44,20 +50,39 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
     );
 
     if (confirmed != true || !mounted) return;
-    await context.read<AuthCubit>().logout();
+
+    final authCubit = context.read<AuthCubit>();
+
+    if (authCubit.state.status == AuthStatus.loading) {
+      return;
+    }
+
+    await authCubit.logout();
 
     if (!mounted) return;
 
-    _goToLogin();
+    _goToLogin(message: authCubit.state.errorMessage);
   }
 
-  void _goToLogin() {
-    if (!mounted) return;
+  void _goToLogin({String? message}) {
+    if (!mounted || _isNavigatingToLogin) {
+      return;
+    }
 
-    Navigator.of(context).pushAndRemoveUntil(
+    _isNavigatingToLogin = true;
+
+    final messenger = ScaffoldMessenger.of(context);
+
+    Navigator.of(context, rootNavigator: true).pushAndRemoveUntil(
       MaterialPageRoute<void>(builder: (_) => const LoginScreen()),
       (route) => false,
     );
+
+    if (message != null && message.trim().isNotEmpty) {
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(message)));
+    }
   }
 
   void _selectTab(int index) {
@@ -68,79 +93,94 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
     });
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final authState = context.watch<AuthCubit>().state;
-    final role = authState.user == null ? UserRole.visitor : widget.role;
+  void _openProfile() {
+    final authState = context.read<AuthCubit>().state;
+    if (authState.status == AuthStatus.loading) return;
 
-    return PopScope(
-      canPop: _currentIndex == 0,
-      onPopInvokedWithResult: (didPop, result) {
-        if (!didPop && _currentIndex != 0) {
-          _selectTab(0);
-        }
-      },
-      child: Scaffold(
-        backgroundColor: const Color(0xFFFFF4E2),
-        body: TweenAnimationBuilder<double>(
-          tween: Tween<double>(begin: 0.0, end: 1.0),
-          duration: const Duration(milliseconds: 900),
-          curve: Curves.easeOutCubic,
-          builder: (context, value, child) {
-            return Opacity(
-              opacity: value,
-              child: Transform.translate(
-                offset: Offset(0, 24 * (1 - value)),
-                child: child,
-              ),
-            );
-          },
-          child: [
-            HomeScreen(
-              role: role,
-              onTabSelected: _selectTab,
-              onLogin: _goToLogin,
-              onLogout: authState.status == AuthStatus.loading
-                  ? null
-                  : _confirmLogout,
-            ),
-            BlocProvider(
-              create: (context) => MosquesCubit(
-                RemoteMosqueRepository(context.read<ApiClient>()),
-              )..loadMosques(),
-              child: MosquesScreen(role: role),
-            ),
-            const _TemporaryPage(title: 'تبرع'),
-            const _TemporaryPage(title: 'الأخبار'),
-            const _TemporaryPage(title: 'المزيد'),
-          ][_currentIndex],
-        ),
-        bottomNavigationBar: HomeBottomNavBar(
-          currentIndex: _currentIndex,
-          onItemSelected: _selectTab,
-        ),
+    if (authState.status != AuthStatus.authenticated ||
+        authState.user == null) {
+      _goToLogin();
+      return;
+    }
+
+    Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => ProfileScreen(onLogout: _confirmLogout),
       ),
     );
   }
-}
-
-class _TemporaryPage extends StatelessWidget {
-  const _TemporaryPage({required this.title});
-
-  final String title;
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFFFFF4E2),
-      appBar: AppBar(
-        title: Text(title),
-        backgroundColor: const Color(0xFFFFF4E2),
-      ),
-      body: Center(
-        child: Text(
-          'صفحة $title قيد التطوير',
-          style: const TextStyle(fontSize: 20, color: Color(0xFF4A2A16)),
+    final authState = context.watch<AuthCubit>().state;
+
+    final role =
+        authState.status == AuthStatus.authenticated && authState.user != null
+        ? UserRole.authenticatedUser
+        : UserRole.visitor;
+
+    return BlocListener<AuthCubit, AuthState>(
+      listenWhen: (previous, current) =>
+          !previous.sessionExpired && current.sessionExpired,
+      listener: (context, state) {
+        _goToLogin(message: state.errorMessage);
+      },
+      child: PopScope(
+        canPop: _currentIndex == 0,
+        onPopInvokedWithResult: (didPop, result) {
+          if (!didPop && _currentIndex != 0) {
+            _selectTab(0);
+          }
+        },
+        child: Scaffold(
+          backgroundColor: const Color(0xFFFFF4E2),
+          body: TweenAnimationBuilder<double>(
+            tween: Tween<double>(begin: 0.0, end: 1.0),
+            duration: const Duration(milliseconds: 900),
+            curve: Curves.easeOutCubic,
+            builder: (context, value, child) {
+              return Opacity(
+                opacity: value,
+                child: Transform.translate(
+                  offset: Offset(0, 24 * (1 - value)),
+                  child: child,
+                ),
+              );
+            },
+            child: [
+              HomeScreen(
+                role: role,
+                onTabSelected: _selectTab,
+                onLogin: () => _goToLogin(),
+                onProfile: _openProfile,
+                onLogout: authState.status == AuthStatus.loading
+                    ? null
+                    : _confirmLogout,
+              ),
+              BlocProvider(
+                key: ValueKey(role),
+                create: (context) => MosquesCubit(
+                  RemoteMosqueRepository(context.read<ApiClient>()),
+                )..loadMosques(),
+                child: MosquesScreen(role: role),
+              ),
+              AssociationWebScreen(
+                title: 'تبرع',
+                actionLabel: 'التبرع عبر متجر الجمعية',
+                url: AssociationLinks.donation,
+              ),
+              AssociationWebScreen(
+                title: 'الأخبار',
+                actionLabel: 'عرض أخبار الجمعية',
+                url: AssociationLinks.news,
+              ),
+              MoreScreen(role: role, onProfile: _openProfile),
+            ][_currentIndex],
+          ),
+          bottomNavigationBar: HomeBottomNavBar(
+            currentIndex: _currentIndex,
+            onItemSelected: _selectTab,
+          ),
         ),
       ),
     );
