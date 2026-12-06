@@ -18,29 +18,6 @@ class _HomeHeroBannerState extends State<HomeHeroBanner> {
 
   Timer? _timer;
   int _currentPage = 0;
-  double? _bannerRatio;
-  ImageStream? _imageStream;
-  ImageStreamListener? _imageListener;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-
-    if (_imageStream != null) return;
-
-    _imageStream = AssetImage(banners.first.image)
-        .resolve(createLocalImageConfiguration(context));
-
-    _imageListener = ImageStreamListener((info, _) {
-      if (!mounted) return;
-
-      setState(() {
-        _bannerRatio = info.image.width / info.image.height;
-      });
-    });
-
-    _imageStream!.addListener(_imageListener!);
-  }
 
   static const banners = [
     HeroBannerItem(
@@ -81,9 +58,6 @@ class _HomeHeroBannerState extends State<HomeHeroBanner> {
 
   @override
   void dispose() {
-    if (_imageListener != null) {
-      _imageStream?.removeListener(_imageListener!);
-    }
     _timer?.cancel();
     _controller.dispose();
     super.dispose();
@@ -93,42 +67,44 @@ class _HomeHeroBannerState extends State<HomeHeroBanner> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        if (_bannerRatio != null)
-          SizedBox(
-            width: double.infinity,
-            child: AspectRatio(
-              aspectRatio: _bannerRatio!,
-              child: PageView.builder(
-                controller: _controller,
-                onPageChanged: (index) {
-                  setState(() {
-                    _currentPage = index % banners.length;
-                  });
-                },
-                itemBuilder: (context, index) {
-                  final banner = banners[index % banners.length];
-                  return Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      // The artwork files have transparent gutters.
-                      const FractionallySizedBox(
-                        widthFactor: .86,
-                        heightFactor: .9,
-                        child: PhotoFrame(child: SizedBox.expand()),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          child: AspectRatio(
+            aspectRatio: 4.5,
+            child: PageView.builder(
+              controller: _controller,
+              onPageChanged: (index) {
+                setState(() {
+                  _currentPage = index % banners.length;
+                });
+              },
+              itemBuilder: (context, index) {
+                final banner = banners[index % banners.length];
+                return Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    const FractionallySizedBox(
+                      widthFactor: .98,
+                      heightFactor: .9,
+                      child: PhotoFrame(child: SizedBox.expand()),
+                    ),
+                    ClipRect(
+                      // Enlarge the artwork into the gutters of the asset.
+                      child: Transform.scale(
+                        scale: 1.14,
+                        child: Image.asset(
+                          banner.image,
+                          semanticLabel: banner.title,
+                          fit: BoxFit.contain,
+                        ),
                       ),
-                      Image.asset(
-                        banner.image,
-                        semanticLabel: banner.title,
-                        width: double.infinity,
-                        height: double.infinity,
-                        fit: BoxFit.contain,
-                      ),
-                    ],
-                  );
-                },
-              ),
+                    ),
+                  ],
+                );
+              },
             ),
           ),
+        ),
         const SizedBox(height: 10),
 
         Row(
