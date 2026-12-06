@@ -14,6 +14,9 @@ class HomeHeroBanner extends StatefulWidget {
 }
 
 class _HomeHeroBannerState extends State<HomeHeroBanner> {
+  static const _artworkScale = 1.14;
+  static const _heightScale = 1.125;
+
   final PageController _controller = PageController();
 
   Timer? _timer;
@@ -70,7 +73,7 @@ class _HomeHeroBannerState extends State<HomeHeroBanner> {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8),
           child: AspectRatio(
-            aspectRatio: 4.5,
+            aspectRatio: 4.5 / _heightScale,
             child: PageView.builder(
               controller: _controller,
               onPageChanged: (index) {
@@ -89,9 +92,10 @@ class _HomeHeroBannerState extends State<HomeHeroBanner> {
                       child: PhotoFrame(child: SizedBox.expand()),
                     ),
                     ClipRect(
-                      // Enlarge the artwork into the gutters of the asset.
+                      // Use the transparent side gutters and enlarge vertically.
                       child: Transform.scale(
-                        scale: 1.14,
+                        scaleX: _artworkScale,
+                        scaleY: _artworkScale * _heightScale,
                         child: Image.asset(
                           banner.image,
                           semanticLabel: banner.title,
