@@ -8,7 +8,7 @@ import '../widgets/home_app_bar.dart';
 import '../widgets/home_drawer.dart';
 import '../widgets/home_hero_banner.dart';
 import '../widgets/home_needs_section.dart';
-import '../widgets/home_news_section.dart';
+import '../widgets/home_reminders_card.dart';
 import '../widgets/home_role_actions_section.dart';
 import '../widgets/home_services_section.dart';
 import '../widgets/home_stats_section.dart';
@@ -64,7 +64,7 @@ class HomeScreen extends StatelessWidget {
               Gap(15),
               HomeNeedsSection(role: role),
               Gap(20),
-              HomeNewsSection(),
+              HomeRemindersCard(),
               const Gap(20),
               HomeRoleActionsSection(role: role, onTabSelected: onTabSelected),
               const Gap(25),
