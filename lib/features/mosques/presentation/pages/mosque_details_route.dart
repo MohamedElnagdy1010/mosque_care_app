@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/network/api_client.dart';
@@ -55,7 +56,7 @@ MaterialPageRoute<void> mosqueDetailsRoute({
               );
             }
             if (state is MosqueDetailsError) {
-              const background = Color(0xFFFFF4E2);
+              const background = KhademColors.background;
               return Scaffold(
                 backgroundColor: background,
                 appBar: AppBar(

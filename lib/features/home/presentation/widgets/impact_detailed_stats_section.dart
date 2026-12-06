@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 import 'package:fl_chart/fl_chart.dart';
 
 class ImpactDetailedStatsSection extends StatelessWidget {
@@ -30,7 +31,7 @@ class ImpactDetailedStatsSection extends StatelessWidget {
             style: TextStyle(
               fontSize: 19,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF604326),
+              color: KhademColors.ink,
             ),
           ),
           const SizedBox(height: 14),
@@ -39,9 +40,9 @@ class ImpactDetailedStatsSection extends StatelessWidget {
             height: 240,
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: const Color(0xFFFFFAF2),
+              color: KhademColors.tint,
               borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: const Color(0xFFD6A343)),
+              border: Border.all(color: KhademColors.accent),
             ),
             child: values.isEmpty
                 ? const Center(
@@ -60,7 +61,7 @@ class ImpactDetailedStatsSection extends StatelessWidget {
                               BarChartRodData(
                                 toY: values[i],
                                 width: 20,
-                                color: const Color(0xFFB58A4A),
+                                color: KhademColors.evergreen,
                                 borderRadius: BorderRadius.circular(6),
                               ),
                             ],
@@ -96,7 +97,7 @@ class ImpactDetailedStatsSection extends StatelessWidget {
                                     softWrap: false,
                                     style: const TextStyle(
                                       fontSize: 11,
-                                      color: Color(0xFF79532E),
+                                      color: KhademColors.primary,
                                       fontWeight: FontWeight.w500,
                                     ),
                                   ),

@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
+import 'package:mosque_care_app/core/widgets/photo_frame.dart';
 
 class MosqueNeedItem extends StatelessWidget {
   const MosqueNeedItem({super.key, required this.data});
 
   final Map<String, dynamic> data;
 
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
-  static const _muted = Color(0xFF9B8B7A);
+  static const _ink = KhademColors.ink;
+  static const _gold = KhademColors.accent;
+  static const _muted = KhademColors.muted;
 
   String _read(String key) {
     return data[key]?.toString().trim() ?? '';
@@ -76,7 +78,7 @@ class MosqueNeedItem extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFFAF3),
+        color: KhademColors.tint,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: _gold.withValues(alpha: 0.25)),
       ),
@@ -97,7 +99,7 @@ class MosqueNeedItem extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
-                        color: _brown,
+                        color: _ink,
                       ),
                     ),
                     if (categoryText.isNotEmpty)
@@ -129,12 +131,12 @@ class MosqueNeedItem extends StatelessWidget {
           ),
           if (notes.isNotEmpty) ...[
             const SizedBox(height: 10),
-            Text(notes, style: const TextStyle(color: _brown, fontSize: 13)),
+            Text(notes, style: const TextStyle(color: _ink, fontSize: 13)),
           ],
           if (photoUrl != null) ...[
             const SizedBox(height: 12),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(10),
+            PhotoFrame(
+              radius: 10,
               child: Image.network(
                 photoUrl,
                 width: double.infinity,

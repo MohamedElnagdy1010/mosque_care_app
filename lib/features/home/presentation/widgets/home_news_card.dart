@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 
 import 'association_logo.dart';
 
@@ -16,7 +17,7 @@ class HomeNewsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const brown = Color(0xFF4A2A16);
+    const ink = KhademColors.ink;
 
     return Material(
       color: Colors.white,
@@ -28,7 +29,7 @@ class HomeNewsCard extends StatelessWidget {
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0xFFE8D5B8)),
+            border: Border.all(color: KhademColors.outline),
           ),
           child: Row(
             textDirection: TextDirection.rtl,
@@ -46,7 +47,7 @@ class HomeNewsCard extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
-                        color: brown,
+                        color: ink,
                       ),
                     ),
                     const SizedBox(height: 5),
@@ -57,11 +58,11 @@ class HomeNewsCard extends StatelessWidget {
                       textDirection: TextDirection.rtl,
                       style: const TextStyle(
                         fontSize: 11,
-                        color: Color(0xFF8C735C),
+                        color: KhademColors.muted,
                       ),
                     ),
                     const SizedBox(height: 8),
-                    const Icon(Icons.open_in_new, size: 16, color: brown),
+                    const Icon(Icons.open_in_new, size: 16, color: ink),
                   ],
                 ),
               ),

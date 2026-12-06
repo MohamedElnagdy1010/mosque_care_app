@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'session_gate.dart';
 import 'core/network/api_client.dart';
 import 'core/storage/token_storage.dart';
+import 'core/theme/khadem_theme.dart';
 import 'features/auth/data/datasources/auth_remote_data_source.dart';
 import 'features/auth/data/repositories/auth_repository_impl.dart';
 import 'features/auth/presentation/cubit/auth_cubit.dart';
@@ -54,12 +55,7 @@ class RiwaqApp extends StatelessWidget {
   Widget build(BuildContext context) => MaterialApp(
     title: 'خادم | العناية بالمساجد',
     debugShowCheckedModeBanner: false,
-    theme: ThemeData(
-      useMaterial3: true,
-      scaffoldBackgroundColor: const Color(0xFFFAF8F3),
-      colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF795735)),
-      fontFamily: null,
-    ),
+    theme: KhademTheme.light,
     builder: (context, child) => Directionality(
       textDirection: TextDirection.rtl,
       child: child ?? const SizedBox.shrink(),

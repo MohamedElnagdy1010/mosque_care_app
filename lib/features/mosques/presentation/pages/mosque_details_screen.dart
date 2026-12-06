@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../home/presentation/models/user_role.dart';
@@ -102,17 +103,17 @@ class MosqueDetailsScreen extends StatelessWidget {
         longitude <= 180;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFFFF4E2),
+      backgroundColor: KhademColors.background,
       appBar: AppBar(
         title: const Text('تفاصيل المسجد'),
         centerTitle: true,
-        backgroundColor: const Color(0xFFFFF4E2),
+        backgroundColor: KhademColors.background,
       ),
       body: !canViewMosque
           ? const Center(
               child: Text(
                 'ليس لديك صلاحية لعرض هذا المسجد',
-                style: TextStyle(color: Color(0xFF4A2A16), fontSize: 16),
+                style: TextStyle(color: KhademColors.ink, fontSize: 16),
               ),
             )
           : SingleChildScrollView(
@@ -126,14 +127,14 @@ class MosqueDetailsScreen extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: const Color(0xFFE8D9C3)),
+                      border: Border.all(color: KhademColors.outline),
                     ),
                     child: Column(
                       children: [
                         const Icon(
                           Icons.mosque_outlined,
                           size: 60,
-                          color: Color(0xFF8A5A2B),
+                          color: KhademColors.primary,
                         ),
 
                         const SizedBox(height: 14),
@@ -144,7 +145,7 @@ class MosqueDetailsScreen extends StatelessWidget {
                           style: const TextStyle(
                             fontSize: 21,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF4A2A16),
+                            color: KhademColors.ink,
                           ),
                         ),
 
@@ -155,7 +156,7 @@ class MosqueDetailsScreen extends StatelessWidget {
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             fontSize: 14,
-                            color: Color(0xFF9B8B7A),
+                            color: KhademColors.muted,
                           ),
                         ),
 
@@ -198,12 +199,12 @@ class MosqueDetailsScreen extends StatelessWidget {
                             },
                             icon: const Icon(
                               Icons.location_on_outlined,
-                              color: Color(0xFF8A5A2B),
+                              color: KhademColors.primary,
                             ),
                             label: const Text(
                               'عرض موقع المسجد',
                               style: TextStyle(
-                                color: Color(0xFF8A5A2B),
+                                color: KhademColors.primary,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),

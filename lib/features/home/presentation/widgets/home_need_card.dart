@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 import 'package:animations/animations.dart';
 
 class HomeNeedCard extends StatelessWidget {
@@ -22,17 +23,19 @@ class HomeNeedCard extends StatelessWidget {
 
   final int? priorityCount;
 
-  static const darkBrown = Color(0xFF4A2A16);
-  static const gold = Color(0xFFD6A343);
+  static const ink = KhademColors.ink;
+  static const gold = KhademColors.accent;
 
-  Widget _buildOpenContainer() {
+  Widget _buildOpenContainer(BuildContext context) {
     return OpenContainer(
       transitionType: ContainerTransitionType.fadeThrough,
-      transitionDuration: const Duration(milliseconds: 650),
-      closedElevation: 0,
+      transitionDuration: MediaQuery.disableAnimationsOf(context)
+          ? Duration.zero
+          : const Duration(milliseconds: 320),
+      closedElevation: 2,
       openElevation: 0,
-      closedColor: Color(0xFFD6A343),
-      openColor: const Color.fromARGB(255, 155, 106, 16),
+      closedColor: Colors.white,
+      openColor: KhademColors.background,
       closedShape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(14),
       ),
@@ -50,11 +53,13 @@ class HomeNeedCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (openBuilder != null) {
-      return _buildOpenContainer();
+      return _buildOpenContainer(context);
     }
 
     return Material(
       color: Colors.white,
+      elevation: 2,
+      shadowColor: KhademColors.shadow,
       borderRadius: BorderRadius.circular(14),
       clipBehavior: Clip.antiAlias,
       child: InkWell(onTap: onTap, child: _buildCardContent()),
@@ -74,16 +79,16 @@ class HomeNeedCard extends StatelessWidget {
 
   Widget _buildFallbackIcon() {
     return Container(
-      color: const Color(0xFFF3E5D3),
+      color: KhademColors.mint,
       alignment: Alignment.center,
-      child: Icon(_getFallbackIcon(), size: 42, color: darkBrown),
+      child: Icon(_getFallbackIcon(), size: 42, color: ink),
     );
   }
 
   Widget _buildCardContent() {
     return Container(
       decoration: BoxDecoration(
-        border: Border.all(color: gold.withValues(alpha: 0.25)),
+        border: Border.all(color: KhademColors.outline),
         borderRadius: BorderRadius.circular(14),
       ),
       child: Column(
@@ -112,7 +117,7 @@ class HomeNeedCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
-                    color: darkBrown,
+                    color: ink,
                     fontWeight: FontWeight.bold,
                     fontSize: 10,
                   ),
@@ -134,18 +139,18 @@ class HomeNeedCard extends StatelessWidget {
                     value: progress!.clamp(0.0, 1.0),
                     minHeight: 5,
                     borderRadius: BorderRadius.circular(10),
-                    backgroundColor: const Color(0xFFEDE5D8),
+                    backgroundColor: KhademColors.outline,
                     color: gold,
                   ),
                   const SizedBox(height: 3),
                   Text(
                     '${(progress! * 100).round()}%',
-                    style: const TextStyle(fontSize: 9, color: darkBrown),
+                    style: const TextStyle(fontSize: 9, color: ink),
                   ),
                 ] else
                   const Text(
                     'لا تتوفر نسبة إنجاز',
-                    style: TextStyle(fontSize: 9, color: darkBrown),
+                    style: TextStyle(fontSize: 9, color: ink),
                   ),
               ],
             ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
@@ -24,7 +25,7 @@ class MosqueMapScreen extends StatefulWidget {
 class _MosqueMapScreenState extends State<MosqueMapScreen> {
   static const _mazahimiyah = LatLng(24.4686, 46.2736);
   static const _initialZoom = 12.0;
-  static const _brown = Color(0xFF4A2A16);
+  static const _ink = KhademColors.ink;
 
   final _controller = MapController();
   final _mosques = <String, Mosque>{};
@@ -161,7 +162,7 @@ class _MosqueMapScreenState extends State<MosqueMapScreen> {
               heroTag: null,
               tooltip: 'العودة إلى المزاحمية',
               backgroundColor: Colors.white,
-              foregroundColor: _brown,
+              foregroundColor: _ink,
               onPressed: () => _controller.move(_mazahimiyah, _initialZoom),
               child: const Icon(Icons.center_focus_strong),
             ),

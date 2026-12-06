@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
+import 'package:mosque_care_app/core/widgets/photo_frame.dart';
 
 import 'hero_banner_item.dart';
 
@@ -63,13 +65,15 @@ class _HomeHeroBannerState extends State<HomeHeroBanner> {
     super.initState();
 
     _timer = Timer.periodic(const Duration(seconds: 4), (_) {
-      if (!_controller.hasClients) return;
+      if (!_controller.hasClients || MediaQuery.disableAnimationsOf(context)) {
+        return;
+      }
 
       final nextPage = (_controller.page ?? 0).round() + 1;
 
       _controller.animateToPage(
         nextPage,
-        duration: const Duration(milliseconds: 500),
+        duration: const Duration(milliseconds: 380),
         curve: Curves.easeInOut,
       );
     });
@@ -102,11 +106,18 @@ class _HomeHeroBannerState extends State<HomeHeroBanner> {
                   });
                 },
                 itemBuilder: (context, index) {
-                  return Image.asset(
-                    banners[index % banners.length].image,
-                    width: double.infinity,
-                    height: double.infinity,
-                    fit: BoxFit.contain,
+                  final banner = banners[index % banners.length];
+                  return Padding(
+                    padding: const EdgeInsets.only(top: 4, bottom: 6),
+                    child: PhotoFrame(
+                      child: Image.asset(
+                        banner.image,
+                        semanticLabel: banner.title,
+                        width: double.infinity,
+                        height: double.infinity,
+                        fit: BoxFit.contain,
+                      ),
+                    ),
                   );
                 },
               ),
@@ -119,14 +130,16 @@ class _HomeHeroBannerState extends State<HomeHeroBanner> {
           children: List.generate(
             banners.length,
             (index) => AnimatedContainer(
-              duration: const Duration(milliseconds: 250),
+              duration: MediaQuery.disableAnimationsOf(context)
+                  ? Duration.zero
+                  : const Duration(milliseconds: 180),
               margin: const EdgeInsets.symmetric(horizontal: 4),
               width: _currentPage == index ? 20 : 8,
               height: 8,
               decoration: BoxDecoration(
                 color: _currentPage == index
-                    ? const Color(0xFF4A2A16)
-                    : const Color(0xFFD9B98A),
+                    ? KhademColors.primary
+                    : KhademColors.outline,
                 borderRadius: BorderRadius.circular(10),
               ),
             ),

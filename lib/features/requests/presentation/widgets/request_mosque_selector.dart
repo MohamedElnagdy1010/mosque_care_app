@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 
 import '../../../mosques/domain/entities/mosque.dart';
 import '../../domain/entities/new_mosque_draft.dart';
@@ -18,8 +19,8 @@ class RequestMosqueSelector extends StatelessWidget {
   final VoidCallback onChooseExisting;
   final VoidCallback onAddNew;
 
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
+  static const _ink = KhademColors.ink;
+  static const _gold = KhademColors.accent;
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +34,7 @@ class RequestMosqueSelector extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE8D9C3)),
+        border: Border.all(color: KhademColors.outline),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -43,7 +44,7 @@ class RequestMosqueSelector extends StatelessWidget {
             style: TextStyle(
               fontSize: 17,
               fontWeight: FontWeight.bold,
-              color: _brown,
+              color: _ink,
             ),
           ),
 
@@ -54,7 +55,7 @@ class RequestMosqueSelector extends StatelessWidget {
               width: double.infinity,
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: const Color(0xFFFFF4E2),
+                color: KhademColors.background,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Column(
@@ -68,7 +69,7 @@ class RequestMosqueSelector extends StatelessWidget {
                         child: Text(
                           name,
                           style: const TextStyle(
-                            color: _brown,
+                            color: _ink,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -84,7 +85,7 @@ class RequestMosqueSelector extends StatelessWidget {
                     newMosque != null
                         ? 'مسجد جديد — يتطلب اعتماد الإدارة'
                         : 'مسجد مسجل',
-                    style: const TextStyle(fontSize: 12, color: _brown),
+                    style: const TextStyle(fontSize: 12, color: _ink),
                   ),
                 ],
               ),
@@ -122,7 +123,7 @@ class RequestMosqueSelector extends StatelessWidget {
                     : 'إضافة مسجد جديد',
               ),
               style: ElevatedButton.styleFrom(
-                backgroundColor: _brown,
+                backgroundColor: _ink,
                 foregroundColor: Colors.white,
               ),
             ),

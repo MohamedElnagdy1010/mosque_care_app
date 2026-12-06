@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 
 import '../../../mosques/domain/entities/mosque.dart';
 import '../../data/models/inventory_submission_model.dart';
@@ -31,8 +32,8 @@ class InventoryReviewScreen extends StatefulWidget {
 }
 
 class _InventoryReviewScreenState extends State<InventoryReviewScreen> {
-  static const _brown = Color(0xFF4A2A16);
-  static const _background = Color(0xFFFFF4E2);
+  static const _ink = KhademColors.ink;
+  static const _background = KhademColors.background;
 
   bool _isSubmitting = false;
   bool _submissionFailed = false;
@@ -144,7 +145,7 @@ class _InventoryReviewScreenState extends State<InventoryReviewScreen> {
           automaticallyImplyLeading: !_isSubmitting && result == null,
           centerTitle: true,
           backgroundColor: _background,
-          foregroundColor: _brown,
+          foregroundColor: _ink,
         ),
         body: SafeArea(
           child: result != null
@@ -175,7 +176,7 @@ class _InventoryReviewScreenState extends State<InventoryReviewScreen> {
         _section('ملخص الموجودات', [
           Row(
             children: [
-              _stat('الإجمالي', draft.totalQuantity, _brown),
+              _stat('الإجمالي', draft.totalQuantity, _ink),
               _stat('السليم', draft.healthyQuantity, const Color(0xFF27864A)),
               _stat('التالف', draft.damagedQuantity, Colors.red),
             ],
@@ -194,7 +195,7 @@ class _InventoryReviewScreenState extends State<InventoryReviewScreen> {
               Text(
                 'القسم: ${entry.item.categoryName}',
                 style: const TextStyle(
-                  color: Color(0xFF8A7868),
+                  color: KhademColors.muted,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -211,7 +212,7 @@ class _InventoryReviewScreenState extends State<InventoryReviewScreen> {
                 Text(
                   'صور التوثيق (${entry.photos.length})',
                   style: const TextStyle(
-                    color: _brown,
+                    color: _ink,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -249,7 +250,7 @@ class _InventoryReviewScreenState extends State<InventoryReviewScreen> {
             _isSubmitting ? 'جارٍ إرسال التوثيق...' : 'إرسال التوثيق',
           ),
           style: ElevatedButton.styleFrom(
-            backgroundColor: _brown,
+            backgroundColor: _ink,
             foregroundColor: Colors.white,
             padding: const EdgeInsets.all(16),
           ),
@@ -316,7 +317,7 @@ class _InventoryReviewScreenState extends State<InventoryReviewScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE8D9C3)),
+        border: Border.all(color: KhademColors.outline),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -324,7 +325,7 @@ class _InventoryReviewScreenState extends State<InventoryReviewScreen> {
           Text(
             title,
             style: const TextStyle(
-              color: _brown,
+              color: _ink,
               fontSize: 17,
               fontWeight: FontWeight.bold,
             ),

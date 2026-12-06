@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../../domain/entities/new_mosque_draft.dart';
@@ -15,7 +16,7 @@ class NewMosqueForm extends StatefulWidget {
 }
 
 class _NewMosqueFormState extends State<NewMosqueForm> {
-  static const _brown = Color(0xFF4A2A16);
+  static const _ink = KhademColors.ink;
 
   late final TextEditingController _nameController;
   late final TextEditingController _districtController;
@@ -143,7 +144,7 @@ class _NewMosqueFormState extends State<NewMosqueForm> {
         title,
         style: const TextStyle(
           fontSize: 18,
-          color: _brown,
+          color: _ink,
           fontWeight: FontWeight.bold,
         ),
       ),
@@ -197,7 +198,7 @@ class _NewMosqueFormState extends State<NewMosqueForm> {
         Card(
           color: Colors.white,
           child: ListTile(
-            leading: const Icon(Icons.location_on_outlined, color: _brown),
+            leading: const Icon(Icons.location_on_outlined, color: _ink),
             title: Text(
               location == null ? 'تحديد موقع المسجد' : 'تم تحديد موقع المسجد',
             ),
@@ -262,19 +263,19 @@ class _NewMosqueFormState extends State<NewMosqueForm> {
         Container(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: const Color(0xFFF1E4CC),
+            color: KhademColors.mint,
             borderRadius: BorderRadius.circular(12),
           ),
           child: const Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(Icons.info_outline, color: _brown),
+              Icon(Icons.info_outline, color: _ink),
               SizedBox(width: 10),
               Expanded(
                 child: Text(
                   'سيتم إرسال بيانات المسجد مع طلب الخدمة، '
                   'ويخضع المسجد الجديد لمراجعة الإدارة واعتمادها.',
-                  style: TextStyle(color: _brown),
+                  style: TextStyle(color: _ink),
                 ),
               ),
             ],
@@ -290,7 +291,7 @@ class _NewMosqueFormState extends State<NewMosqueForm> {
             icon: const Icon(Icons.check_circle_outline),
             label: const Text('حفظ البيانات ومتابعة الطلب'),
             style: ElevatedButton.styleFrom(
-              backgroundColor: _brown,
+              backgroundColor: _ink,
               foregroundColor: Colors.white,
               padding: const EdgeInsets.symmetric(vertical: 16),
             ),

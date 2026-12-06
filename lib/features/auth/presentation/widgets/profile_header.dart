@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 
 import '../../domain/entities/auth_user.dart';
 
@@ -7,8 +8,8 @@ class ProfileHeader extends StatelessWidget {
 
   final AuthUser user;
 
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
+  static const _ink = KhademColors.ink;
+  static const _gold = KhademColors.accent;
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +18,7 @@ class ProfileHeader extends StatelessWidget {
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [_brown, Color(0xFF795735)],
+          colors: [_ink, KhademColors.primary],
           begin: Alignment.topRight,
           end: Alignment.bottomLeft,
         ),
@@ -52,7 +53,7 @@ class ProfileHeader extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             user.roleLabel.isEmpty ? 'مستخدم مسجل' : user.roleLabel,
-            style: const TextStyle(color: Color(0xFFE9CA8B), fontSize: 14),
+            style: const TextStyle(color: KhademColors.accent, fontSize: 14),
           ),
         ],
       ),

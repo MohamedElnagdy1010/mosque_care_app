@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -24,8 +25,8 @@ class _InventoryPhotoPickerState extends State<InventoryPhotoPicker> {
 
   bool _isPicking = false;
 
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
+  static const _ink = KhademColors.ink;
+  static const _gold = KhademColors.accent;
 
   static const _maxFileSize = 5 * 1024 * 1024;
 
@@ -122,7 +123,7 @@ class _InventoryPhotoPickerState extends State<InventoryPhotoPicker> {
               child: Text(
                 'صور التوثيق',
                 style: TextStyle(
-                  color: _brown,
+                  color: _ink,
                   fontWeight: FontWeight.bold,
                   fontSize: 15,
                 ),
@@ -170,7 +171,7 @@ class _InventoryPhotoPickerState extends State<InventoryPhotoPicker> {
         const SizedBox(height: 6),
         Text(
           'المتاح للمجموعة ${widget.remainingPhotos} صور. الحد 5 MB للصورة.',
-          style: const TextStyle(color: Color(0xFF8A7868), fontSize: 12),
+          style: const TextStyle(color: KhademColors.muted, fontSize: 12),
         ),
       ],
     );

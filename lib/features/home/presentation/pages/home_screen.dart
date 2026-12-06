@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 import 'package:gap/gap.dart';
 
+import '../../../../core/widgets/photo_frame.dart';
 import '../models/user_role.dart';
 import '../widgets/home_app_bar.dart';
 import '../widgets/home_drawer.dart';
@@ -27,13 +29,13 @@ class HomeScreen extends StatelessWidget {
   final VoidCallback? onLogout;
   final VoidCallback? onProfile;
 
-  static const Color darkBrown = Color(0xFF4A2A16);
-  static const Color gold = Color(0xFFD6A343);
+  static const Color ink = KhademColors.ink;
+  static const Color gold = KhademColors.accent;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFFF4E2),
+      backgroundColor: KhademColors.background,
       appBar: HomeAppbar(onProfilePressed: onProfile),
       drawer: HomeDrawer(
         role: role,
@@ -55,7 +57,9 @@ class HomeScreen extends StatelessWidget {
                   horizontal: 8.0,
                   vertical: 10,
                 ),
-                child: Image.asset('assets/images/home/banner_4.webp'),
+                child: PhotoFrame(
+                  child: Image.asset('assets/images/home/banner_4.webp'),
+                ),
               ),
               Gap(15),
               HomeNeedsSection(role: role),
