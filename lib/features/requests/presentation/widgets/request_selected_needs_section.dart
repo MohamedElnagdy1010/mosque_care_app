@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 
 import '../../data/models/service_catalog_model.dart';
 import '../../domain/entities/request_draft.dart';
@@ -24,8 +25,8 @@ class RequestSelectedNeedsSection extends StatelessWidget {
 
   final void Function(String selectionKey, XFile? photo) onPhotoChanged;
 
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
+  static const _ink = KhademColors.ink;
+  static const _gold = KhademColors.accent;
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +52,7 @@ class RequestSelectedNeedsSection extends StatelessWidget {
             margin: const EdgeInsets.only(bottom: 12),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(16),
-              side: const BorderSide(color: Color(0xFFE8D9C3)),
+              side: const BorderSide(color: KhademColors.outline),
             ),
 
             child: ExpansionTile(
@@ -59,12 +60,12 @@ class RequestSelectedNeedsSection extends StatelessWidget {
               maintainState: true,
 
               iconColor: _gold,
-              collapsedIconColor: _brown,
+              collapsedIconColor: _ink,
               title: Text(
                 category.name,
                 style: const TextStyle(
                   fontWeight: FontWeight.bold,
-                  color: _brown,
+                  color: _ink,
                 ),
               ),
               subtitle: Text('${needs.length} احتياجات مختارة'),

@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'features/auth/presentation/cubit/auth_cubit.dart';
 
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 
 import 'features/auth/domain/repositories/auth_repository.dart';
 import 'features/auth/presentation/cubit/password_recovery_cubit.dart';
@@ -19,8 +20,8 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  static const darkBrown = Color(0xFF4A2A16);
-  static const gold = Color(0xFFD6A343);
+  static const ink = KhademColors.ink;
+  static const gold = KhademColors.accent;
 
   final _usernameController = TextEditingController();
   final _passwordController = TextEditingController();
@@ -65,10 +66,10 @@ class _LoginScreenState extends State<LoginScreen> {
                   end: Alignment.bottomCenter,
                   stops: [0.0, 0.35, 0.70, 1.0],
                   colors: [
-                    Color(0xFFFFF4E2),
-                    Color(0xFFFBE8C9),
-                    Color(0xFFF8DFB4),
-                    Color(0xFFFFF4E2),
+                    KhademColors.background,
+                    KhademColors.mint,
+                    KhademColors.mint,
+                    KhademColors.background,
                   ],
                 ),
               ),
@@ -91,7 +92,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   },
                   blendMode: BlendMode.dstIn,
                   child: Image.asset(
-                    'assets/images/role_bottom_decoration.png',
+                    'assets/images/role_bottom_decoration.webp',
                     width: double.infinity,
                     fit: BoxFit.fitWidth,
                   ),
@@ -133,7 +134,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               child: SizedBox(
                                 height: constraints.maxHeight * 0.34,
                                 child: Image.asset(
-                                  'assets/images/role_mosque.png',
+                                  'assets/images/role_mosque.webp',
                                   width: double.infinity,
                                   fit: BoxFit.cover,
                                   alignment: Alignment.topCenter,
@@ -148,13 +149,12 @@ class _LoginScreenState extends State<LoginScreen> {
                               vertical: 20,
                             ),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFFDF5E7)
-                                  .withValues(alpha: 0.92),
+                              color: KhademColors.tint.withValues(alpha: 0.92),
                               borderRadius: BorderRadius.circular(24),
                               border: Border.all(color: gold, width: 1.5),
                               boxShadow: const [
                                 BoxShadow(
-                                  color: Color(0x26795735),
+                                  color: KhademColors.shadow,
                                   blurRadius: 18,
                                   offset: Offset(0, 8),
                                 ),
@@ -169,7 +169,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   style: TextStyle(
                                     fontSize: 30,
                                     fontWeight: FontWeight.bold,
-                                    color: darkBrown,
+                                    color: ink,
                                   ),
                                 ),
 
@@ -180,7 +180,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                     fontSize: 16,
-                                    color: Color(0xFF795735),
+                                    color: KhademColors.primary,
                                   ),
                                 ),
 
@@ -264,7 +264,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                           child: const Text(
                                             'نسيت كلمة المرور؟',
                                             style: TextStyle(
-                                              color: Color(0xFF795735),
+                                              color: KhademColors.primary,
                                               fontWeight: FontWeight.w600,
                                             ),
                                           ),
@@ -327,11 +327,10 @@ class _LoginScreenState extends State<LoginScreen> {
                                                           );
                                                     },
                                               style: FilledButton.styleFrom(
-                                                backgroundColor: const Color(
-                                                  0xFF795735,
-                                                ),
+                                                backgroundColor:
+                                                    KhademColors.primary,
                                                 disabledBackgroundColor:
-                                                    const Color(0xFF795735),
+                                                    KhademColors.primary,
                                                 foregroundColor: Colors.white,
                                                 disabledForegroundColor:
                                                     Colors.white,
@@ -372,12 +371,16 @@ class _LoginScreenState extends State<LoginScreen> {
                                                   context,
                                                   PageRouteBuilder<void>(
                                                     transitionDuration:
-                                                        const Duration(
-                                                          milliseconds: 950,
-                                                        ),
+                                                        MediaQuery.disableAnimationsOf(
+                                                          context,
+                                                        )
+                                                        ? Duration.zero
+                                                        : const Duration(
+                                                            milliseconds: 240,
+                                                          ),
                                                     reverseTransitionDuration:
                                                         const Duration(
-                                                          milliseconds: 400,
+                                                          milliseconds: 180,
                                                         ),
                                                     pageBuilder:
                                                         (
@@ -426,7 +429,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                                                     begin:
                                                                         const Offset(
                                                                           0,
-                                                                          0.10,
+                                                                          0.025,
                                                                         ),
                                                                     end: Offset
                                                                         .zero,
@@ -442,12 +445,10 @@ class _LoginScreenState extends State<LoginScreen> {
                                               },
 
                                         style: OutlinedButton.styleFrom(
-                                          foregroundColor: const Color(
-                                            0xFF4A2A16,
-                                          ),
+                                          foregroundColor: KhademColors.primary,
                                           backgroundColor: Colors.white,
                                           side: const BorderSide(
-                                            color: Color(0xFFD6A343),
+                                            color: KhademColors.accent,
                                             width: 1.5,
                                           ),
                                           minimumSize: const Size(

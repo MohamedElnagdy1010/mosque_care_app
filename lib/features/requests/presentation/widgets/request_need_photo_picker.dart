@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 import 'package:image_picker/image_picker.dart';
 
 class RequestNeedPhotoPicker extends StatelessWidget {
@@ -13,8 +14,8 @@ class RequestNeedPhotoPicker extends StatelessWidget {
   final XFile? photo;
   final ValueChanged<XFile?> onChanged;
 
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
+  static const _ink = KhademColors.ink;
+  static const _gold = KhademColors.accent;
   static const _maxBytes = 5 * 1024 * 1024;
 
   Future<void> _selectPhoto(BuildContext context) async {
@@ -30,7 +31,7 @@ class RequestNeedPhotoPicker extends StatelessWidget {
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
-                color: _brown,
+                color: _ink,
               ),
             ),
             ListTile(
@@ -99,7 +100,7 @@ class RequestNeedPhotoPicker extends StatelessWidget {
       children: [
         const Text(
           'صورة المشكلة (اختياري)',
-          style: TextStyle(color: _brown, fontWeight: FontWeight.w600),
+          style: TextStyle(color: _ink, fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: 10),
         if (photo != null) ...[

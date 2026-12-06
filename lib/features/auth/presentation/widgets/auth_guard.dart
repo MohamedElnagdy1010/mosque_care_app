@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mosque_care_app/login_screen.dart';
 
@@ -9,9 +10,9 @@ class AuthGuard extends StatelessWidget {
 
   final WidgetBuilder builder;
 
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
-  static const _background = Color(0xFFFFF4E2);
+  static const _ink = KhademColors.ink;
+  static const _gold = KhademColors.accent;
+  static const _background = KhademColors.background;
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +58,7 @@ class AuthGuard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
-                        color: _brown,
+                        color: _ink,
                       ),
                     ),
                     const SizedBox(height: 12),
@@ -85,7 +86,7 @@ class AuthGuard extends StatelessWidget {
                         icon: const Icon(Icons.login_rounded),
                         label: const Text('تسجيل الدخول'),
                         style: FilledButton.styleFrom(
-                          backgroundColor: _brown,
+                          backgroundColor: _ink,
                           foregroundColor: Colors.white,
                         ),
                       ),

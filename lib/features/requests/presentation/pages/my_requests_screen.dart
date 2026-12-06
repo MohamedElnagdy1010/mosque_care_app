@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/network/api_client.dart';
@@ -29,8 +30,8 @@ class MyRequestsScreen extends StatelessWidget {
 class _MyRequestsContent extends StatelessWidget {
   const _MyRequestsContent();
 
-  static const background = Color(0xFFFFF4E2);
-  static const darkBrown = Color(0xFF4A2A16);
+  static const background = KhademColors.background;
+  static const ink = KhademColors.ink;
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +41,7 @@ class _MyRequestsContent extends StatelessWidget {
         title: const Text('طلباتي'),
         centerTitle: true,
         backgroundColor: background,
-        foregroundColor: darkBrown,
+        foregroundColor: ink,
       ),
       body: BlocBuilder<MyRequestsCubit, MyRequestsState>(
         builder: (context, state) {
@@ -48,9 +49,7 @@ class _MyRequestsContent extends StatelessWidget {
 
           if (state.status == MyRequestsStatus.initial ||
               state.status == MyRequestsStatus.loading) {
-            return const Center(
-              child: CircularProgressIndicator(color: darkBrown),
-            );
+            return const Center(child: CircularProgressIndicator(color: ink));
           }
 
           if (state.status == MyRequestsStatus.failure) {
@@ -76,7 +75,7 @@ class _MyRequestsContent extends StatelessWidget {
           }
 
           return RefreshIndicator(
-            color: darkBrown,
+            color: ink,
             onRefresh: cubit.refresh,
             child: ListView(
               physics: const AlwaysScrollableScrollPhysics(),
@@ -85,7 +84,7 @@ class _MyRequestsContent extends StatelessWidget {
                 Text(
                   'إجمالي الطلبات: ${state.total}',
                   style: const TextStyle(
-                    color: darkBrown,
+                    color: ink,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -95,11 +94,7 @@ class _MyRequestsContent extends StatelessWidget {
                     padding: EdgeInsets.all(40),
                     child: Column(
                       children: [
-                        Icon(
-                          Icons.assignment_outlined,
-                          size: 64,
-                          color: darkBrown,
-                        ),
+                        Icon(Icons.assignment_outlined, size: 64, color: ink),
                         SizedBox(height: 16),
                         Text('لا توجد طلبات حتى الآن'),
                       ],
@@ -127,9 +122,7 @@ class _MyRequestsContent extends StatelessWidget {
                     ),
                   ),
                 if (state.isLoadingMore)
-                  const Center(
-                    child: CircularProgressIndicator(color: darkBrown),
-                  )
+                  const Center(child: CircularProgressIndicator(color: ink))
                 else if (state.hasMore)
                   OutlinedButton(
                     onPressed: cubit.loadMore,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 
 class ImpactServiceCard extends StatelessWidget {
   const ImpactServiceCard({super.key, required this.title, required this.icon});
@@ -11,16 +12,14 @@ class ImpactServiceCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFFAF2),
+        color: KhademColors.tint,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: const Color(0xFFD6A343).withValues(alpha: 0.35),
-        ),
+        border: Border.all(color: KhademColors.accent.withValues(alpha: 0.35)),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(icon, size: 32, color: const Color(0xFF79532E)),
+          Icon(icon, size: 32, color: KhademColors.primary),
           const SizedBox(height: 12),
           Text(
             title,
@@ -28,7 +27,7 @@ class ImpactServiceCard extends StatelessWidget {
             style: const TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF604326),
+              color: KhademColors.ink,
             ),
           ),
         ],

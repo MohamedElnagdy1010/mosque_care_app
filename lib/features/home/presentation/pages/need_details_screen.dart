@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/network/api_client.dart';
@@ -84,11 +85,11 @@ class NeedDetailsScreen extends StatelessWidget {
           });
 
           return Scaffold(
-            backgroundColor: const Color(0xFFFFF4E2),
+            backgroundColor: KhademColors.background,
             appBar: AppBar(
               title: Text(title),
               centerTitle: true,
-              backgroundColor: const Color(0xFFFFF4E2),
+              backgroundColor: KhademColors.background,
             ),
             bottomNavigationBar:
                 state.status == PublicNeedsStatus.success &&
@@ -110,7 +111,7 @@ class NeedDetailsScreen extends StatelessWidget {
     if (state.status == PublicNeedsStatus.initial ||
         state.status == PublicNeedsStatus.loading) {
       return const Center(
-        child: CircularProgressIndicator(color: Color(0xFFD6A343)),
+        child: CircularProgressIndicator(color: KhademColors.accent),
       );
     }
 
@@ -180,7 +181,7 @@ class _MosqueCountCard extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
       child: Card(
-        color: const Color(0xFF8A5A2B),
+        color: KhademColors.primary,
         child: Padding(
           padding: const EdgeInsets.all(18),
           child: Row(

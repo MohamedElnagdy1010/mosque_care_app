@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 
 import '../models/mosque_request_item.dart';
 
@@ -24,14 +25,17 @@ class MosqueRecentRequestsCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE8D9C3)),
+        border: Border.all(color: KhademColors.outline),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Icon(Icons.assignment_outlined, color: Color(0xFF8A5A2B)),
+              const Icon(
+                Icons.assignment_outlined,
+                color: KhademColors.primary,
+              ),
               const SizedBox(width: 8),
               const Expanded(
                 child: Text(
@@ -39,7 +43,7 @@ class MosqueRecentRequestsCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF4A2A16),
+                    color: KhademColors.ink,
                   ),
                 ),
               ),
@@ -51,7 +55,7 @@ class MosqueRecentRequestsCard extends StatelessWidget {
           if (visibleRequests.isEmpty)
             const Text(
               'لا توجد طلبات مسجلة لهذا المسجد',
-              style: TextStyle(fontSize: 14, color: Color(0xFF9B8B7A)),
+              style: TextStyle(fontSize: 14, color: KhademColors.muted),
             )
           else
             ...visibleRequests.map((request) {
@@ -68,7 +72,7 @@ class MosqueRecentRequestsCard extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF4A2A16),
+                        color: KhademColors.ink,
                       ),
                     ),
                     const SizedBox(height: 6),
@@ -76,7 +80,7 @@ class MosqueRecentRequestsCard extends StatelessWidget {
                       'المصدر: ${request.source}',
                       style: const TextStyle(
                         fontSize: 12,
-                        color: Color(0xFF9B8B7A),
+                        color: KhademColors.muted,
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -87,7 +91,7 @@ class MosqueRecentRequestsCard extends StatelessWidget {
                             formattedDate,
                             style: const TextStyle(
                               fontSize: 12,
-                              color: Color(0xFF9B8B7A),
+                              color: KhademColors.muted,
                             ),
                           ),
                         ),
@@ -96,7 +100,7 @@ class MosqueRecentRequestsCard extends StatelessWidget {
                           style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
-                            color: Color(0xFF8A5A2B),
+                            color: KhademColors.primary,
                           ),
                         ),
                       ],
