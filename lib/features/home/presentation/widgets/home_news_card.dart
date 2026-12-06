@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 
+import 'association_logo.dart';
+
 class HomeNewsCard extends StatelessWidget {
   const HomeNewsCard({
     super.key,
     required this.title,
     required this.description,
-    required this.image,
     required this.onTap,
   });
 
   final String title;
   final String description;
-  final String image;
   final VoidCallback onTap;
 
   @override
@@ -66,13 +66,7 @@ class HomeNewsCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 10),
-              Expanded(
-                flex: 2,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
-                  child: Image.asset(image, height: 110, fit: BoxFit.cover),
-                ),
-              ),
+              const Expanded(flex: 2, child: AssociationLogo(height: 110)),
             ],
           ),
         ),
