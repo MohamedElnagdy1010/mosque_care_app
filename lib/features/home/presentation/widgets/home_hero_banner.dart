@@ -107,17 +107,23 @@ class _HomeHeroBannerState extends State<HomeHeroBanner> {
                 },
                 itemBuilder: (context, index) {
                   final banner = banners[index % banners.length];
-                  return Padding(
-                    padding: const EdgeInsets.only(top: 4, bottom: 6),
-                    child: PhotoFrame(
-                      child: Image.asset(
+                  return Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      // The artwork files have transparent gutters.
+                      const FractionallySizedBox(
+                        widthFactor: .86,
+                        heightFactor: .9,
+                        child: PhotoFrame(child: SizedBox.expand()),
+                      ),
+                      Image.asset(
                         banner.image,
                         semanticLabel: banner.title,
                         width: double.infinity,
                         height: double.infinity,
                         fit: BoxFit.contain,
                       ),
-                    ),
+                    ],
                   );
                 },
               ),

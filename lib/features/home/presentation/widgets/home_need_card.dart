@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mosque_care_app/core/theme/khadem_colors.dart';
+import 'package:mosque_care_app/core/widgets/photo_frame.dart';
 import 'package:animations/animations.dart';
 
 class HomeNeedCard extends StatelessWidget {
@@ -32,7 +33,7 @@ class HomeNeedCard extends StatelessWidget {
       transitionDuration: MediaQuery.disableAnimationsOf(context)
           ? Duration.zero
           : const Duration(milliseconds: 320),
-      closedElevation: 2,
+      closedElevation: 0,
       openElevation: 0,
       closedColor: Colors.white,
       openColor: KhademColors.background,
@@ -53,7 +54,7 @@ class HomeNeedCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (openBuilder != null) {
-      return _buildOpenContainer(context);
+      return PhotoFrame(child: _buildOpenContainer(context));
     }
 
     return Material(
