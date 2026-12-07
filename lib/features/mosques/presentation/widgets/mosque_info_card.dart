@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 
 class MosqueInfoCard extends StatelessWidget {
   const MosqueInfoCard({
@@ -21,21 +22,21 @@ class MosqueInfoCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE8D9C3)),
+        border: Border.all(color: KhademColors.outline),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Row(
             children: [
-              Icon(Icons.people_outline, color: Color(0xFF8A5A2B)),
+              Icon(Icons.people_outline, color: KhademColors.primary),
               SizedBox(width: 8),
               Text(
                 'بيانات المسجد',
                 style: TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF4A2A16),
+                  color: KhademColors.ink,
                 ),
               ),
             ],
@@ -84,7 +85,7 @@ class _InfoItem extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(fontSize: 12, color: Color(0xFF9B8B7A)),
+          style: const TextStyle(fontSize: 12, color: KhademColors.muted),
         ),
         const SizedBox(height: 5),
         Text(
@@ -94,7 +95,7 @@ class _InfoItem extends StatelessWidget {
           style: const TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w600,
-            color: Color(0xFF4A2A16),
+            color: KhademColors.ink,
           ),
         ),
       ],

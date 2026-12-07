@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
+import 'package:mosque_care_app/core/widgets/photo_frame.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/network/api_client.dart';
@@ -12,8 +14,8 @@ class RequestDetailsScreen extends StatelessWidget {
 
   final int requestId;
 
-  static const background = Color(0xFFFFF4E2);
-  static const darkBrown = Color(0xFF4A2A16);
+  static const background = KhademColors.background;
+  static const ink = KhademColors.ink;
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +29,7 @@ class RequestDetailsScreen extends StatelessWidget {
           title: const Text('تفاصيل الطلب'),
           centerTitle: true,
           backgroundColor: background,
-          foregroundColor: darkBrown,
+          foregroundColor: ink,
         ),
         body: BlocBuilder<RequestDetailsCubit, RequestDetailsState>(
           builder: (context, state) {
@@ -56,9 +58,7 @@ class RequestDetailsScreen extends StatelessWidget {
               );
             }
 
-            return const Center(
-              child: CircularProgressIndicator(color: darkBrown),
-            );
+            return const Center(child: CircularProgressIndicator(color: ink));
           },
         ),
       ),
@@ -103,7 +103,7 @@ class _RequestDetailsContent extends StatelessWidget {
             style: const TextStyle(
               fontSize: 19,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF4A2A16),
+              color: KhademColors.ink,
             ),
           ),
           const SizedBox(height: 12),
@@ -154,8 +154,8 @@ class _NeedDetailsCard extends StatelessWidget {
           ),
         if (need.notes.isNotEmpty) Text('الملاحظات: ${need.notes}'),
         if (need.photoUrl != null)
-          ClipRRect(
-            borderRadius: BorderRadius.circular(12),
+          PhotoFrame(
+            radius: 12,
             child: Image.network(
               need.photoUrl!,
               width: double.infinity,
@@ -187,7 +187,7 @@ class _DetailsSection extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFE5D7B9)),
+        border: Border.all(color: KhademColors.outline),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -195,7 +195,7 @@ class _DetailsSection extends StatelessWidget {
           Text(
             title,
             style: const TextStyle(
-              color: Color(0xFF4A2A16),
+              color: KhademColors.ink,
               fontWeight: FontWeight.bold,
               fontSize: 17,
             ),

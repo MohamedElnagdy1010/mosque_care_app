@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 
 import '../../../auth/presentation/widgets/auth_guard.dart';
 import '../../domain/entities/new_mosque_draft.dart';
@@ -13,14 +14,14 @@ class NewMosqueScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return AuthGuard(
       builder: (context) => Scaffold(
-        backgroundColor: const Color(0xFFFFF4E2),
+        backgroundColor: KhademColors.background,
         appBar: AppBar(
           title: Text(
             initialDraft == null ? 'إضافة مسجد جديد' : 'تعديل بيانات المسجد',
           ),
           centerTitle: true,
-          backgroundColor: const Color(0xFFFFF4E2),
-          foregroundColor: const Color(0xFF4A2A16),
+          backgroundColor: KhademColors.background,
+          foregroundColor: KhademColors.ink,
         ),
         body: SafeArea(
           child: NewMosqueForm(

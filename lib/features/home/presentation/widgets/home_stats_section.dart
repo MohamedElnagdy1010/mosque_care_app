@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/network/api_client.dart';
@@ -91,7 +92,7 @@ class _StatsValues extends StatelessWidget {
             return Container(
               width: 1,
               height: 48,
-              color: const Color(0xFFE5C99B),
+              color: KhademColors.accentSurface,
             );
           }
 
@@ -139,7 +140,7 @@ class _StatsLoading extends StatelessWidget {
       width: width,
       height: height,
       decoration: BoxDecoration(
-        color: const Color(0xFFECE6DC),
+        color: KhademColors.outline,
         borderRadius: BorderRadius.circular(5),
       ),
     );
@@ -156,7 +157,7 @@ class _StatsError extends StatelessWidget {
     return _StatsContainer(
       child: Column(
         children: [
-          const Icon(Icons.wifi_off_rounded, color: Color(0xFF795735)),
+          const Icon(Icons.wifi_off_rounded, color: KhademColors.primary),
           const SizedBox(height: 8),
           const Text('تعذر تحميل الإحصائيات', textAlign: TextAlign.center),
           TextButton.icon(
@@ -183,12 +184,10 @@ class _StatsContainer extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: const Color(0xFFD6A343).withValues(alpha: 0.3),
-        ),
+        border: Border.all(color: KhademColors.accent.withValues(alpha: 0.3)),
         boxShadow: [
           BoxShadow(
-            color: Colors.brown.withValues(alpha: 0.08),
+            color: KhademColors.shadow,
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),

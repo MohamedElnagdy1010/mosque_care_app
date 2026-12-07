@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 
 class ImpactIntroCard extends StatelessWidget {
   const ImpactIntroCard({super.key});
@@ -11,7 +12,7 @@ class ImpactIntroCard extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [Color(0xFF79532E), Color(0xFFB58A4A)],
+          colors: [KhademColors.primary, KhademColors.evergreen],
         ),
         borderRadius: BorderRadius.circular(18),
       ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'features/auth/presentation/cubit/auth_cubit.dart';
@@ -92,7 +93,7 @@ class _SessionGateState extends State<SessionGate> {
                       const Icon(
                         Icons.wifi_off_rounded,
                         size: 54,
-                        color: Color(0xFF795735),
+                        color: KhademColors.primary,
                       ),
                       const SizedBox(height: 16),
                       const Text(

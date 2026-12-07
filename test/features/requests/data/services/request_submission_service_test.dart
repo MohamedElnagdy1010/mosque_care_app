@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -10,6 +11,7 @@ import 'package:mosque_care_app/features/requests/data/services/request_submissi
 import 'package:mosque_care_app/features/requests/domain/entities/new_mosque_draft.dart';
 import 'package:mosque_care_app/features/requests/domain/entities/request_draft.dart';
 import 'package:mosque_care_app/features/requests/domain/entities/request_details.dart';
+import 'package:mosque_care_app/features/requests/domain/entities/request_summary.dart';
 import 'package:mosque_care_app/features/requests/domain/entities/requests_page.dart';
 
 class FakeRequestPhotoRepository implements RequestPhotoRepository {
@@ -45,7 +47,19 @@ class FakeRequestRepository implements RequestRepository {
   }
 
   @override
-  Future<RequestsPage> getMyRequests({int page = 1, int perPage = 20}) async {
+  Future<List<RequestSummary>> getRecentRequestsForMosque(
+    int mosqueId, {
+    CancelToken? cancelToken,
+  }) async {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<RequestsPage> getMyRequests({
+    int page = 1,
+    int perPage = 20,
+    CancelToken? cancelToken,
+  }) async {
     throw UnimplementedError('getMyRequests is not used in submission tests.');
   }
 }

@@ -3,6 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../../../../core/theme/khadem_colors.dart';
+
+import '../../../../core/diagnostics/app_diagnostics.dart';
 import '../../../../core/network/api_client.dart';
 import '../../../../core/widgets/riwaq_osm_layer.dart';
 import '../../../home/presentation/models/user_role.dart';
@@ -24,7 +27,7 @@ class MosqueMapScreen extends StatefulWidget {
 class _MosqueMapScreenState extends State<MosqueMapScreen> {
   static const _mazahimiyah = LatLng(24.4686, 46.2736);
   static const _initialZoom = 12.0;
-  static const _brown = Color(0xFF4A2A16);
+  static const _ink = KhademColors.ink;
 
   final _controller = MapController();
   final _mosques = <String, Mosque>{};
@@ -38,11 +41,12 @@ class _MosqueMapScreenState extends State<MosqueMapScreen> {
     _loadMosques();
   }
 
-  Future<void> _loadMosques() async {
+  Future<void> _loadMosques({bool refresh = false}) async {
     if (_loading) return;
     setState(() {
       _loading = true;
       _failed = false;
+      if (refresh) _nextPage = 1;
     });
 
     final repository = RemoteMosqueRepository(context.read<ApiClient>());
@@ -58,6 +62,7 @@ class _MosqueMapScreenState extends State<MosqueMapScreen> {
         }
 
         setState(() {
+          if (_nextPage == 1) _mosques.clear();
           for (final mosque in result.items) {
             if (MosqueLocationValidator.hasValidCoordinates(mosque)) {
               _mosques.putIfAbsent(mosque.id, () => mosque);
@@ -67,7 +72,8 @@ class _MosqueMapScreenState extends State<MosqueMapScreen> {
         if (_nextPage >= result.totalPages || result.items.isEmpty) break;
         _nextPage++;
       }
-    } catch (_) {
+    } catch (error) {
+      logHandledError('Load mosque map', error);
       if (mounted) setState(() => _failed = true);
     } finally {
       if (mounted) setState(() => _loading = false);
@@ -93,7 +99,16 @@ class _MosqueMapScreenState extends State<MosqueMapScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('خريطة المساجد')),
+      appBar: AppBar(
+        title: const Text('خريطة المساجد'),
+        actions: [
+          IconButton(
+            onPressed: _loading ? null : () => _loadMosques(refresh: true),
+            tooltip: 'تحديث مواقع المساجد',
+            icon: const Icon(Icons.refresh),
+          ),
+        ],
+      ),
       body: Stack(
         children: [
           FlutterMap(
@@ -161,7 +176,7 @@ class _MosqueMapScreenState extends State<MosqueMapScreen> {
               heroTag: null,
               tooltip: 'العودة إلى المزاحمية',
               backgroundColor: Colors.white,
-              foregroundColor: _brown,
+              foregroundColor: _ink,
               onPressed: () => _controller.move(_mazahimiyah, _initialZoom),
               child: const Icon(Icons.center_focus_strong),
             ),

@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
@@ -15,7 +16,7 @@ class MosqueMapMarkers extends StatelessWidget {
 
   final List<Mosque> mosques;
   final ValueChanged<Mosque> onMosqueSelected;
-  static const _brown = Color(0xFF4A2A16);
+  static const _ink = KhademColors.ink;
   static const _cellSize = 52;
 
   @override
@@ -56,7 +57,7 @@ class MosqueMapMarkers extends StatelessWidget {
       width: 44,
       height: 44,
       child: Material(
-        color: _brown,
+        color: _ink,
         shape: const CircleBorder(
           side: BorderSide(color: Colors.white, width: 2),
         ),

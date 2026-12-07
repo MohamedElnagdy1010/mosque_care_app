@@ -1,23 +1,23 @@
+import '../../../../core/diagnostics/app_diagnostics.dart';
+
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../home/presentation/models/user_role.dart';
 
 import '../../domain/entities/mosque.dart';
-import '../../domain/entities/mosque_request.dart';
-import '../../domain/entities/mosque_visit.dart';
 
 import '../models/mosque_permissions.dart';
-import '../models/mosque_request_item.dart';
 
 import '../widgets/mosque_info_card.dart';
 import '../widgets/mosque_service_status_card.dart';
 import '../widgets/mosque_needs_card.dart';
-import '../widgets/mosque_last_visit_card.dart';
 import '../widgets/mosque_recent_requests_card.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mosque_care_app/login_screen.dart';
+
+import '../../../../core/theme/khadem_colors.dart';
 
 import '../../../auth/presentation/cubit/auth_cubit.dart';
 import '../widgets/mosque_needs_locked_card.dart';
@@ -32,8 +32,6 @@ class MosqueDetailsScreen extends StatelessWidget {
     this.assignedMosqueId,
     this.locationUrl,
     this.mosque,
-    this.lastVisit,
-    this.requests = const [],
   });
 
   final Mosque? mosque;
@@ -43,8 +41,6 @@ class MosqueDetailsScreen extends StatelessWidget {
   final UserRole role;
   final String? assignedMosqueId;
   final String? locationUrl;
-  final MosqueVisit? lastVisit;
-  final List<MosqueRequest> requests;
 
   void _openLogin(BuildContext context) {
     Navigator.of(context, rootNavigator: true).pushAndRemoveUntil(
@@ -76,10 +72,7 @@ class MosqueDetailsScreen extends StatelessWidget {
     final showOperationalDetails =
         MosquePermissions.canViewOperationalDetails(effectiveRole) &&
         canViewMosque;
-    final visit = lastVisit;
-    final mosqueRequests = requests
-        .where((request) => request.mosqueId == mosqueId)
-        .toList();
+    final numericMosqueId = int.tryParse(mosqueId);
     final districtName = neighborhood.trim();
 
     final districtLabel = districtName.isEmpty
@@ -102,17 +95,17 @@ class MosqueDetailsScreen extends StatelessWidget {
         longitude <= 180;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFFFF4E2),
+      backgroundColor: KhademColors.background,
       appBar: AppBar(
         title: const Text('تفاصيل المسجد'),
         centerTitle: true,
-        backgroundColor: const Color(0xFFFFF4E2),
+        backgroundColor: KhademColors.background,
       ),
       body: !canViewMosque
           ? const Center(
               child: Text(
                 'ليس لديك صلاحية لعرض هذا المسجد',
-                style: TextStyle(color: Color(0xFF4A2A16), fontSize: 16),
+                style: TextStyle(color: KhademColors.ink, fontSize: 16),
               ),
             )
           : SingleChildScrollView(
@@ -126,14 +119,14 @@ class MosqueDetailsScreen extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: const Color(0xFFE8D9C3)),
+                      border: Border.all(color: KhademColors.outline),
                     ),
                     child: Column(
                       children: [
                         const Icon(
                           Icons.mosque_outlined,
                           size: 60,
-                          color: Color(0xFF8A5A2B),
+                          color: KhademColors.primary,
                         ),
 
                         const SizedBox(height: 14),
@@ -144,7 +137,7 @@ class MosqueDetailsScreen extends StatelessWidget {
                           style: const TextStyle(
                             fontSize: 21,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF4A2A16),
+                            color: KhademColors.ink,
                           ),
                         ),
 
@@ -155,7 +148,7 @@ class MosqueDetailsScreen extends StatelessWidget {
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             fontSize: 14,
-                            color: Color(0xFF9B8B7A),
+                            color: KhademColors.muted,
                           ),
                         ),
 
@@ -185,7 +178,7 @@ class MosqueDetailsScreen extends StatelessWidget {
                                   );
                                 }
                               } catch (e) {
-                                debugPrint('MAP LAUNCH ERROR: $e');
+                                logHandledError('Open mosque location', e);
 
                                 if (context.mounted) {
                                   ScaffoldMessenger.of(context).showSnackBar(
@@ -198,12 +191,12 @@ class MosqueDetailsScreen extends StatelessWidget {
                             },
                             icon: const Icon(
                               Icons.location_on_outlined,
-                              color: Color(0xFF8A5A2B),
+                              color: KhademColors.primary,
                             ),
                             label: const Text(
                               'عرض موقع المسجد',
                               style: TextStyle(
-                                color: Color(0xFF8A5A2B),
+                                color: KhademColors.primary,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -239,36 +232,16 @@ class MosqueDetailsScreen extends StatelessWidget {
                       MosqueNeedsCard(mosqueId: mosqueId)
                     else
                       MosqueNeedsLockedCard(onLogin: () => _openLogin(context)),
-                    if (visit != null &&
-                        visit.mosqueId == mosqueId &&
-                        visit.status == 'مكتملة') ...[
-                      const SizedBox(height: 14),
-                      MosqueLastVisitCard(
-                        visitDate:
-                            '${visit.visitDate.day}/${visit.visitDate.month}/${visit.visitDate.year}',
-                        serviceType: visit.serviceType,
-                        visitStatus: visit.status,
-                      ),
-                    ],
                   ],
 
-                  // Keep account-specific request history protected.
                   if (effectiveRole == UserRole.authenticatedUser &&
                       canViewMosque &&
-                      mosqueRequests.isNotEmpty) ...[
+                      numericMosqueId != null &&
+                      numericMosqueId > 0) ...[
                     const SizedBox(height: 14),
-
                     MosqueRecentRequestsCard(
-                      requests: mosqueRequests
-                          .map(
-                            (request) => MosqueRequestItem(
-                              title: request.title,
-                              source: request.source,
-                              status: request.status,
-                              date: request.createdAt,
-                            ),
-                          )
-                          .toList(),
+                      key: ObjectKey(authState.user),
+                      mosqueId: numericMosqueId,
                     ),
                   ],
                 ],

@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 
 class HomeAppbar extends StatelessWidget implements PreferredSizeWidget {
   const HomeAppbar({super.key, this.onProfilePressed});
 
   final VoidCallback? onProfilePressed;
-  static const Color darkBrown = Color(0xFF4A2A16);
+  static const Color ink = KhademColors.ink;
   static const double _logoWidth = 95;
   static const double _profileWidth = 48;
 
@@ -14,7 +15,7 @@ class HomeAppbar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      backgroundColor: const Color(0xFFFFF4E2),
+      backgroundColor: KhademColors.tint,
       elevation: 0,
       automaticallyImplyLeading: true,
       toolbarHeight: 85,
@@ -37,7 +38,7 @@ class HomeAppbar extends StatelessWidget implements PreferredSizeWidget {
                         'خادم',
                         style: TextStyle(
                           fontSize: 30,
-                          color: darkBrown,
+                          color: ink,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -47,7 +48,7 @@ class HomeAppbar extends StatelessWidget implements PreferredSizeWidget {
                     fit: BoxFit.scaleDown,
                     child: Text(
                       'منصة العناية ببيوت الله',
-                      style: TextStyle(fontSize: 10, color: darkBrown),
+                      style: TextStyle(fontSize: 10, color: ink),
                     ),
                   ),
                 ],
@@ -66,10 +67,7 @@ class HomeAppbar extends StatelessWidget implements PreferredSizeWidget {
               child: IconButton(
                 onPressed: onProfilePressed,
                 tooltip: 'حسابي',
-                icon: const Icon(
-                  Icons.person_outline_rounded,
-                  color: darkBrown,
-                ),
+                icon: const Icon(Icons.person_outline_rounded, color: ink),
               ),
             ),
           ],

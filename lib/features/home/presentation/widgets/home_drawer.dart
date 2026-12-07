@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 
 import '../models/user_role.dart';
 
@@ -16,8 +17,8 @@ class HomeDrawer extends StatelessWidget {
   final VoidCallback? onLogin;
   final VoidCallback? onLogout;
 
-  static const Color darkBrown = Color(0xFF4A2A16);
-  static const Color background = Color(0xFFFFF4E2);
+  static const Color ink = KhademColors.ink;
+  static const Color background = KhademColors.background;
 
   @override
   Widget build(BuildContext context) {
@@ -37,12 +38,12 @@ class HomeDrawer extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
-                      color: darkBrown,
+                      color: ink,
                     ),
                   ),
                   const Text(
                     'منصة العناية ببيوت الله',
-                    style: TextStyle(fontSize: 12, color: darkBrown),
+                    style: TextStyle(fontSize: 12, color: ink),
                   ),
                 ],
               ),

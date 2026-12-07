@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 
 import '../../data/models/inventory_submission_model.dart';
 
@@ -14,7 +15,7 @@ class InventorySubmissionSuccess extends StatelessWidget {
   final VoidCallback onViewHistory;
   final VoidCallback onDone;
 
-  static const _brown = Color(0xFF4A2A16);
+  static const _ink = KhademColors.ink;
   static const _green = Color(0xFF27864A);
 
   @override
@@ -34,7 +35,7 @@ class InventorySubmissionSuccess extends StatelessWidget {
             'تم إرسال التوثيق بنجاح',
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: _brown,
+              color: _ink,
               fontSize: 24,
               fontWeight: FontWeight.bold,
             ),
@@ -51,7 +52,7 @@ class InventorySubmissionSuccess extends StatelessWidget {
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFFE8D9C3)),
+              border: Border.all(color: KhademColors.outline),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -59,7 +60,7 @@ class InventorySubmissionSuccess extends StatelessWidget {
                 const Text(
                   'أرقام التوثيقات',
                   style: TextStyle(
-                    color: _brown,
+                    color: _ink,
                     fontSize: 17,
                     fontWeight: FontWeight.bold,
                   ),
@@ -88,7 +89,7 @@ class InventorySubmissionSuccess extends StatelessWidget {
             icon: const Icon(Icons.check),
             label: const Text('إنهاء التوثيق'),
             style: ElevatedButton.styleFrom(
-              backgroundColor: _brown,
+              backgroundColor: _ink,
               foregroundColor: Colors.white,
               padding: const EdgeInsets.all(16),
             ),
