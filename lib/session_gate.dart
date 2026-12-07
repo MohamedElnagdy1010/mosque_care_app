@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import 'core/theme/khadem_theme.dart';
+
 import 'features/auth/presentation/cubit/auth_cubit.dart';
 import 'features/home/presentation/models/user_role.dart';
 import 'features/home/presentation/pages/main_navigation_screen.dart';
@@ -92,7 +94,7 @@ class _SessionGateState extends State<SessionGate> {
                       const Icon(
                         Icons.wifi_off_rounded,
                         size: 54,
-                        color: Color(0xFF795735),
+                        color: KhademColors.brown,
                       ),
                       const SizedBox(height: 16),
                       const Text(

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 import '../cubit/inventory_cubit.dart';
 import 'inventory_photo_picker.dart';
 
@@ -16,8 +18,8 @@ class InventoryItemCard extends StatelessWidget {
   final bool initiallyExpanded;
   final int remainingPhotos;
 
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
+  static const _brown = KhademColors.darkBrown;
+  static const _gold = KhademColors.gold;
 
   InputDecoration _decoration(String label) {
     return InputDecoration(

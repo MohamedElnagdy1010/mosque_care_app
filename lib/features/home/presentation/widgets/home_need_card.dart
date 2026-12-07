@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:animations/animations.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 class HomeNeedCard extends StatelessWidget {
   const HomeNeedCard({
     super.key,
@@ -22,8 +24,8 @@ class HomeNeedCard extends StatelessWidget {
 
   final int? priorityCount;
 
-  static const darkBrown = Color(0xFF4A2A16);
-  static const gold = Color(0xFFD6A343);
+  static const darkBrown = KhademColors.darkBrown;
+  static const gold = KhademColors.gold;
 
   Widget _buildOpenContainer() {
     return OpenContainer(
@@ -31,7 +33,7 @@ class HomeNeedCard extends StatelessWidget {
       transitionDuration: const Duration(milliseconds: 650),
       closedElevation: 0,
       openElevation: 0,
-      closedColor: Color(0xFFD6A343),
+      closedColor: KhademColors.gold,
       openColor: const Color.fromARGB(255, 155, 106, 16),
       closedShape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(14),

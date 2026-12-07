@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 import 'hero_banner_item.dart';
 
 class HomeHeroBanner extends StatefulWidget {
@@ -125,7 +127,7 @@ class _HomeHeroBannerState extends State<HomeHeroBanner> {
               height: 8,
               decoration: BoxDecoration(
                 color: _currentPage == index
-                    ? const Color(0xFF4A2A16)
+                    ? KhademColors.darkBrown
                     : const Color(0xFFD9B98A),
                 borderRadius: BorderRadius.circular(10),
               ),

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 class MosqueDetailsSkeleton extends StatefulWidget {
   const MosqueDetailsSkeleton({super.key});
 
@@ -95,11 +97,11 @@ class _MosqueDetailsSkeletonState extends State<MosqueDetailsSkeleton>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFFF4E2),
+      backgroundColor: KhademColors.cream,
       appBar: AppBar(
         title: const Text('تفاصيل المسجد'),
         centerTitle: true,
-        backgroundColor: const Color(0xFFFFF4E2),
+        backgroundColor: KhademColors.cream,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),

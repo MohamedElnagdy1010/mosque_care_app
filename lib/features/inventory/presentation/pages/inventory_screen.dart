@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 import '../../../../core/network/api_client.dart';
 import '../../../auth/presentation/cubit/auth_cubit.dart';
 import '../../../auth/presentation/widgets/auth_guard.dart';
@@ -50,8 +52,8 @@ class _InventoryContent extends StatefulWidget {
 }
 
 class _InventoryContentState extends State<_InventoryContent> {
-  static const _brown = Color(0xFF4A2A16);
-  static const _background = Color(0xFFFFF4E2);
+  static const _brown = KhademColors.darkBrown;
+  static const _background = KhademColors.cream;
 
   final _nameController = TextEditingController();
   final _phoneController = TextEditingController();

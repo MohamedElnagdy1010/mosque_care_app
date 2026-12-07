@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 import '../association_links.dart';
 import '../models/user_role.dart';
 import '../models/role_action_item.dart';
@@ -20,8 +22,8 @@ class HomeRoleActionsSection extends StatelessWidget {
   final UserRole role;
   final ValueChanged<int>? onTabSelected;
 
-  static const Color darkBrown = Color(0xFF4A2A16);
-  static const Color gold = Color(0xFFD6A343);
+  static const Color darkBrown = KhademColors.darkBrown;
+  static const Color gold = KhademColors.gold;
 
   String get sectionTitle {
     return role == UserRole.visitor ? 'خدمات الزائر' : 'خدمات المستخدم';

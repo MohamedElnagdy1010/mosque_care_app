@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 class MosqueNeedsLockedCard extends StatelessWidget {
   const MosqueNeedsLockedCard({super.key, required this.onLogin});
 
   final VoidCallback onLogin;
 
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
+  static const _brown = KhademColors.darkBrown;
+  static const _gold = KhademColors.gold;
   static const _muted = Color(0xFF9B8B7A);
 
   @override
@@ -69,7 +71,7 @@ class MosqueNeedsLockedCard extends StatelessWidget {
                 style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
               ),
               style: FilledButton.styleFrom(
-                backgroundColor: const Color(0xFF795735),
+                backgroundColor: KhademColors.brown,
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),

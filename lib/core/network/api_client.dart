@@ -1,14 +1,17 @@
 import 'package:dio/dio.dart';
 
+import '../config/khadem_config.dart';
+import '../diagnostics/app_diagnostics.dart';
 import '../storage/token_storage.dart';
 import 'api_auth_mode.dart';
 import 'api_endpoints.dart';
 
 class ApiClient {
-  ApiClient(this._tokenStorage) {
+  ApiClient(this._tokenStorage)
+    : _baseUri = KhademConfig.parseApiBase(ApiEndpoints.baseUrl) {
     dio = Dio(
       BaseOptions(
-        baseUrl: ApiEndpoints.baseUrl,
+        baseUrl: _baseUri.toString(),
         connectTimeout: const Duration(seconds: 20),
         sendTimeout: const Duration(seconds: 30),
         receiveTimeout: const Duration(seconds: 30),
@@ -22,6 +25,7 @@ class ApiClient {
   }
 
   final TokenStorage _tokenStorage;
+  final Uri _baseUri;
 
   late final Dio dio;
 
@@ -116,24 +120,19 @@ class ApiClient {
           onSessionExpired?.call();
         },
       );
-    } catch (_) {
-      // Preserve the original API error.
-      // TokenStorage blocks reuse if deletion fails.
+    } catch (storageError) {
+      logHandledError('Invalidate expired session', storageError);
     }
 
     handler.next(error);
   }
 
   bool _isTrustedApiUri(Uri uri) {
-    final base = Uri.parse(ApiEndpoints.baseUrl);
-
-    final basePath = base.path.endsWith('/') ? base.path : '${base.path}/';
-
     return uri.scheme == 'https' &&
-        uri.scheme == base.scheme &&
-        uri.host == base.host &&
-        uri.port == base.port &&
-        uri.path.startsWith(basePath);
+        uri.scheme == _baseUri.scheme &&
+        uri.host == _baseUri.host &&
+        uri.port == _baseUri.port &&
+        uri.normalizePath().path.startsWith(_baseUri.path);
   }
 
   ApiAuthMode _resolveAuthMode(RequestOptions options) {

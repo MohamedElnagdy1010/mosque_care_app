@@ -1,5 +1,9 @@
+import '../../../../core/diagnostics/app_diagnostics.dart';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+
+import '../../../../core/theme/khadem_theme.dart';
 
 import '../../../mosques/domain/entities/mosque.dart';
 import '../../data/models/inventory_submission_model.dart';
@@ -31,8 +35,8 @@ class InventoryReviewScreen extends StatefulWidget {
 }
 
 class _InventoryReviewScreenState extends State<InventoryReviewScreen> {
-  static const _brown = Color(0xFF4A2A16);
-  static const _background = Color(0xFFFFF4E2);
+  static const _brown = KhademColors.darkBrown;
+  static const _background = KhademColors.cream;
 
   bool _isSubmitting = false;
   bool _submissionFailed = false;
@@ -113,7 +117,8 @@ class _InventoryReviewScreenState extends State<InventoryReviewScreen> {
               'يرجى التحقق من سجل التوثيقات قبل إعادة الإرسال.';
         }
       });
-    } catch (_) {
+    } catch (error) {
+      logHandledError('Send inventory', error);
       if (!mounted) return;
 
       setState(() {

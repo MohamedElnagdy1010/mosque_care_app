@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 class PasswordRecoveryHeader extends StatelessWidget {
   const PasswordRecoveryHeader({super.key, required this.isSuccess});
 
   final bool isSuccess;
 
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
+  static const _brown = KhademColors.darkBrown;
+  static const _gold = KhademColors.gold;
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +50,7 @@ class PasswordRecoveryHeader extends StatelessWidget {
           style: const TextStyle(
             fontSize: 15,
             height: 1.7,
-            color: Color(0xFF795735),
+            color: KhademColors.brown,
           ),
         ),
       ],

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 import '../../../../core/network/api_client.dart';
 import '../../data/repositories/request_repository.dart';
 import '../cubit/my_requests/my_requests_cubit.dart';
@@ -29,8 +31,8 @@ class MyRequestsScreen extends StatelessWidget {
 class _MyRequestsContent extends StatelessWidget {
   const _MyRequestsContent();
 
-  static const background = Color(0xFFFFF4E2);
-  static const darkBrown = Color(0xFF4A2A16);
+  static const background = KhademColors.cream;
+  static const darkBrown = KhademColors.darkBrown;
 
   @override
   Widget build(BuildContext context) {

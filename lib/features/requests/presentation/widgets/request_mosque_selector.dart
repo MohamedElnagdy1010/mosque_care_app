@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 import '../../../mosques/domain/entities/mosque.dart';
 import '../../domain/entities/new_mosque_draft.dart';
 
@@ -18,8 +20,8 @@ class RequestMosqueSelector extends StatelessWidget {
   final VoidCallback onChooseExisting;
   final VoidCallback onAddNew;
 
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
+  static const _brown = KhademColors.darkBrown;
+  static const _gold = KhademColors.gold;
 
   @override
   Widget build(BuildContext context) {
@@ -54,7 +56,7 @@ class RequestMosqueSelector extends StatelessWidget {
               width: double.infinity,
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: const Color(0xFFFFF4E2),
+                color: KhademColors.cream,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Column(

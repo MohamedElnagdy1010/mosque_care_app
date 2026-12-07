@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 class NeedCategoryCard extends StatelessWidget {
   const NeedCategoryCard({
     super.key,
@@ -40,7 +42,7 @@ class NeedCategoryCard extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF4A2A16),
+                  color: KhademColors.darkBrown,
                 ),
               ),
               const SizedBox(height: 4),

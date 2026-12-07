@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'core/theme/khadem_theme.dart';
+
 import 'login_screen.dart';
 
 class OnboardingScreen extends StatefulWidget {
@@ -14,7 +16,7 @@ class OnboardingScreen extends StatefulWidget {
 class _OnboardingScreenState extends State<OnboardingScreen> {
   final PageController _controller = PageController();
   int _page = 0;
-  static const Color brown = Color(0xFF795735);
+  static const Color brown = KhademColors.brown;
   static const Color gold = Color(0xFFB99455);
   static const pages = [
     (

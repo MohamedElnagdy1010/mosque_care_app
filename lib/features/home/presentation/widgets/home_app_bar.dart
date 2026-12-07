@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 class HomeAppbar extends StatelessWidget implements PreferredSizeWidget {
   const HomeAppbar({super.key, this.onProfilePressed});
 
   final VoidCallback? onProfilePressed;
-  static const Color darkBrown = Color(0xFF4A2A16);
+  static const Color darkBrown = KhademColors.darkBrown;
   static const double _logoWidth = 95;
   static const double _profileWidth = 48;
 
@@ -14,7 +16,7 @@ class HomeAppbar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      backgroundColor: const Color(0xFFFFF4E2),
+      backgroundColor: KhademColors.cream,
       elevation: 0,
       automaticallyImplyLeading: true,
       toolbarHeight: 85,

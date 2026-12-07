@@ -1,3 +1,5 @@
+import '../../../../core/diagnostics/app_diagnostics.dart';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../domain/repositories/auth_repository.dart';
@@ -41,7 +43,8 @@ class PasswordRecoveryCubit extends Cubit<PasswordRecoveryState> {
           message: 'إذا كان الحساب موجودًا، ستصلك رسالة فيها رابط استعادة كلمة المرور.',
         ),
       );
-    } catch (_) {
+    } catch (error) {
+      logHandledError('Send recovery code', error);
       if (isClosed) return;
 
       emit(

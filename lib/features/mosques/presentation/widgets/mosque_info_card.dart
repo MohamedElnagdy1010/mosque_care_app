@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 class MosqueInfoCard extends StatelessWidget {
   const MosqueInfoCard({
     super.key,
@@ -35,7 +37,7 @@ class MosqueInfoCard extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF4A2A16),
+                  color: KhademColors.darkBrown,
                 ),
               ),
             ],
@@ -94,7 +96,7 @@ class _InfoItem extends StatelessWidget {
           style: const TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w600,
-            color: Color(0xFF4A2A16),
+            color: KhademColors.darkBrown,
           ),
         ),
       ],

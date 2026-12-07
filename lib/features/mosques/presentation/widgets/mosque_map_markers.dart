@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 import '../../domain/entities/mosque.dart';
 
 class MosqueMapMarkers extends StatelessWidget {
@@ -15,7 +17,7 @@ class MosqueMapMarkers extends StatelessWidget {
 
   final List<Mosque> mosques;
   final ValueChanged<Mosque> onMosqueSelected;
-  static const _brown = Color(0xFF4A2A16);
+  static const _brown = KhademColors.darkBrown;
   static const _cellSize = 52;
 
   @override

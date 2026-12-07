@@ -4,6 +4,8 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 import '../../domain/entities/request_draft.dart';
 import '../../data/models/service_catalog_model.dart';
 
@@ -30,8 +32,8 @@ class RequestReviewScreen extends StatefulWidget {
 }
 
 class _RequestReviewScreenState extends State<RequestReviewScreen> {
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
+  static const _brown = KhademColors.darkBrown;
+  static const _gold = KhademColors.gold;
 
   bool _isSubmitting = false;
   int? _requestId;
@@ -99,11 +101,11 @@ class _RequestReviewScreenState extends State<RequestReviewScreen> {
     return PopScope(
       canPop: !_isSubmitting,
       child: Scaffold(
-        backgroundColor: const Color(0xFFFFF4E2),
+        backgroundColor: KhademColors.cream,
         appBar: AppBar(
           title: const Text('مراجعة طلب الخدمة'),
           centerTitle: true,
-          backgroundColor: const Color(0xFFFFF4E2),
+          backgroundColor: KhademColors.cream,
           foregroundColor: _brown,
         ),
         body: _requestId != null

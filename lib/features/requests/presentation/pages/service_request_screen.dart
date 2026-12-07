@@ -15,6 +15,8 @@ import '../widgets/request_selected_needs_section.dart';
 
 import 'package:image_picker/image_picker.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 import '../../data/models/service_catalog_model.dart';
 import 'request_review_screen.dart';
 
@@ -51,8 +53,8 @@ class _ServiceRequestContent extends StatefulWidget {
 }
 
 class _ServiceRequestContentState extends State<_ServiceRequestContent> {
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
+  static const _brown = KhademColors.darkBrown;
+  static const _gold = KhademColors.gold;
 
   final Map<String, RequestNeedDraft> _selected = {};
 
@@ -195,11 +197,11 @@ class _ServiceRequestContentState extends State<_ServiceRequestContent> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFFF4E2),
+      backgroundColor: KhademColors.cream,
       appBar: AppBar(
         title: const Text('طلب خدمة'),
         centerTitle: true,
-        backgroundColor: const Color(0xFFFFF4E2),
+        backgroundColor: KhademColors.cream,
         foregroundColor: _brown,
       ),
       body: BlocBuilder<CatalogCubit, CatalogState>(
@@ -338,7 +340,7 @@ class _ServiceRequestContentState extends State<_ServiceRequestContent> {
                         children: [
                           const SizedBox(height: 18),
                           const Divider(
-                            color: Color(0xFFD6A343),
+                            color: KhademColors.gold,
                             thickness: 1.5,
                           ),
                           const SizedBox(height: 14),

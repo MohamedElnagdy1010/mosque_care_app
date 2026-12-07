@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 import '../models/user_role.dart';
 import '../widgets/home_app_bar.dart';
 import '../widgets/home_drawer.dart';
@@ -27,13 +29,13 @@ class HomeScreen extends StatelessWidget {
   final VoidCallback? onLogout;
   final VoidCallback? onProfile;
 
-  static const Color darkBrown = Color(0xFF4A2A16);
-  static const Color gold = Color(0xFFD6A343);
+  static const Color darkBrown = KhademColors.darkBrown;
+  static const Color gold = KhademColors.gold;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFFF4E2),
+      backgroundColor: KhademColors.cream,
       appBar: HomeAppbar(onProfilePressed: onProfile),
       drawer: HomeDrawer(
         role: role,

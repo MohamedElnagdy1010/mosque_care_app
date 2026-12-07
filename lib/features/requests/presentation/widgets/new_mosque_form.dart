@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 import '../../domain/entities/new_mosque_draft.dart';
 import '../pages/mosque_location_picker_screen.dart';
 
@@ -15,7 +17,7 @@ class NewMosqueForm extends StatefulWidget {
 }
 
 class _NewMosqueFormState extends State<NewMosqueForm> {
-  static const _brown = Color(0xFF4A2A16);
+  static const _brown = KhademColors.darkBrown;
 
   late final TextEditingController _nameController;
   late final TextEditingController _districtController;

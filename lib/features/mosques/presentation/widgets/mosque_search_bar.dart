@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 class MosqueSearchBar extends StatelessWidget {
   const MosqueSearchBar({super.key, required this.onChanged});
 
@@ -13,7 +15,7 @@ class MosqueSearchBar extends StatelessWidget {
       decoration: InputDecoration(
         hintText: 'ابحث باسم المسجد أو الحي...',
         hintStyle: const TextStyle(color: Color(0xFF9B8B7A), fontSize: 14),
-        prefixIcon: const Icon(Icons.search, color: Color(0xFF4A2A16)),
+        prefixIcon: const Icon(Icons.search, color: KhademColors.darkBrown),
         filled: true,
         fillColor: Colors.white,
         contentPadding: const EdgeInsets.symmetric(
@@ -30,7 +32,7 @@ class MosqueSearchBar extends StatelessWidget {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: Color(0xFFD6A343), width: 1.5),
+          borderSide: const BorderSide(color: KhademColors.gold, width: 1.5),
         ),
       ),
     );

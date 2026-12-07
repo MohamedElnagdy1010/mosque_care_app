@@ -6,6 +6,8 @@ import 'request_need_details_card.dart';
 
 import 'package:image_picker/image_picker.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 class RequestSelectedNeedsSection extends StatelessWidget {
   const RequestSelectedNeedsSection({
     super.key,
@@ -24,8 +26,8 @@ class RequestSelectedNeedsSection extends StatelessWidget {
 
   final void Function(String selectionKey, XFile? photo) onPhotoChanged;
 
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
+  static const _brown = KhademColors.darkBrown;
+  static const _gold = KhademColors.gold;
 
   @override
   Widget build(BuildContext context) {

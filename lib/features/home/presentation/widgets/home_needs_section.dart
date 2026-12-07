@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 import '../../../../core/network/api_client.dart';
 import '../../data/catalog/need_categories.dart';
 import '../../data/repositories/public_needs_repository.dart';
@@ -46,7 +48,7 @@ class HomeNeedsSection extends StatelessWidget {
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF4A2A16),
+                color: KhademColors.darkBrown,
               ),
             ),
             const SizedBox(height: 10),
@@ -58,7 +60,7 @@ class HomeNeedsSection extends StatelessWidget {
                     height: 130,
                     child: Center(
                       child: CircularProgressIndicator(
-                        color: Color(0xFFD6A343),
+                        color: KhademColors.gold,
                       ),
                     ),
                   );

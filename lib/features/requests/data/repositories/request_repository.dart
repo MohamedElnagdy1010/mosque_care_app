@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 import '../../../../core/network/api_client.dart';
 import '../../../../core/network/api_endpoints.dart';
 import '../../domain/entities/request_draft.dart';
+import '../../domain/entities/request_summary.dart';
 
 import '../../domain/entities/requests_page.dart';
 import '../models/requests_page_model.dart';
@@ -53,7 +54,11 @@ class RequestRepository {
     return requestId;
   }
 
-  Future<RequestsPage> getMyRequests({int page = 1, int perPage = 20}) async {
+  Future<RequestsPage> getMyRequests({
+    int page = 1,
+    int perPage = 20,
+    CancelToken? cancelToken,
+  }) async {
     if (page < 1 || perPage < 1) {
       throw ArgumentError('Invalid pagination parameters.');
     }
@@ -61,6 +66,7 @@ class RequestRepository {
     final response = await _apiClient.dio.get(
       ApiEndpoints.requests,
       queryParameters: {'page': page, 'per_page': perPage},
+      cancelToken: cancelToken,
       options: Options(extra: {'requiresAuth': true}),
     );
 
@@ -81,6 +87,34 @@ class RequestRepository {
     }
 
     return result;
+  }
+
+  Future<List<RequestSummary>> getRecentRequestsForMosque(
+    int mosqueId, {
+    CancelToken? cancelToken,
+  }) async {
+    const pageSize = 20;
+    final matches = <int, RequestSummary>{};
+    for (var page = 1; ; page++) {
+      final result = await getMyRequests(
+        page: page,
+        perPage: pageSize,
+        cancelToken: cancelToken,
+      );
+      for (final request in result.items) {
+        if (request.mosqueId == mosqueId) {
+          matches[request.id] = request;
+        }
+      }
+      if (result.items.isEmpty || page * pageSize >= result.total) break;
+    }
+
+    final ordered = matches.values.toList()
+      ..sort((a, b) {
+        final byDate = b.createdAt.compareTo(a.createdAt);
+        return byDate == 0 ? b.id.compareTo(a.id) : byDate;
+      });
+    return ordered.take(3).toList(growable: false);
   }
 
   Future<RequestDetails> getRequestDetails(int id) async {

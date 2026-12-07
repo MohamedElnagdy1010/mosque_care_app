@@ -1,6 +1,10 @@
+import '../../../../core/diagnostics/app_diagnostics.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
+
+import '../../../../core/theme/khadem_theme.dart';
 
 import '../cubit/inventory_cubit.dart';
 import 'inventory_photo_grid.dart';
@@ -24,8 +28,8 @@ class _InventoryPhotoPickerState extends State<InventoryPhotoPicker> {
 
   bool _isPicking = false;
 
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
+  static const _brown = KhademColors.darkBrown;
+  static const _gold = KhademColors.gold;
 
   static const _maxFileSize = 5 * 1024 * 1024;
 
@@ -49,7 +53,8 @@ class _InventoryPhotoPickerState extends State<InventoryPhotoPicker> {
       final size = await photo.length();
 
       return size > 0 && size <= _maxFileSize;
-    } catch (_) {
+    } catch (error) {
+      logHandledError('Pick an inventory photo', error);
       return false;
     }
   }
@@ -95,7 +100,8 @@ class _InventoryPhotoPickerState extends State<InventoryPhotoPicker> {
       if (added < valid.length) {
         _showMessage('تم تخطي الصور المكررة أو التي تتجاوز الحد المتاح.');
       }
-    } catch (_) {
+    } catch (error) {
+      logHandledError('Pick inventory photos', error);
       _showMessage('تعذر اختيار الصور.');
     } finally {
       if (mounted) {

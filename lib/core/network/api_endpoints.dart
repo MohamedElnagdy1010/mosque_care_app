@@ -1,7 +1,9 @@
+import '../config/khadem_config.dart';
+
 class ApiEndpoints {
   ApiEndpoints._();
 
-  static const baseUrl = 'https://wordpress.aait-sa.com/khadm-ele/wp-json/';
+  static const baseUrl = KhademConfig.apiBaseUrl;
 
   static const _prefix = 'khadim/v1';
 

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 import '../../../../core/network/api_client.dart';
 import '../../../auth/presentation/cubit/auth_cubit.dart';
 import '../../../home/presentation/models/user_role.dart';
@@ -55,7 +57,7 @@ MaterialPageRoute<void> mosqueDetailsRoute({
               );
             }
             if (state is MosqueDetailsError) {
-              const background = Color(0xFFFFF4E2);
+              const background = KhademColors.cream;
               return Scaffold(
                 backgroundColor: background,
                 appBar: AppBar(

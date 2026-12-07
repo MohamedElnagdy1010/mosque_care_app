@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 import '../../../../core/widgets/riwaq_osm_layer.dart';
 
 class MosqueLocationPickerScreen extends StatefulWidget {
@@ -16,7 +18,7 @@ class MosqueLocationPickerScreen extends StatefulWidget {
 
 class _MosqueLocationPickerScreenState
     extends State<MosqueLocationPickerScreen> {
-  static const _brown = Color(0xFF4A2A16);
+  static const _brown = KhademColors.darkBrown;
 
   static const _defaultCenter = LatLng(24.4686, 46.2736);
 
@@ -33,12 +35,12 @@ class _MosqueLocationPickerScreenState
     final location = _selectedLocation;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFFFF4E2),
+      backgroundColor: KhademColors.cream,
       appBar: AppBar(
         title: const Text('تحديد موقع المسجد'),
         centerTitle: true,
         foregroundColor: _brown,
-        backgroundColor: const Color(0xFFFFF4E2),
+        backgroundColor: KhademColors.cream,
       ),
       body: Column(
         children: [
