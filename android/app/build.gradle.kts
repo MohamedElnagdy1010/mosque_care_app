@@ -6,11 +6,16 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-val uploadKeyPropertiesFile = rootProject.file("key.properties")
-val uploadKeyProperties = Properties()
-if (uploadKeyPropertiesFile.isFile) {
-    uploadKeyPropertiesFile.inputStream().use { uploadKeyProperties.load(it) }
+val signingPropertiesFile = rootProject.file("key.properties")
+val signingProperties = Properties().apply {
+    if (signingPropertiesFile.isFile) {
+        signingPropertiesFile.inputStream().use { load(it) }
+    }
 }
+val signingPropertyNames = listOf("storeFile", "storePassword", "keyAlias", "keyPassword")
+val hasUploadSigning = signingPropertyNames.all { !signingProperties.getProperty(it).isNullOrBlank() }
+val uploadKeystore = signingProperties.getProperty("storeFile")?.takeIf { it.isNotBlank() }
+    ?.let { rootProject.file(it) }
 
 android {
     namespace = "sa.org.masajidmuzahimiyah.khadem"
@@ -37,12 +42,12 @@ android {
     }
 
     signingConfigs {
-        if (uploadKeyPropertiesFile.isFile) {
+        if (hasUploadSigning) {
             create("release") {
-                keyAlias = uploadKeyProperties.getProperty("keyAlias")
-                keyPassword = uploadKeyProperties.getProperty("keyPassword")
-                storeFile = uploadKeyProperties.getProperty("storeFile")?.let { rootProject.file(it) }
-                storePassword = uploadKeyProperties.getProperty("storePassword")
+                storeFile = uploadKeystore
+                storePassword = signingProperties.getProperty("storePassword")
+                keyAlias = signingProperties.getProperty("keyAlias")
+                keyPassword = signingProperties.getProperty("keyPassword")
             }
         }
     }
@@ -52,6 +57,21 @@ android {
             signingConfig = signingConfigs.findByName("release")
         }
     }
+}
+
+val verifyReleaseSigning = tasks.register("verifyReleaseSigning") {
+    doLast {
+        check(hasUploadSigning) {
+            "Create android/key.properties with storeFile, storePassword, keyAlias and keyPassword before building a release."
+        }
+        check(uploadKeystore?.isFile == true) {
+            "The upload keystore in android/key.properties was not found. Check storeFile."
+        }
+    }
+}
+
+tasks.matching { it.name == "preReleaseBuild" }.configureEach {
+    dependsOn(verifyReleaseSigning)
 }
 
 kotlin {

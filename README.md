@@ -1,17 +1,34 @@
-# mosque_care_app
+# خادم | العناية بالمساجد
 
-A new Flutter project.
+تطبيق جمعية العناية بالمساجد بمحافظة المزاحمية. يستعرض الزائر دليل المساجد والخريطة والاحتياجات المنشورة. ويمكن للحسابات المخوّلة إرسال طلبات الخدمة وتوثيق الموجودات ومراجعة سجلها.
 
-## Getting Started
+## التشغيل والتأكد من التعديلات
 
-This project is a starting point for a Flutter application.
+استخدم Flutter 3.47.6 أو إصدارًا متوافقًا مع `pubspec.yaml`. من جذر المشروع:
 
-A few resources to get you started if this is your first Flutter project:
+```powershell
+flutter pub get --enforce-lockfile
+flutter analyze --no-pub
+flutter test --no-pub
+flutter run
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+يبدأ وضع التطوير بعنوان API المعروف في المشروع وبخريطة OpenStreetMap. يمكن إعطاء وضع التطوير عنوانًا بديلًا عبر `--dart-define=KHADEM_API_BASE_URL=...`. استخدم حسابات وبيانات اختبار عند تجربة الإرسال.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## إعداد إصدار المتجر
+
+انسخ قالب [إعداد الإصدار](config/release.example.json) إلى `release-config.json` في جذر المشروع. أضف عنوان API المعتمد الذي يحتوي على مسار `wp-json/`، ورابط الخصوصية العام، ورابط بلاطات الخريطة مع `{z}` و`{x}` و`{y}`، ونص الإسناد الكامل ورابطه حسب شروط المزود. هذه القيم تُضمّن في التطبيق. استخدم إعدادات عميل عامة ولا تضع مفاتيح خادم أو حسابات مراجعة في الملف.
+
+```powershell
+dart tool/check_release_config.dart release-config.json
+```
+
+يفحص الأمر صيغة الإعداد. قبل رفع الإصدار تأكد من عمل الروابط من خارج شبكة الجمعية ومن أن حساب المراجعة يستطيع تجربة الوظائف المخوّلة. إعداد تقارير أخطاء Flutter اختياري عبر `KHADEM_CRASH_DSN` بعد اعتماد خدمة Sentry في سياسة الخصوصية. يسجل هذا المسار نوع الخطأ ومكدس الاستدعاءات عند توفره.
+
+- [توقيع ونشر Android](ANDROID_RELEASE.md)
+- [توقيع ونشر iOS](IOS_RELEASE.md)
+- [مسودة سياسة الخصوصية وإفصاحات المتاجر](docs/STORE_PRIVACY.md)
+
+## عقود الخادم
+
+تعرض تفاصيل المسجد أحدث ثلاثة طلبات للحساب الحالي من واجهة «طلباتي». يتطلب عرض آخر زيارة واجهة معتمدة تعيد تاريخ الزيارة ونوعها وحالتها وصلاحيات عرضها.

@@ -5,8 +5,6 @@ import '../../../../core/network/api_auth_mode.dart';
 import '../../../../core/network/api_endpoints.dart';
 import '../../domain/repositories/mosque_repository.dart';
 import '../models/mosque_model.dart';
-import '../models/mosque_request_model.dart';
-import '../models/mosque_visit_model.dart';
 
 class MosqueDirectoryPage {
   const MosqueDirectoryPage({
@@ -140,15 +138,5 @@ class RemoteMosqueRepository implements MosqueRepository {
     }
 
     return MosqueModel.fromJson(data);
-  }
-
-  @override
-  Future<MosqueVisitModel?> getLastCompletedVisit(String mosqueId) async {
-    return null;
-  }
-
-  @override
-  Future<List<MosqueRequestModel>> getRecentRequests(String mosqueId) async {
-    return [];
   }
 }

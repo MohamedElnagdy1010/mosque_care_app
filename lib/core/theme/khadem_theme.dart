@@ -35,6 +35,7 @@ abstract final class KhademTheme {
 
     return ThemeData(
       useMaterial3: true,
+      fontFamilyFallback: const ['NotoSansArabic'],
       colorScheme: scheme,
       scaffoldBackgroundColor: KhademColors.background,
       appBarTheme: const AppBarThemeData(

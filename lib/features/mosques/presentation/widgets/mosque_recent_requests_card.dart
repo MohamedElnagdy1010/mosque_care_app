@@ -1,116 +1,105 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:mosque_care_app/core/theme/khadem_colors.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../models/mosque_request_item.dart';
+import '../../../../core/diagnostics/app_diagnostics.dart';
+import '../../../../core/network/api_client.dart';
+import '../../../requests/data/repositories/request_repository.dart';
+import '../../../requests/domain/entities/request_summary.dart';
+import '../../../requests/presentation/pages/request_details_screen.dart';
+import '../../../requests/presentation/widgets/my_request_card.dart';
 
-class MosqueRecentRequestsCard extends StatelessWidget {
-  const MosqueRecentRequestsCard({
-    super.key,
-    required this.requests,
-    this.onViewAll,
-  });
+class MosqueRecentRequestsCard extends StatefulWidget {
+  const MosqueRecentRequestsCard({super.key, required this.mosqueId});
 
-  final List<MosqueRequestItem> requests;
-  final VoidCallback? onViewAll;
+  final int mosqueId;
+
+  @override
+  State<MosqueRecentRequestsCard> createState() =>
+      _MosqueRecentRequestsCardState();
+}
+
+class _MosqueRecentRequestsCardState extends State<MosqueRecentRequestsCard> {
+  late Future<List<RequestSummary>> _requests;
+  CancelToken? _cancelToken;
+
+  @override
+  void initState() {
+    super.initState();
+    _requests = _load();
+  }
+
+  @override
+  void didUpdateWidget(MosqueRecentRequestsCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.mosqueId != oldWidget.mosqueId) _requests = _load();
+  }
+
+  @override
+  void dispose() {
+    _cancelToken?.cancel();
+    super.dispose();
+  }
+
+  Future<List<RequestSummary>> _load() async {
+    _cancelToken?.cancel();
+    final cancelToken = _cancelToken = CancelToken();
+    try {
+      return await RequestRepository(context.read<ApiClient>())
+          .getRecentRequestsForMosque(widget.mosqueId);
+    } catch (error) {
+      if (!cancelToken.isCancelled) {
+        logHandledError('Load requests for mosque', error);
+      }
+      rethrow;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    final recentRequests = [...requests]
-      ..sort((a, b) => b.date.compareTo(a.date));
-
-    final visibleRequests = recentRequests.take(3).toList();
-
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: KhademColors.outline),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              const Icon(
-                Icons.assignment_outlined,
-                color: KhademColors.primary,
-              ),
-              const SizedBox(width: 8),
-              const Expanded(
-                child: Text(
-                  'أحدث الطلبات',
-                  style: TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.bold,
-                    color: KhademColors.ink,
-                  ),
-                ),
-              ),
-              if (onViewAll != null && requests.length > 3)
-                TextButton(onPressed: onViewAll, child: const Text('عرض الكل')),
-            ],
-          ),
-          const Divider(height: 28),
-          if (visibleRequests.isEmpty)
-            const Text(
-              'لا توجد طلبات مسجلة لهذا المسجد',
-              style: TextStyle(fontSize: 14, color: KhademColors.muted),
-            )
-          else
-            ...visibleRequests.map((request) {
-              final date = request.date;
-              final formattedDate = '${date.day}/${date.month}/${date.year}';
-
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 14),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      request.title,
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        color: KhademColors.ink,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      'المصدر: ${request.source}',
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: KhademColors.muted,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            formattedDate,
-                            style: const TextStyle(
-                              fontSize: 12,
-                              color: KhademColors.muted,
-                            ),
-                          ),
-                        ),
-                        Text(
-                          request.status,
-                          style: const TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: KhademColors.primary,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          'أحدث طلباتي لهذا المسجد',
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        const SizedBox(height: 8),
+        FutureBuilder(
+          future: _requests,
+          builder: (context, snapshot) {
+            if (snapshot.connectionState != ConnectionState.done) {
+              return const LinearProgressIndicator();
+            }
+            if (snapshot.hasError) {
+              return TextButton(
+                onPressed: () => setState(() => _requests = _load()),
+                child: const Text('تعذر تحميل الطلبات. إعادة المحاولة'),
               );
-            }),
-        ],
-      ),
+            }
+
+            final requests = snapshot.requireData;
+            if (requests.isEmpty) {
+              return const Text('لا توجد طلبات لك لهذا المسجد.');
+            }
+            return Column(
+              spacing: 8,
+              children: [
+                for (final request in requests)
+                  MyRequestCard(
+                    request: request,
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) =>
+                            RequestDetailsScreen(requestId: request.id),
+                      ),
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
+      ],
     );
   }
 }

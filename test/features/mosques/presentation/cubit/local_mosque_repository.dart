@@ -1,7 +1,5 @@
-import '../../data/models/mosque_model.dart';
-import '../../data/models/mosque_request_model.dart';
-import '../../domain/repositories/mosque_repository.dart';
-import '../models/mosque_visit_model.dart';
+import 'package:mosque_care_app/features/mosques/data/models/mosque_model.dart';
+import 'package:mosque_care_app/features/mosques/domain/repositories/mosque_repository.dart';
 
 class LocalMosqueRepository implements MosqueRepository {
   final List<MosqueModel> _mosques = const [
@@ -36,15 +34,5 @@ class LocalMosqueRepository implements MosqueRepository {
       }
     }
     return null;
-  }
-
-  @override
-  Future<MosqueVisitModel?> getLastCompletedVisit(String mosqueId) async {
-    return null;
-  }
-
-  @override
-  Future<List<MosqueRequestModel>> getRecentRequests(String mosqueId) async {
-    return [];
   }
 }

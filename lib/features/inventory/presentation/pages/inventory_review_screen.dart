@@ -1,5 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+
+import '../../../../core/diagnostics/app_diagnostics.dart';
+
 import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 
 import '../../../mosques/domain/entities/mosque.dart';
@@ -114,7 +117,8 @@ class _InventoryReviewScreenState extends State<InventoryReviewScreen> {
               'يرجى التحقق من سجل التوثيقات قبل إعادة الإرسال.';
         }
       });
-    } catch (_) {
+    } catch (error) {
+      logHandledError('Send inventory', error);
       if (!mounted) return;
 
       setState(() {

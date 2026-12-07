@@ -1,6 +1,9 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+
+import '../../../../core/diagnostics/app_diagnostics.dart';
+
 import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -78,12 +81,11 @@ class RequestNeedPhotoPicker extends StatelessWidget {
       }
 
       onChanged(selected);
-    } catch (error, stackTrace) {
-      debugPrint('IMAGE_PICKER_ERROR: $error');
-      debugPrintStack(stackTrace: stackTrace);
+    } catch (error) {
+      logHandledError('Pick request photo', error);
 
       if (context.mounted) {
-        _showError(context, 'تعذر اختيار الصورة، راجع Debug Console.');
+        _showError(context, 'تعذر اختيار الصورة. حاول مرة أخرى.');
       }
     }
   }

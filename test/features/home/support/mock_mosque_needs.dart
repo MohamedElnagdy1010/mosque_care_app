@@ -1,4 +1,4 @@
-import '../../domain/entities/mosque_need.dart';
+import 'package:mosque_care_app/features/home/domain/entities/mosque_need.dart';
 
 class MockMosqueNeeds {
   const MockMosqueNeeds._();

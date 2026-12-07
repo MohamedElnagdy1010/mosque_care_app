@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+
+import '../../../../core/diagnostics/app_diagnostics.dart';
+
 import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
@@ -50,7 +53,8 @@ class _InventoryPhotoPickerState extends State<InventoryPhotoPicker> {
       final size = await photo.length();
 
       return size > 0 && size <= _maxFileSize;
-    } catch (_) {
+    } catch (error) {
+      logHandledError('Pick an inventory photo', error);
       return false;
     }
   }
@@ -96,7 +100,8 @@ class _InventoryPhotoPickerState extends State<InventoryPhotoPicker> {
       if (added < valid.length) {
         _showMessage('تم تخطي الصور المكررة أو التي تتجاوز الحد المتاح.');
       }
-    } catch (_) {
+    } catch (error) {
+      logHandledError('Pick inventory photos', error);
       _showMessage('تعذر اختيار الصور.');
     } finally {
       if (mounted) {

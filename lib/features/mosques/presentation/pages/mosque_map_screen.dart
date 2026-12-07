@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../../../../core/theme/khadem_colors.dart';
+
+import '../../../../core/diagnostics/app_diagnostics.dart';
 import '../../../../core/network/api_client.dart';
 import '../../../../core/widgets/riwaq_osm_layer.dart';
 import '../../../home/presentation/models/user_role.dart';
@@ -39,11 +41,12 @@ class _MosqueMapScreenState extends State<MosqueMapScreen> {
     _loadMosques();
   }
 
-  Future<void> _loadMosques() async {
+  Future<void> _loadMosques({bool refresh = false}) async {
     if (_loading) return;
     setState(() {
       _loading = true;
       _failed = false;
+      if (refresh) _nextPage = 1;
     });
 
     final repository = RemoteMosqueRepository(context.read<ApiClient>());
@@ -59,6 +62,7 @@ class _MosqueMapScreenState extends State<MosqueMapScreen> {
         }
 
         setState(() {
+          if (_nextPage == 1) _mosques.clear();
           for (final mosque in result.items) {
             if (MosqueLocationValidator.hasValidCoordinates(mosque)) {
               _mosques.putIfAbsent(mosque.id, () => mosque);
@@ -68,7 +72,8 @@ class _MosqueMapScreenState extends State<MosqueMapScreen> {
         if (_nextPage >= result.totalPages || result.items.isEmpty) break;
         _nextPage++;
       }
-    } catch (_) {
+    } catch (error) {
+      logHandledError('Load mosque map', error);
       if (mounted) setState(() => _failed = true);
     } finally {
       if (mounted) setState(() => _loading = false);
@@ -94,7 +99,16 @@ class _MosqueMapScreenState extends State<MosqueMapScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('خريطة المساجد')),
+      appBar: AppBar(
+        title: const Text('خريطة المساجد'),
+        actions: [
+          IconButton(
+            onPressed: _loading ? null : () => _loadMosques(refresh: true),
+            tooltip: 'تحديث مواقع المساجد',
+            icon: const Icon(Icons.refresh),
+          ),
+        ],
+      ),
       body: Stack(
         children: [
           FlutterMap(
