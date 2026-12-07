@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 class HomeStatItem extends StatelessWidget {
   const HomeStatItem({
     super.key,
@@ -14,8 +16,8 @@ class HomeStatItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const darkBrown = Color(0xFF4A2A16);
-    const gold = Color(0xFFD6A343);
+    const darkBrown = KhademColors.darkBrown;
+    const gold = KhademColors.gold;
 
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,

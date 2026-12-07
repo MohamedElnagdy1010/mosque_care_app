@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 class MosqueNeedItem extends StatelessWidget {
   const MosqueNeedItem({super.key, required this.data});
 
   final Map<String, dynamic> data;
 
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
+  static const _brown = KhademColors.darkBrown;
+  static const _gold = KhademColors.gold;
   static const _muted = Color(0xFF9B8B7A);
 
   String _read(String key) {

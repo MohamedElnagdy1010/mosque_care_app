@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mosque_care_app/login_screen.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 import '../cubit/auth_cubit.dart';
 
 class AuthGuard extends StatelessWidget {
@@ -9,9 +11,9 @@ class AuthGuard extends StatelessWidget {
 
   final WidgetBuilder builder;
 
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
-  static const _background = Color(0xFFFFF4E2);
+  static const _brown = KhademColors.darkBrown;
+  static const _gold = KhademColors.gold;
+  static const _background = KhademColors.cream;
 
   @override
   Widget build(BuildContext context) {

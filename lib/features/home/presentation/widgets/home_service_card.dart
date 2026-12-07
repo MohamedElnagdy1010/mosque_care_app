@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 class HomeServiceCard extends StatelessWidget {
   const HomeServiceCard({
     super.key,
@@ -14,8 +16,8 @@ class HomeServiceCard extends StatelessWidget {
   final IconData icon;
   final VoidCallback onTap;
 
-  static const darkBrown = Color(0xFF4A2A16);
-  static const gold = Color(0xFFD6A343);
+  static const darkBrown = KhademColors.darkBrown;
+  static const gold = KhademColors.gold;
 
   @override
   Widget build(BuildContext context) {

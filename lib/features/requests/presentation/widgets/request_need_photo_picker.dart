@@ -1,7 +1,11 @@
+import '../../../../core/diagnostics/app_diagnostics.dart';
+
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+
+import '../../../../core/theme/khadem_theme.dart';
 
 class RequestNeedPhotoPicker extends StatelessWidget {
   const RequestNeedPhotoPicker({
@@ -13,8 +17,8 @@ class RequestNeedPhotoPicker extends StatelessWidget {
   final XFile? photo;
   final ValueChanged<XFile?> onChanged;
 
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
+  static const _brown = KhademColors.darkBrown;
+  static const _gold = KhademColors.gold;
   static const _maxBytes = 5 * 1024 * 1024;
 
   Future<void> _selectPhoto(BuildContext context) async {
@@ -77,12 +81,11 @@ class RequestNeedPhotoPicker extends StatelessWidget {
       }
 
       onChanged(selected);
-    } catch (error, stackTrace) {
-      debugPrint('IMAGE_PICKER_ERROR: $error');
-      debugPrintStack(stackTrace: stackTrace);
+    } catch (error) {
+      logHandledError('Pick request photo', error);
 
       if (context.mounted) {
-        _showError(context, 'تعذر اختيار الصورة، راجع Debug Console.');
+        _showError(context, 'تعذر اختيار الصورة. حاول مرة أخرى.');
       }
     }
   }

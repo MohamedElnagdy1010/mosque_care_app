@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 import '../cubit/password_recovery_cubit.dart';
 import '../cubit/password_recovery_state.dart';
 import '../widgets/password_recovery_header.dart';
@@ -15,9 +17,9 @@ class ForgotPasswordScreen extends StatefulWidget {
 }
 
 class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
-  static const _background = Color(0xFFFFF4E2);
+  static const _brown = KhademColors.darkBrown;
+  static const _gold = KhademColors.gold;
+  static const _background = KhademColors.cream;
 
   final _formKey = GlobalKey<FormState>();
 

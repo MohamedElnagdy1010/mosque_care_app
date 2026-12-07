@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 class ActiveNeedsSummary extends StatefulWidget {
   const ActiveNeedsSummary({super.key, required this.itemCounts});
 
@@ -31,7 +33,7 @@ class _ActiveNeedsSummaryState extends State<ActiveNeedsSummary> {
                 'ملخص الأعطال النشطة',
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF4A2A16),
+                  color: KhademColors.darkBrown,
                 ),
               ),
               trailing: Icon(

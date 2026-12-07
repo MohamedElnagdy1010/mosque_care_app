@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 class MosqueCard extends StatelessWidget {
   const MosqueCard({
     super.key,
@@ -23,8 +25,8 @@ class MosqueCard extends StatelessWidget {
   final String? mosqueType;
 
   final bool showOperationalDetails;
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
+  static const _brown = KhademColors.darkBrown;
+  static const _gold = KhademColors.gold;
   static const _muted = Color(0xFF9B8B7A);
 
   String get _statusLabel {
@@ -158,7 +160,7 @@ class MosqueCard extends StatelessWidget {
 
   Widget _imagePlaceholder() {
     return Container(
-      color: const Color(0xFFFFF4E2),
+      color: KhademColors.cream,
       alignment: Alignment.center,
       child: const Icon(
         Icons.mosque_outlined,
@@ -172,7 +174,7 @@ class MosqueCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFF4E2),
+        color: KhademColors.cream,
         borderRadius: BorderRadius.circular(8),
       ),
       child: Text(

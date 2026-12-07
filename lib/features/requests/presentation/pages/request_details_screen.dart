@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 import '../../../../core/network/api_client.dart';
 import '../../data/repositories/request_repository.dart';
 import '../../domain/entities/request_details.dart';
@@ -12,8 +14,8 @@ class RequestDetailsScreen extends StatelessWidget {
 
   final int requestId;
 
-  static const background = Color(0xFFFFF4E2);
-  static const darkBrown = Color(0xFF4A2A16);
+  static const background = KhademColors.cream;
+  static const darkBrown = KhademColors.darkBrown;
 
   @override
   Widget build(BuildContext context) {
@@ -103,7 +105,7 @@ class _RequestDetailsContent extends StatelessWidget {
             style: const TextStyle(
               fontSize: 19,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF4A2A16),
+              color: KhademColors.darkBrown,
             ),
           ),
           const SizedBox(height: 12),
@@ -195,7 +197,7 @@ class _DetailsSection extends StatelessWidget {
           Text(
             title,
             style: const TextStyle(
-              color: Color(0xFF4A2A16),
+              color: KhademColors.darkBrown,
               fontWeight: FontWeight.bold,
               fontSize: 17,
             ),

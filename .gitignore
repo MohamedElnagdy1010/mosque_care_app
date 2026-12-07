@@ -74,3 +74,5 @@ app.*.map.json
 # Local secret configurations
 **/secrets.dart
 **/Secrets.xcconfig
+# Local release configuration
+/release-config.json

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 class HomeNewsCard extends StatelessWidget {
   const HomeNewsCard({
     super.key,
@@ -16,7 +18,7 @@ class HomeNewsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const brown = Color(0xFF4A2A16);
+    const brown = KhademColors.darkBrown;
 
     return Material(
       color: Colors.white,

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 class RoleActionCard extends StatelessWidget {
   const RoleActionCard({
     super.key,
@@ -12,8 +14,8 @@ class RoleActionCard extends StatelessWidget {
   final IconData icon;
   final VoidCallback onTap;
 
-  static const Color darkBrown = Color(0xFF4A2A16);
-  static const Color gold = Color(0xFFD6A343);
+  static const Color darkBrown = KhademColors.darkBrown;
+  static const Color gold = KhademColors.gold;
 
   @override
   Widget build(BuildContext context) {

@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 import '../../../home/presentation/models/user_role.dart';
 
 import '../cubit/mosques/mosques_cubit.dart';
@@ -28,8 +30,8 @@ class MosquesScreen extends StatefulWidget {
 }
 
 class _MosquesScreenState extends State<MosquesScreen> {
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
+  static const _brown = KhademColors.darkBrown;
+  static const _gold = KhademColors.gold;
 
   Timer? _debounce;
 
@@ -81,11 +83,11 @@ class _MosquesScreenState extends State<MosquesScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFFF4E2),
+      backgroundColor: KhademColors.cream,
       appBar: AppBar(
         title: Text(widget.selectionMode ? 'اختيار المسجد' : 'دليل المساجد'),
         centerTitle: true,
-        backgroundColor: const Color(0xFFFFF4E2),
+        backgroundColor: KhademColors.cream,
         foregroundColor: _brown,
       ),
       body: Padding(

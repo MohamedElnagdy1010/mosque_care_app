@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'core/theme/khadem_theme.dart';
+
 import 'khadem_logo_paths.dart';
 
 /// شاشة البداية: الشعار يُبنى → الاسم يُكتب → زوم بسيط → الانتقال للصفحة التالية.
@@ -20,7 +22,7 @@ class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
   static const _total = Duration(milliseconds: 4400);
   static const _hold = Duration(milliseconds: 250);
-  static const _bg = Color(0xFFFAF8F3);
+  static const _bg = KhademColors.background;
 
   late final AnimationController _c = AnimationController(
     vsync: this,

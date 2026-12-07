@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 import '../../../requests/data/models/service_catalog_model.dart';
 import '../cubit/inventory_cubit.dart';
 import 'inventory_item_card.dart';
@@ -18,7 +20,7 @@ class InventoryCategorySelector extends StatelessWidget {
   final List<ServiceCatalogCategory> categories;
   final int selectionLimit;
 
-  static const _brown = Color(0xFF4A2A16);
+  static const _brown = KhademColors.darkBrown;
   static const _maxPhotos = InventoryState.maxPhotosPerGroup;
 
   Future<bool> _confirmRemoval(BuildContext context, String action) async {

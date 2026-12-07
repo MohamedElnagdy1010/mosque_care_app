@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 import '../models/user_role.dart';
 
 class HomeDrawer extends StatelessWidget {
@@ -16,8 +18,8 @@ class HomeDrawer extends StatelessWidget {
   final VoidCallback? onLogin;
   final VoidCallback? onLogout;
 
-  static const Color darkBrown = Color(0xFF4A2A16);
-  static const Color background = Color(0xFFFFF4E2);
+  static const Color darkBrown = KhademColors.darkBrown;
+  static const Color background = KhademColors.cream;
 
   @override
   Widget build(BuildContext context) {

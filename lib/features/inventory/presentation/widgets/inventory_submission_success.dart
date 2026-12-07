@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 import '../../data/models/inventory_submission_model.dart';
 
 class InventorySubmissionSuccess extends StatelessWidget {
@@ -14,7 +16,7 @@ class InventorySubmissionSuccess extends StatelessWidget {
   final VoidCallback onViewHistory;
   final VoidCallback onDone;
 
-  static const _brown = Color(0xFF4A2A16);
+  static const _brown = KhademColors.darkBrown;
   static const _green = Color(0xFF27864A);
 
   @override

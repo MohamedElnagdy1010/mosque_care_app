@@ -1,4 +1,4 @@
-package com.example.mosque_care_app
+package sa.org.masajidmuzahimiyah.khadem
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -1,11 +1,10 @@
+import '../../../../../core/diagnostics/app_diagnostics.dart';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../data/repositories/remote_mosque_repository.dart';
 import '../../../domain/repositories/mosque_repository.dart';
 import 'mosques_state.dart';
-
-import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
 
 class MosquesCubit extends Cubit<MosquesState> {
   MosquesCubit(this.repository) : super(const MosquesInitial());
@@ -93,19 +92,7 @@ class MosquesCubit extends Cubit<MosquesState> {
         );
       }
     } catch (error) {
-      debugPrint('MOSQUES ERROR TYPE: ${error.runtimeType}');
-
-      if (error is DioException) {
-        debugPrint('MOSQUES URL: ${error.requestOptions.uri}');
-        debugPrint(
-          'MOSQUES AUTH: ${error.requestOptions.extra['requiresAuth']}',
-        );
-        debugPrint('MOSQUES HTTP STATUS: ${error.response?.statusCode}');
-        debugPrint('MOSQUES ERROR TYPE: ${error.type}');
-        debugPrint('MOSQUES MESSAGE: ${error.message}');
-      } else {
-        debugPrint('MOSQUES ERROR: $error');
-      }
+      logHandledError('Load mosque directory', error);
 
       if (isClosed || revision != _revision) return;
 
@@ -162,7 +149,8 @@ class MosquesCubit extends Cubit<MosquesState> {
           total: result.total,
         ),
       );
-    } catch (_) {
+    } catch (error) {
+      logHandledError('Load more mosques', error);
       if (isClosed || revision != _revision) return;
 
       emit(current.copyWith(loadingMore: false, loadMoreError: true));

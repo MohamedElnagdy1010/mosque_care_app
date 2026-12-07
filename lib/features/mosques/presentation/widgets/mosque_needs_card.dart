@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 import '../cubit/mosque_needs/mosque_needs_cubit.dart';
 import '../cubit/mosque_needs/mosque_needs_state.dart';
 import 'mosque_need_item.dart';
@@ -10,8 +12,8 @@ class MosqueNeedsCard extends StatelessWidget {
 
   final String mosqueId;
 
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
+  static const _brown = KhademColors.darkBrown;
+  static const _gold = KhademColors.gold;
   static const _muted = Color(0xFF9B8B7A);
 
   @override

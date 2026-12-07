@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mosque_care_app/features/home/data/mock/mock_mosque_needs.dart';
+
+import '../../support/mock_mosque_needs.dart';
+
 import 'package:mosque_care_app/features/home/domain/services/needs_by_mosque.dart';
 
 void main() {

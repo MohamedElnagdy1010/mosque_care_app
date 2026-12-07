@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 class ProfileInfoTile extends StatelessWidget {
   const ProfileInfoTile({
     super.key,
@@ -14,8 +16,8 @@ class ProfileInfoTile extends StatelessWidget {
   final String value;
   final bool isLtr;
 
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
+  static const _brown = KhademColors.darkBrown;
+  static const _gold = KhademColors.gold;
   static const _muted = Color(0xFF9B8B7A);
 
   @override
@@ -30,7 +32,7 @@ class ProfileInfoTile extends StatelessWidget {
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: const Color(0xFFFFF4E2),
+              color: KhademColors.cream,
               borderRadius: BorderRadius.circular(12),
             ),
             child: Icon(icon, color: _gold),

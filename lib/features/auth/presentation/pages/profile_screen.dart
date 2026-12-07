@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 import '../../../inventory/presentation/pages/inventory_history_screen.dart';
 import '../../../inventory/presentation/pages/inventory_screen.dart';
 import '../../../requests/presentation/pages/my_requests_screen.dart';
@@ -16,9 +18,9 @@ class ProfileScreen extends StatelessWidget {
 
   final VoidCallback? onLogout;
 
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
-  static const _background = Color(0xFFFFF4E2);
+  static const _brown = KhademColors.darkBrown;
+  static const _gold = KhademColors.gold;
+  static const _background = KhademColors.cream;
 
   @override
   Widget build(BuildContext context) {

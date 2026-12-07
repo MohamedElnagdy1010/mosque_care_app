@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 import '../../domain/entities/request_summary.dart';
 import 'request_status_badge.dart';
 
@@ -9,7 +11,7 @@ class MyRequestCard extends StatelessWidget {
   final RequestSummary request;
   final VoidCallback onTap;
 
-  static const darkBrown = Color(0xFF4A2A16);
+  static const darkBrown = KhademColors.darkBrown;
 
   String get formattedDate {
     final date = request.createdAt.toLocal();

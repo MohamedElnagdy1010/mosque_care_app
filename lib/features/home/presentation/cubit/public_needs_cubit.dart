@@ -1,3 +1,5 @@
+import '../../../../core/diagnostics/app_diagnostics.dart';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../data/repositories/public_needs_repository.dart';
@@ -25,7 +27,8 @@ class PublicNeedsCubit extends Cubit<PublicNeedsState> {
       if (isClosed) return;
 
       emit(PublicNeedsState(status: PublicNeedsStatus.success, needs: needs));
-    } catch (_) {
+    } catch (error) {
+      logHandledError('Load public needs', error);
       if (isClosed) return;
 
       emit(

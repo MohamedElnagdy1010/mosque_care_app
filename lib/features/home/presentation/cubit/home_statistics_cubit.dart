@@ -1,10 +1,9 @@
+import '../../../../core/diagnostics/app_diagnostics.dart';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../data/models/home_statistics_model.dart';
 import '../../data/repositories/home_statistics_repository.dart';
-
-import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
 
 enum HomeStatisticsStatus { initial, loading, success, failure }
 
@@ -47,14 +46,7 @@ class HomeStatisticsCubit extends Cubit<HomeStatisticsState> {
         ),
       );
     } catch (error) {
-      debugPrint('STATISTICS ERROR: ${error.runtimeType}');
-      debugPrint('STATISTICS MESSAGE: $error');
-
-      if (error is DioException) {
-        debugPrint('STATISTICS HTTP STATUS: ${error.response?.statusCode}');
-        debugPrint('STATISTICS RESPONSE: ${error.response?.data}');
-        debugPrint('STATISTICS URL: ${error.requestOptions.uri}');
-      }
+      logHandledError('Load home statistics', error);
 
       if (isClosed) return;
 

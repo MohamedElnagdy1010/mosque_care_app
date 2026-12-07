@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 class ImpactDetailedStatsSection extends StatelessWidget {
   const ImpactDetailedStatsSection({super.key, this.values = const []});
 
@@ -41,7 +43,7 @@ class ImpactDetailedStatsSection extends StatelessWidget {
             decoration: BoxDecoration(
               color: const Color(0xFFFFFAF2),
               borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: const Color(0xFFD6A343)),
+              border: Border.all(color: KhademColors.gold),
             ),
             child: values.isEmpty
                 ? const Center(

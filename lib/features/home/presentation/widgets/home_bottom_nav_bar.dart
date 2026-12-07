@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 class HomeBottomNavBar extends StatelessWidget {
   const HomeBottomNavBar({
     super.key,
@@ -10,9 +12,9 @@ class HomeBottomNavBar extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onItemSelected;
 
-  static const Color darkBrown = Color(0xFF4A2A16);
-  static const Color gold = Color(0xFFD6A343);
-  static const Color cream = Color(0xFFFFF4E2);
+  static const Color darkBrown = KhademColors.darkBrown;
+  static const Color gold = KhademColors.gold;
+  static const Color cream = KhademColors.cream;
 
   static const List<IconData> icons = [
     Icons.home_outlined,

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 import '../../domain/entities/auth_user.dart';
 
 class ProfileHeader extends StatelessWidget {
@@ -7,8 +9,8 @@ class ProfileHeader extends StatelessWidget {
 
   final AuthUser user;
 
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
+  static const _brown = KhademColors.darkBrown;
+  static const _gold = KhademColors.gold;
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +19,7 @@ class ProfileHeader extends StatelessWidget {
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [_brown, Color(0xFF795735)],
+          colors: [_brown, KhademColors.brown],
           begin: Alignment.topRight,
           end: Alignment.bottomLeft,
         ),

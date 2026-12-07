@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 import '../../../../core/network/api_client.dart';
 import '../../data/models/home_statistics_model.dart';
 import '../../data/repositories/home_statistics_repository.dart';
@@ -156,7 +158,7 @@ class _StatsError extends StatelessWidget {
     return _StatsContainer(
       child: Column(
         children: [
-          const Icon(Icons.wifi_off_rounded, color: Color(0xFF795735)),
+          const Icon(Icons.wifi_off_rounded, color: KhademColors.brown),
           const SizedBox(height: 8),
           const Text('تعذر تحميل الإحصائيات', textAlign: TextAlign.center),
           TextButton.icon(
@@ -183,9 +185,7 @@ class _StatsContainer extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: const Color(0xFFD6A343).withValues(alpha: 0.3),
-        ),
+        border: Border.all(color: KhademColors.gold.withValues(alpha: 0.3)),
         boxShadow: [
           BoxShadow(
             color: Colors.brown.withValues(alpha: 0.08),

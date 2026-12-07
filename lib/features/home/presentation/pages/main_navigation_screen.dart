@@ -16,6 +16,8 @@ import 'more_screen.dart';
 
 import 'package:mosque_care_app/login_screen.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 class MainNavigationScreen extends StatefulWidget {
   const MainNavigationScreen({super.key, required this.role});
 
@@ -133,7 +135,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
           }
         },
         child: Scaffold(
-          backgroundColor: const Color(0xFFFFF4E2),
+          backgroundColor: KhademColors.cream,
           body: TweenAnimationBuilder<double>(
             tween: Tween<double>(begin: 0.0, end: 1.0),
             duration: const Duration(milliseconds: 900),

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 import '../../data/catalog/need_categories.dart';
 import '../widgets/need_category_card.dart';
 import '../models/user_role.dart';
@@ -28,7 +30,7 @@ class AllNeedsScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('الاحتياجات والخدمات'),
         centerTitle: true,
-        foregroundColor: const Color(0xFF4A2A16),
+        foregroundColor: KhademColors.darkBrown,
       ),
       body: SafeArea(
         child: ListView(
@@ -39,7 +41,7 @@ class AllNeedsScreen extends StatelessWidget {
               style: TextStyle(
                 fontSize: 21,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF4A2A16),
+                color: KhademColors.darkBrown,
               ),
             ),
             const SizedBox(height: 6),

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 import '../../domain/entities/mosque_need.dart';
 
 class MosqueNeedCard extends StatelessWidget {
@@ -42,7 +44,7 @@ class MosqueNeedCard extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF4A2A16),
+                        color: KhademColors.darkBrown,
                       ),
                     ),
                   ),

@@ -4,6 +4,8 @@ import '../../domain/entities/request_draft.dart';
 
 import 'package:image_picker/image_picker.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 import 'request_need_photo_picker.dart';
 
 class RequestNeedDetailsCard extends StatelessWidget {
@@ -24,8 +26,8 @@ class RequestNeedDetailsCard extends StatelessWidget {
   final XFile? photo;
   final ValueChanged<XFile?>? onPhotoChanged;
 
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
+  static const _brown = KhademColors.darkBrown;
+  static const _gold = KhademColors.gold;
 
   @override
   Widget build(BuildContext context) {

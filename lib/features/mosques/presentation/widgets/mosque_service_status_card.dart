@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 class MosqueServiceStatusCard extends StatelessWidget {
   const MosqueServiceStatusCard({
     super.key,
@@ -10,8 +12,8 @@ class MosqueServiceStatusCard extends StatelessWidget {
   final String? serviceStatus;
   final int? openNeedsCount;
 
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
+  static const _brown = KhademColors.darkBrown;
+  static const _gold = KhademColors.gold;
 
   String get _statusText {
     switch (serviceStatus) {

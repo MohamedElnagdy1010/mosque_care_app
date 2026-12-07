@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 import '../../../../core/network/api_client.dart';
 import '../../data/repositories/public_needs_repository.dart';
 import '../../domain/entities/public_need.dart';
@@ -84,11 +86,11 @@ class NeedDetailsScreen extends StatelessWidget {
           });
 
           return Scaffold(
-            backgroundColor: const Color(0xFFFFF4E2),
+            backgroundColor: KhademColors.cream,
             appBar: AppBar(
               title: Text(title),
               centerTitle: true,
-              backgroundColor: const Color(0xFFFFF4E2),
+              backgroundColor: KhademColors.cream,
             ),
             bottomNavigationBar:
                 state.status == PublicNeedsStatus.success &&
@@ -110,7 +112,7 @@ class NeedDetailsScreen extends StatelessWidget {
     if (state.status == PublicNeedsStatus.initial ||
         state.status == PublicNeedsStatus.loading) {
       return const Center(
-        child: CircularProgressIndicator(color: Color(0xFFD6A343)),
+        child: CircularProgressIndicator(color: KhademColors.gold),
       );
     }
 

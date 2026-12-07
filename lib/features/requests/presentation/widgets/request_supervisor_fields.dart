@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/khadem_theme.dart';
+
 class RequestSupervisorFields extends StatelessWidget {
   const RequestSupervisorFields({
     super.key,
@@ -14,8 +16,8 @@ class RequestSupervisorFields extends StatelessWidget {
   final TextEditingController? roleController;
   final String title;
 
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
+  static const _brown = KhademColors.darkBrown;
+  static const _gold = KhademColors.gold;
 
   @override
   Widget build(BuildContext context) {
