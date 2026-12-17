@@ -1,8 +1,7 @@
 class ApiEndpoints {
   ApiEndpoints._();
 
-  static const baseUrl = 'https://wordpress.aait-sa.com/khadm-ele/wp-json/';
-
+static const baseUrl = 'https://khademsa.com/wp-json/';
   static const _prefix = 'khadim/v1';
 
   // Authentication

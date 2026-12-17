@@ -13,8 +13,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'splash_screen.dart';
 import 'onboarding_screen.dart';
 import 'features/auth/domain/repositories/auth_repository.dart';
+import 'package:device_preview/device_preview.dart';
+import 'package:flutter/foundation.dart';
 
 Future<void> main() async {
+  if (kDebugMode && const bool.fromEnvironment('DEVICE_PREVIEW')) {
+  DevicePreview.enable();
+}
   WidgetsFlutterBinding.ensureInitialized();
 
   final preferences = await SharedPreferences.getInstance();
