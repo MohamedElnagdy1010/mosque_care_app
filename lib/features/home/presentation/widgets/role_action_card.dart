@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 
 class RoleActionCard extends StatelessWidget {
   const RoleActionCard({
@@ -12,8 +13,8 @@ class RoleActionCard extends StatelessWidget {
   final IconData icon;
   final VoidCallback onTap;
 
-  static const Color darkBrown = Color(0xFF4A2A16);
-  static const Color gold = Color(0xFFD6A343);
+  static const Color ink = KhademColors.ink;
+  static const Color gold = KhademColors.accent;
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +34,7 @@ class RoleActionCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 27, color: darkBrown),
+              Icon(icon, size: 27, color: ink),
               const SizedBox(height: 8),
               Text(
                 title,
@@ -41,7 +42,7 @@ class RoleActionCard extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  color: darkBrown,
+                  color: ink,
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
                 ),

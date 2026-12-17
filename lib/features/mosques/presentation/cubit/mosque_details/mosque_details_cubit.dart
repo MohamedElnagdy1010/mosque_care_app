@@ -1,3 +1,5 @@
+import '../../../../../core/diagnostics/app_diagnostics.dart';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../domain/repositories/mosque_repository.dart';
@@ -24,7 +26,8 @@ class MosqueDetailsCubit extends Cubit<MosqueDetailsState> {
       }
 
       emit(MosqueDetailsLoaded(mosque));
-    } catch (_) {
+    } catch (error) {
+      logHandledError('Load mosque details', error);
       if (isClosed) return;
 
       emit(

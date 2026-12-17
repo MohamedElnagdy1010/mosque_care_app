@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
+import 'package:mosque_care_app/core/widgets/photo_frame.dart';
 
 class MosqueCard extends StatelessWidget {
   const MosqueCard({
@@ -10,6 +12,7 @@ class MosqueCard extends StatelessWidget {
     this.serviceStatus,
     this.openNeedsCount,
     this.mosqueType,
+    this.showOperationalDetails = false,
   });
 
   final String name;
@@ -21,9 +24,10 @@ class MosqueCard extends StatelessWidget {
   final int? openNeedsCount;
   final String? mosqueType;
 
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
-  static const _muted = Color(0xFF9B8B7A);
+  final bool showOperationalDetails;
+  static const _ink = KhademColors.ink;
+  static const _gold = KhademColors.accent;
+  static const _muted = KhademColors.muted;
 
   String get _statusLabel {
     switch (serviceStatus) {
@@ -54,13 +58,13 @@ class MosqueCard extends StatelessWidget {
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: const Color(0xFFE8D9C3)),
+            border: Border.all(color: KhademColors.outline),
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(12),
+              PhotoFrame(
+                radius: 12,
                 child: SizedBox(
                   width: 90,
                   height: 100,
@@ -85,7 +89,7 @@ class MosqueCard extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
-                        color: _brown,
+                        color: _ink,
                       ),
                     ),
                     if (mosqueType != null && mosqueType!.isNotEmpty) ...[
@@ -114,16 +118,20 @@ class MosqueCard extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 10),
-                    Wrap(
-                      spacing: 6,
-                      runSpacing: 6,
-                      children: [
-                        _infoChip(_statusLabel),
-                        if (openNeedsCount != null)
-                          _infoChip('$openNeedsCount احتياجات مفتوحة'),
-                      ],
-                    ),
+
+                    if (showOperationalDetails) ...[
+                      const SizedBox(height: 10),
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 6,
+                        children: [
+                          _infoChip(_statusLabel),
+                          if (openNeedsCount != null)
+                            _infoChip('$openNeedsCount احتياجات مفتوحة'),
+                        ],
+                      ),
+                    ],
+
                     const SizedBox(height: 10),
                     const Row(
                       mainAxisSize: MainAxisSize.min,
@@ -133,7 +141,7 @@ class MosqueCard extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
-                            color: _brown,
+                            color: _ink,
                           ),
                         ),
                         SizedBox(width: 3),
@@ -152,12 +160,12 @@ class MosqueCard extends StatelessWidget {
 
   Widget _imagePlaceholder() {
     return Container(
-      color: const Color(0xFFFFF4E2),
+      color: KhademColors.background,
       alignment: Alignment.center,
       child: const Icon(
         Icons.mosque_outlined,
         size: 36,
-        color: Color(0xFF8A5A2B),
+        color: KhademColors.primary,
       ),
     );
   }
@@ -166,7 +174,7 @@ class MosqueCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFF4E2),
+        color: KhademColors.background,
         borderRadius: BorderRadius.circular(8),
       ),
       child: Text(
@@ -174,7 +182,7 @@ class MosqueCard extends StatelessWidget {
         style: const TextStyle(
           fontSize: 10,
           fontWeight: FontWeight.w500,
-          color: _brown,
+          color: _ink,
         ),
       ),
     );

@@ -1,19 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 
 class RequestSupervisorFields extends StatelessWidget {
   const RequestSupervisorFields({
     super.key,
     required this.nameController,
     required this.phoneController,
-    required this.roleController,
+    this.roleController,
+    this.title = 'بيانات مقدم الطلب',
   });
 
   final TextEditingController nameController;
   final TextEditingController phoneController;
-  final TextEditingController roleController;
+  final TextEditingController? roleController;
+  final String title;
 
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
+  static const _ink = KhademColors.ink;
+  static const _gold = KhademColors.accent;
 
   @override
   Widget build(BuildContext context) {
@@ -22,15 +25,15 @@ class RequestSupervisorFields extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE8D9C3)),
+        border: Border.all(color: KhademColors.outline),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'بيانات مقدم الطلب',
-            style: TextStyle(
-              color: _brown,
+          Text(
+            title,
+            style: const TextStyle(
+              color: _ink,
               fontSize: 17,
               fontWeight: FontWeight.bold,
             ),
@@ -48,7 +51,9 @@ class RequestSupervisorFields extends StatelessWidget {
           TextFormField(
             controller: phoneController,
             keyboardType: TextInputType.phone,
-            textInputAction: TextInputAction.next,
+            textInputAction: roleController == null
+                ? TextInputAction.done
+                : TextInputAction.next,
             maxLength: 10,
             decoration: _decoration(
               'رقم الجوال',
@@ -56,13 +61,14 @@ class RequestSupervisorFields extends StatelessWidget {
             ).copyWith(counterText: '', hintText: '05XXXXXXXX'),
           ),
 
-          const SizedBox(height: 12),
-
-          TextFormField(
-            controller: roleController,
-            textInputAction: TextInputAction.done,
-            decoration: _decoration('الصفة', Icons.badge_outlined),
-          ),
+          if (roleController != null) ...[
+            const SizedBox(height: 12),
+            TextFormField(
+              controller: roleController,
+              textInputAction: TextInputAction.done,
+              decoration: _decoration('الصفة', Icons.badge_outlined),
+            ),
+          ],
         ],
       ),
     );
@@ -71,14 +77,14 @@ class RequestSupervisorFields extends StatelessWidget {
   InputDecoration _decoration(String label, IconData icon) {
     return InputDecoration(
       labelText: label,
-      labelStyle: const TextStyle(color: _brown),
+      labelStyle: const TextStyle(color: _ink),
       prefixIcon: Icon(icon, color: _gold),
       filled: true,
-      fillColor: const Color(0xFFFFF9F0),
+      fillColor: KhademColors.tint,
       border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: _gold, width: 1.5),
+        borderSide: const BorderSide(color: KhademColors.evergreen, width: 1.5),
       ),
     );
   }

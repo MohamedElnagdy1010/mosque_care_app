@@ -1,5 +1,5 @@
-import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
+import '../../../../core/diagnostics/app_diagnostics.dart';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../domain/entities/auth_user.dart';
@@ -12,11 +12,13 @@ class AuthState {
     this.status = AuthStatus.initial,
     this.user,
     this.errorMessage,
+    this.sessionExpired = false,
   });
 
   final AuthStatus status;
   final AuthUser? user;
   final String? errorMessage;
+  final bool sessionExpired;
 }
 
 class AuthCubit extends Cubit<AuthState> {
@@ -28,7 +30,11 @@ class AuthCubit extends Cubit<AuthState> {
     required String username,
     required String password,
   }) async {
-    if (state.status == AuthStatus.loading) return;
+    if (isClosed ||
+        state.status == AuthStatus.loading ||
+        state.status == AuthStatus.authenticated) {
+      return;
+    }
 
     emit(const AuthState(status: AuthStatus.loading));
 
@@ -38,13 +44,13 @@ class AuthCubit extends Cubit<AuthState> {
         password: password,
       );
 
+      if (isClosed) return;
+
       emit(AuthState(status: AuthStatus.authenticated, user: user));
     } catch (error) {
-      debugPrint('AUTH ERROR TYPE: ${error.runtimeType}');
+      if (isClosed) return;
 
-      if (error is DioException) {
-        debugPrint('AUTH HTTP STATUS: ${error.response?.statusCode}');
-      }
+      logHandledError('Sign in', error);
 
       emit(
         const AuthState(
@@ -56,7 +62,9 @@ class AuthCubit extends Cubit<AuthState> {
   }
 
   Future<void> restoreSession() async {
-    if (state.status == AuthStatus.loading) return;
+    if (isClosed || state.status == AuthStatus.loading) {
+      return;
+    }
 
     emit(const AuthState(status: AuthStatus.loading));
 
@@ -66,15 +74,15 @@ class AuthCubit extends Cubit<AuthState> {
       if (isClosed) return;
 
       if (user == null) {
-        emit(const AuthState(status: AuthStatus.initial));
+        emit(const AuthState());
         return;
       }
 
       emit(AuthState(status: AuthStatus.authenticated, user: user));
     } catch (error) {
-      debugPrint('SESSION RESTORE ERROR: ${error.runtimeType}');
-
       if (isClosed) return;
+
+      logHandledError('Restore session', error);
 
       emit(
         const AuthState(
@@ -86,22 +94,41 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
+  void handleSessionExpired() {
+    if (isClosed ||
+        state.sessionExpired ||
+        state.status != AuthStatus.authenticated) {
+      return;
+    }
+
+    emit(
+      const AuthState(
+        status: AuthStatus.initial,
+        sessionExpired: true,
+        errorMessage: 'انتهت صلاحية جلسة الدخول. يرجى تسجيل الدخول مرة أخرى.',
+      ),
+    );
+  }
+
   Future<void> logout() async {
-    if (state.status == AuthStatus.loading) return;
+    if (isClosed || state.status == AuthStatus.loading) {
+      return;
+    }
 
     emit(AuthState(status: AuthStatus.loading, user: state.user));
+
+    String? logoutError;
 
     try {
       await _repository.logout();
     } catch (error) {
-      debugPrint('LOGOUT ERROR TYPE: ${error.runtimeType}');
+      logoutError =
+          'تم إنهاء الجلسة محليًا، لكن تعذر إكمال تسجيل الخروج بالكامل.';
 
-      if (error is DioException) {
-        debugPrint('LOGOUT HTTP STATUS: ${error.response?.statusCode}');
-      }
+      logHandledError('Sign out', error);
     } finally {
       if (!isClosed) {
-        emit(const AuthState(status: AuthStatus.initial));
+        emit(AuthState(status: AuthStatus.initial, errorMessage: logoutError));
       }
     }
   }

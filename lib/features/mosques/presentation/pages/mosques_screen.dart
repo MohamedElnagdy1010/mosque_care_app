@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../home/presentation/models/user_role.dart';
@@ -10,17 +11,8 @@ import '../cubit/mosques/mosques_state.dart';
 import '../widgets/mosque_card.dart';
 import '../widgets/mosque_search_bar.dart';
 
-import 'mosque_details_screen.dart';
-import '../../../../core/network/api_client.dart';
-import '../../data/repositories/remote_mosque_repository.dart';
-import '../cubit/mosque_details/mosque_details_cubit.dart';
-import '../cubit/mosque_details/mosque_details_state.dart';
-import '../widgets/mosque_details_skeleton.dart';
-
 import '../widgets/mosques_list_skeleton.dart';
-
-import '../../data/repositories/mosque_needs_repository.dart';
-import '../cubit/mosque_needs/mosque_needs_cubit.dart';
+import 'mosque_details_route.dart';
 
 class MosquesScreen extends StatefulWidget {
   const MosquesScreen({
@@ -37,8 +29,8 @@ class MosquesScreen extends StatefulWidget {
 }
 
 class _MosquesScreenState extends State<MosquesScreen> {
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
+  static const _ink = KhademColors.ink;
+  static const _gold = KhademColors.accent;
 
   Timer? _debounce;
 
@@ -90,12 +82,12 @@ class _MosquesScreenState extends State<MosquesScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFFF4E2),
+      backgroundColor: KhademColors.background,
       appBar: AppBar(
         title: Text(widget.selectionMode ? 'اختيار المسجد' : 'دليل المساجد'),
         centerTitle: true,
-        backgroundColor: const Color(0xFFFFF4E2),
-        foregroundColor: _brown,
+        backgroundColor: KhademColors.background,
+        foregroundColor: _ink,
       ),
       body: Padding(
         padding: const EdgeInsets.all(16),
@@ -119,35 +111,39 @@ class _MosquesScreenState extends State<MosquesScreen> {
                 ],
               ),
             ),
-
             const SizedBox(height: 8),
 
             Row(
               children: [
-                const Icon(Icons.sort_rounded, color: _brown),
+                const Icon(Icons.sort_rounded, color: _ink),
                 const SizedBox(width: 8),
-                const Text('ترتيب حسب', style: TextStyle(color: _brown)),
+                const Text('ترتيب حسب', style: TextStyle(color: _ink)),
                 const SizedBox(width: 12),
                 Expanded(
                   child: DropdownButton<String>(
                     value: _sort,
                     isExpanded: true,
                     underline: const SizedBox.shrink(),
-                    items: const [
-                      DropdownMenuItem(value: 'newest', child: Text('الأحدث')),
-                      DropdownMenuItem(
+
+                    items: [
+                      const DropdownMenuItem(
+                        value: 'newest',
+                        child: Text('الأحدث'),
+                      ),
+                      const DropdownMenuItem(
                         value: 'name_asc',
                         child: Text('الاسم: أ - ي'),
                       ),
-                      DropdownMenuItem(
+                      const DropdownMenuItem(
                         value: 'name_desc',
                         child: Text('الاسم: ي - أ'),
                       ),
-                      DropdownMenuItem(
+                      const DropdownMenuItem(
                         value: 'most_needy',
                         child: Text('الأكثر احتياجًا'),
                       ),
                     ],
+
                     onChanged: (value) {
                       if (value != null) _changeSort(value);
                     },
@@ -221,6 +217,7 @@ class _MosquesScreenState extends State<MosquesScreen> {
                           serviceStatus: mosque.serviceStatus,
                           openNeedsCount: mosque.openNeedsCount,
                           mosqueType: mosque.mosqueType,
+                          showOperationalDetails: true,
 
                           onTap: () {
                             if (widget.selectionMode) {
@@ -229,101 +226,9 @@ class _MosquesScreenState extends State<MosquesScreen> {
                             }
 
                             Navigator.of(context).push(
-                              MaterialPageRoute<void>(
-                                builder: (routeContext) => MultiBlocProvider(
-                                  providers: [
-                                    BlocProvider<MosqueDetailsCubit>(
-                                      create: (_) => MosqueDetailsCubit(
-                                        RemoteMosqueRepository(
-                                          routeContext.read<ApiClient>(),
-                                        ),
-                                      )..loadMosque(mosque.id),
-                                    ),
-                                    BlocProvider<MosqueNeedsCubit>(
-                                      create: (_) => MosqueNeedsCubit(
-                                        MosqueNeedsRepository(
-                                          routeContext.read<ApiClient>(),
-                                        ),
-                                      )..loadNeeds(mosque.id),
-                                    ),
-                                  ],
-                                  child:
-                                      BlocBuilder<
-                                        MosqueDetailsCubit,
-                                        MosqueDetailsState
-                                      >(
-                                        builder: (context, state) {
-                                          if (state is MosqueDetailsInitial ||
-                                              state is MosqueDetailsLoading) {
-                                            return const MosqueDetailsSkeleton();
-                                          }
-
-                                          if (state is MosqueDetailsError) {
-                                            return Scaffold(
-                                              backgroundColor: const Color(
-                                                0xFFFFF4E2,
-                                              ),
-                                              appBar: AppBar(
-                                                title: const Text(
-                                                  'تفاصيل المسجد',
-                                                ),
-                                                backgroundColor: const Color(
-                                                  0xFFFFF4E2,
-                                                ),
-                                              ),
-                                              body: Center(
-                                                child: Column(
-                                                  mainAxisSize:
-                                                      MainAxisSize.min,
-                                                  children: [
-                                                    Text(
-                                                      state.message,
-                                                      textAlign:
-                                                          TextAlign.center,
-                                                    ),
-                                                    const SizedBox(height: 12),
-                                                    OutlinedButton.icon(
-                                                      onPressed: () {
-                                                        context
-                                                            .read<
-                                                              MosqueDetailsCubit
-                                                            >()
-                                                            .loadMosque(
-                                                              mosque.id,
-                                                            );
-                                                      },
-                                                      icon: const Icon(
-                                                        Icons.refresh,
-                                                      ),
-                                                      label: const Text(
-                                                        'إعادة المحاولة',
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            );
-                                          }
-
-                                          if (state is MosqueDetailsLoaded) {
-                                            final updatedMosque = state.mosque;
-
-                                            return MosqueDetailsScreen(
-                                              mosqueId: updatedMosque.id,
-                                              name: updatedMosque.name,
-                                              neighborhood:
-                                                  updatedMosque.neighborhood,
-                                              locationUrl:
-                                                  updatedMosque.locationUrl,
-                                              role: widget.role,
-                                              mosque: updatedMosque,
-                                            );
-                                          }
-
-                                          return const SizedBox.shrink();
-                                        },
-                                      ),
-                                ),
+                              mosqueDetailsRoute(
+                                mosqueId: mosque.id,
+                                role: widget.role,
                               ),
                             );
                           },
@@ -348,10 +253,10 @@ class _MosquesScreenState extends State<MosquesScreen> {
       selected: selected,
       selectedColor: _gold.withValues(alpha: 0.22),
       labelStyle: TextStyle(
-        color: _brown,
+        color: _ink,
         fontWeight: selected ? FontWeight.bold : FontWeight.normal,
       ),
-      side: BorderSide(color: selected ? _gold : const Color(0xFFE8D9C3)),
+      side: BorderSide(color: selected ? _gold : KhademColors.outline),
       onSelected: (_) => _changeStatus(value),
     );
   }
@@ -366,7 +271,7 @@ class _MosquesScreenState extends State<MosquesScreen> {
           Text(
             text,
             textAlign: TextAlign.center,
-            style: const TextStyle(color: _brown),
+            style: const TextStyle(color: _ink),
           ),
           const SizedBox(height: 12),
           OutlinedButton.icon(

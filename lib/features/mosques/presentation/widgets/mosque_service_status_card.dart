@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 
 class MosqueServiceStatusCard extends StatelessWidget {
   const MosqueServiceStatusCard({
@@ -10,8 +11,8 @@ class MosqueServiceStatusCard extends StatelessWidget {
   final String? serviceStatus;
   final int? openNeedsCount;
 
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
+  static const _ink = KhademColors.ink;
+  static const _gold = KhademColors.accent;
 
   String get _statusText {
     switch (serviceStatus) {
@@ -35,7 +36,7 @@ class MosqueServiceStatusCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFE8D9C3)),
+        border: Border.all(color: KhademColors.outline),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -47,7 +48,7 @@ class MosqueServiceStatusCard extends StatelessWidget {
               Text(
                 'حالة المسجد واحتياجاته',
                 style: TextStyle(
-                  color: _brown,
+                  color: _ink,
                   fontSize: 17,
                   fontWeight: FontWeight.bold,
                 ),
@@ -64,7 +65,7 @@ class MosqueServiceStatusCard extends StatelessWidget {
                   _statusText,
                 ),
               ),
-              Container(height: 65, width: 1, color: const Color(0xFFE8D9C3)),
+              Container(height: 65, width: 1, color: KhademColors.outline),
               Expanded(
                 child: _info(
                   Icons.build_circle_outlined,
@@ -87,7 +88,7 @@ class MosqueServiceStatusCard extends StatelessWidget {
         Text(
           title,
           textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: 12, color: Color(0xFF9B8B7A)),
+          style: const TextStyle(fontSize: 12, color: KhademColors.muted),
         ),
         const SizedBox(height: 5),
         Text(
@@ -96,7 +97,7 @@ class MosqueServiceStatusCard extends StatelessWidget {
           style: const TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.bold,
-            color: _brown,
+            color: _ink,
           ),
         ),
       ],

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 
 import '../../../mosques/presentation/pages/mosque_map_screen.dart';
 
@@ -22,7 +23,7 @@ class HomeServicesSection extends StatelessWidget {
       ('استكشف المساجد', 'المساجد وبياناتها', Icons.mosque_outlined),
       ('الاحتياجات والخدمات', 'الصيانة والعناية', Icons.handyman_outlined),
       ('خريطة المساجد', 'المواقع الجغرافية', Icons.location_on_outlined),
-      ('أثر رِواق', 'الإنجازات والإحصائيات', Icons.bar_chart_rounded),
+      ('أثر خادم', 'الإنجازات والإحصائيات', Icons.bar_chart_rounded),
     ];
 
     return Padding(
@@ -31,11 +32,11 @@ class HomeServicesSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'استكشف خدمات رِواق',
+            'استكشف خدمات خادم',
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF4A2A16),
+              color: KhademColors.ink,
             ),
           ),
 
@@ -70,7 +71,7 @@ class HomeServicesSection extends StatelessWidget {
                   } else if (index == 2) {
                     Navigator.of(context).push(
                       MaterialPageRoute(
-                        builder: (_) => const MosqueMapScreen(),
+                        builder: (_) => MosqueMapScreen(role: role),
                       ),
                     );
                   } else if (index == 3) {

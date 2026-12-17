@@ -1,17 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../cubit/mosque_needs/mosque_needs_cubit.dart';
 import '../cubit/mosque_needs/mosque_needs_state.dart';
+import 'mosque_need_item.dart';
 
 class MosqueNeedsCard extends StatelessWidget {
   const MosqueNeedsCard({super.key, required this.mosqueId});
 
   final String mosqueId;
 
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
-  static const _muted = Color(0xFF9B8B7A);
+  static const _ink = KhademColors.ink;
+  static const _gold = KhademColors.accent;
+  static const _muted = KhademColors.muted;
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +22,7 @@ class MosqueNeedsCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFE8D9C3)),
+        border: Border.all(color: KhademColors.outline),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -34,13 +36,12 @@ class MosqueNeedsCard extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.bold,
-                  color: _brown,
+                  color: _ink,
                 ),
               ),
             ],
           ),
           const Divider(height: 28),
-
           BlocBuilder<MosqueNeedsCubit, MosqueNeedsState>(
             builder: (context, state) {
               if (state is MosqueNeedsInitial || state is MosqueNeedsLoading) {
@@ -88,7 +89,7 @@ class MosqueNeedsCard extends StatelessWidget {
                           Text(
                             'لا توجد احتياجات مسجلة لهذا المسجد',
                             textAlign: TextAlign.center,
-                            style: TextStyle(color: _brown, fontSize: 14),
+                            style: TextStyle(color: _ink, fontSize: 14),
                           ),
                         ],
                       ),
@@ -96,31 +97,7 @@ class MosqueNeedsCard extends StatelessWidget {
                   );
                 }
 
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'إجمالي الاحتياجات المسجلة: ${state.total}',
-                      style: const TextStyle(
-                        color: _brown,
-                        fontSize: 15,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      'تم تحميل ${state.items.length} من '
-                      '${state.total} احتياجًا.',
-                      style: const TextStyle(color: _muted, fontSize: 13),
-                    ),
-                    const SizedBox(height: 8),
-                    const Text(
-                      'سيتم عرض تفاصيل البنود بعد اعتماد '
-                      'حقول الاستجابة من السيرفر.',
-                      style: TextStyle(color: _muted, fontSize: 12),
-                    ),
-                  ],
-                );
+                return _buildLoadedContent(context, state);
               }
 
               return const SizedBox.shrink();
@@ -128,6 +105,56 @@ class MosqueNeedsCard extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildLoadedContent(BuildContext context, MosqueNeedsLoaded state) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'إجمالي الاحتياجات المسجلة: ${state.total}',
+          style: const TextStyle(
+            color: _ink,
+            fontSize: 15,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          'عرض ${state.items.length} من '
+          '${state.total} احتياجًا',
+          style: const TextStyle(color: _muted, fontSize: 12),
+        ),
+        const SizedBox(height: 14),
+
+        ...state.items.map((item) => MosqueNeedItem(data: item)),
+
+        if (state.isLoadingMore)
+          const Center(
+            child: Padding(
+              padding: EdgeInsets.all(12),
+              child: CircularProgressIndicator(color: _gold, strokeWidth: 2),
+            ),
+          )
+        else if (state.hasMore || state.loadMoreError)
+          Center(
+            child: TextButton.icon(
+              onPressed: () {
+                context.read<MosqueNeedsCubit>().loadMore();
+              },
+              icon: Icon(
+                state.loadMoreError ? Icons.refresh : Icons.expand_more,
+              ),
+              label: Text(
+                state.loadMoreError
+                    ? 'تعذر التحميل - إعادة المحاولة'
+                    : 'عرض المزيد من الاحتياجات',
+              ),
+              style: TextButton.styleFrom(foregroundColor: _ink),
+            ),
+          ),
+      ],
     );
   }
 }
@@ -146,6 +173,7 @@ class _NeedsLoadingState extends State<_NeedsLoading>
   @override
   void initState() {
     super.initState();
+
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1300),
@@ -189,9 +217,9 @@ class _NeedsLoadingState extends State<_NeedsLoading>
           begin: Alignment(position - 1, 0),
           end: Alignment(position + 1, 0),
           colors: const [
-            Color(0xFFEDE3D6),
-            Color(0xFFFFFBF5),
-            Color(0xFFEDE3D6),
+            KhademColors.outline,
+            KhademColors.tint,
+            KhademColors.outline,
           ],
         ),
       ),

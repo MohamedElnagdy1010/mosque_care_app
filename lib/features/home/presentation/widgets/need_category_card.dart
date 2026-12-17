@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 
 class NeedCategoryCard extends StatelessWidget {
   const NeedCategoryCard({
@@ -17,7 +18,7 @@ class NeedCategoryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: const Color(0xFFF8F4EE),
+      color: KhademColors.background,
       borderRadius: BorderRadius.circular(16),
       child: InkWell(
         onTap: onTap,
@@ -25,13 +26,13 @@ class NeedCategoryCard extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            border: Border.all(color: const Color(0xFFE7D9C8)),
+            border: Border.all(color: KhademColors.outline),
             borderRadius: BorderRadius.circular(16),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(icon, size: 28, color: const Color(0xFF9C7443)),
+              Icon(icon, size: 28, color: KhademColors.primary),
               const Spacer(),
               Text(
                 title,
@@ -40,13 +41,13 @@ class NeedCategoryCard extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF4A2A16),
+                  color: KhademColors.ink,
                 ),
               ),
               const SizedBox(height: 4),
               Text(
                 '$itemsCount خدمة',
-                style: const TextStyle(fontSize: 12, color: Color(0xFF75685F)),
+                style: const TextStyle(fontSize: 12, color: KhademColors.muted),
               ),
               const SizedBox(height: 4),
               const Align(
@@ -54,7 +55,7 @@ class NeedCategoryCard extends StatelessWidget {
                 child: Icon(
                   Icons.arrow_forward_ios_rounded,
                   size: 13,
-                  color: Color(0xFF9C7443),
+                  color: KhademColors.primary,
                 ),
               ),
             ],

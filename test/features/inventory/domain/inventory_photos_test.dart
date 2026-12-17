@@ -34,7 +34,7 @@ void main() {
 
       cubit.addPhotos(
         id,
-        List.generate(8, (index) => XFile('photo_$index.jpg')),
+        List.generate(12, (index) => XFile('photo_$index.jpg')),
       );
 
       final entry = cubit.state.entries.first;
@@ -97,7 +97,7 @@ void main() {
 
       expect(cubit.state.totalPhotos, 3);
 
-      cubit.removeItem(firstId);
+      cubit.removeGroup(firstId);
 
       expect(cubit.state.entries.single.id, secondId);
 

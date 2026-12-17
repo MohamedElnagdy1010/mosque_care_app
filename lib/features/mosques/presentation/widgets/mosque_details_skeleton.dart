@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 
 class MosqueDetailsSkeleton extends StatefulWidget {
   const MosqueDetailsSkeleton({super.key});
@@ -11,8 +12,8 @@ class _MosqueDetailsSkeletonState extends State<MosqueDetailsSkeleton>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
 
-  static const _base = Color(0xFFEDE3D6);
-  static const _highlight = Color(0xFFFFFBF5);
+  static const _base = KhademColors.outline;
+  static const _highlight = KhademColors.tint;
 
   @override
   void initState() {
@@ -58,7 +59,7 @@ class _MosqueDetailsSkeletonState extends State<MosqueDetailsSkeleton>
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFE8D9C3)),
+        border: Border.all(color: KhademColors.outline),
       ),
       child: child,
     );
@@ -95,11 +96,11 @@ class _MosqueDetailsSkeletonState extends State<MosqueDetailsSkeleton>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFFF4E2),
+      backgroundColor: KhademColors.background,
       appBar: AppBar(
         title: const Text('تفاصيل المسجد'),
         centerTitle: true,
-        backgroundColor: const Color(0xFFFFF4E2),
+        backgroundColor: KhademColors.background,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 
 import 'impact_service_card.dart';
 
@@ -28,7 +29,7 @@ class ImpactServicesSection extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 19,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF604326),
+                  color: KhademColors.ink,
                 ),
               ),
               TextButton.icon(
@@ -36,7 +37,7 @@ class ImpactServicesSection extends StatelessWidget {
                 icon: const Icon(Icons.arrow_back_ios_new, size: 14),
                 label: const Text('عرض الكل'),
                 style: TextButton.styleFrom(
-                  foregroundColor: const Color(0xFF79532E),
+                  foregroundColor: KhademColors.primary,
                 ),
               ),
             ],

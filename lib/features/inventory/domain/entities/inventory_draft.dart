@@ -5,17 +5,15 @@ class InventoryDraft {
     required this.mosqueId,
     required this.supervisorName,
     required this.supervisorPhone,
-    required this.supervisorRole,
     required List<InventoryItemDraft> items,
-    this.generalNotes = '',
   }) : items = List.unmodifiable(items);
+
+  static const maxItems = 30;
 
   final int mosqueId;
   final String supervisorName;
   final String supervisorPhone;
-  final String supervisorRole;
   final List<InventoryItemDraft> items;
-  final String generalNotes;
 
   int get totalQuantity => items.fold(0, (sum, item) => sum + item.qtyTotal);
 
@@ -37,12 +35,8 @@ class InventoryDraft {
       return 'يرجى إدخال رقم جوال سعودي صحيح.';
     }
 
-    if (supervisorRole.trim().isEmpty) {
-      return 'يرجى إدخال صفة المشرف.';
-    }
-
-    if (items.isEmpty || items.length > 30) {
-      return 'يجب إضافة عنصر واحد إلى 30 عنصرًا.';
+    if (items.isEmpty || items.length > maxItems) {
+      return 'يجب إضافة عنصر واحد إلى $maxItems عنصرًا.';
     }
 
     for (var i = 0; i < items.length; i++) {

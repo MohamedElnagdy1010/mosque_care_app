@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 
 class MosquesListSkeleton extends StatefulWidget {
   const MosquesListSkeleton({super.key});
@@ -11,8 +12,8 @@ class _MosquesListSkeletonState extends State<MosquesListSkeleton>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
 
-  static const _base = Color(0xFFEDE3D6);
-  static const _highlight = Color(0xFFFFFBF5);
+  static const _base = KhademColors.outline;
+  static const _highlight = KhademColors.tint;
 
   @override
   void initState() {
@@ -51,7 +52,7 @@ class _MosquesListSkeletonState extends State<MosquesListSkeleton>
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFE8D9C3)),
+        border: Border.all(color: KhademColors.outline),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'features/auth/presentation/cubit/auth_cubit.dart';
@@ -16,16 +17,49 @@ class SessionGate extends StatefulWidget {
 class _SessionGateState extends State<SessionGate> {
   late Future<void> _restoreFuture;
 
+  bool _isLeavingSession = false;
+
   @override
   void initState() {
     super.initState();
+
     _restoreFuture = context.read<AuthCubit>().restoreSession();
   }
 
   void _retry() {
+    if (_isLeavingSession) return;
+
     setState(() {
       _restoreFuture = context.read<AuthCubit>().restoreSession();
     });
+  }
+
+  Future<void> _continueToLogin() async {
+    if (_isLeavingSession) return;
+
+    setState(() {
+      _isLeavingSession = true;
+    });
+
+    final authCubit = context.read<AuthCubit>();
+
+    await authCubit.logout();
+
+    if (!mounted) return;
+
+    final message = authCubit.state.errorMessage;
+    final messenger = ScaffoldMessenger.of(context);
+
+    Navigator.of(context, rootNavigator: true).pushAndRemoveUntil(
+      MaterialPageRoute<void>(builder: (_) => const LoginScreen()),
+      (route) => false,
+    );
+
+    if (message != null && message.trim().isNotEmpty) {
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(message)));
+    }
   }
 
   @override
@@ -33,7 +67,8 @@ class _SessionGateState extends State<SessionGate> {
     return FutureBuilder<void>(
       future: _restoreFuture,
       builder: (context, snapshot) {
-        if (snapshot.connectionState != ConnectionState.done) {
+        if (_isLeavingSession ||
+            snapshot.connectionState != ConnectionState.done) {
           return const Scaffold(
             body: Center(child: CircularProgressIndicator()),
           );
@@ -58,7 +93,7 @@ class _SessionGateState extends State<SessionGate> {
                       const Icon(
                         Icons.wifi_off_rounded,
                         size: 54,
-                        color: Color(0xFF795735),
+                        color: KhademColors.primary,
                       ),
                       const SizedBox(height: 16),
                       const Text(
@@ -73,14 +108,11 @@ class _SessionGateState extends State<SessionGate> {
                       ),
                       const SizedBox(height: 8),
                       TextButton(
-                        onPressed: () {
-                          Navigator.of(context).pushReplacement(
-                            MaterialPageRoute<void>(
-                              builder: (_) => const LoginScreen(),
-                            ),
-                          );
-                        },
-                        child: const Text('الانتقال إلى تسجيل الدخول'),
+                        onPressed: _continueToLogin,
+                        child: const Text(
+                          'إنهاء الجلسة والانتقال إلى تسجيل الدخول',
+                          textAlign: TextAlign.center,
+                        ),
                       ),
                     ],
                   ),

@@ -1,3 +1,5 @@
+import '../../../../../core/diagnostics/app_diagnostics.dart';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../data/repositories/remote_mosque_repository.dart';
@@ -22,6 +24,7 @@ class MosquesCubit extends Cubit<MosquesState> {
     String sort = 'newest',
     int? categoryId,
   }) async {
+    if (isClosed) return;
     _search = search.trim();
     _status = status;
     _sort = sort;
@@ -57,18 +60,43 @@ class MosquesCubit extends Cubit<MosquesState> {
 
         if (isClosed || revision != _revision) return;
 
+        final query = _search.toLowerCase();
+
+        final filteredMosques = mosques.where((mosque) {
+          if (query.isEmpty) return true;
+
+          return mosque.name.toLowerCase().contains(query) ||
+              mosque.neighborhood.toLowerCase().contains(query);
+        }).toList();
+
+        switch (_sort) {
+          case 'name_asc':
+            filteredMosques.sort((a, b) => a.name.compareTo(b.name));
+            break;
+
+          case 'name_desc':
+            filteredMosques.sort((a, b) => b.name.compareTo(a.name));
+            break;
+
+          default:
+            break;
+        }
+
         emit(
-          MosquesLoaded(mosques, page: 1, totalPages: 1, total: mosques.length),
+          MosquesLoaded(
+            filteredMosques,
+            page: 1,
+            totalPages: 1,
+            total: filteredMosques.length,
+          ),
         );
       }
-    } catch (_) {
+    } catch (error) {
+      logHandledError('Load mosque directory', error);
+
       if (isClosed || revision != _revision) return;
 
-      emit(
-        const MosquesError(
-          'تعذر تحميل المساجد، تحقق من الاتصال وحاول مرة أخرى.',
-        ),
-      );
+      emit(const MosquesError('تعذر تحميل المساجد، حاول مرة أخرى.'));
     }
   }
 
@@ -121,7 +149,8 @@ class MosquesCubit extends Cubit<MosquesState> {
           total: result.total,
         ),
       );
-    } catch (_) {
+    } catch (error) {
+      logHandledError('Load more mosques', error);
       if (isClosed || revision != _revision) return;
 
       emit(current.copyWith(loadingMore: false, loadMoreError: true));

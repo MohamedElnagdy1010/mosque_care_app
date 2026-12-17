@@ -6,4 +6,6 @@ abstract class AuthRepository {
   Future<AuthUser?> restoreSession();
 
   Future<void> logout();
+
+  Future<void> forgotPassword({required String userLogin});
 }

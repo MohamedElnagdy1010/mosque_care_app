@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'core/widgets/photo_frame.dart';
 import 'login_screen.dart';
 
 class OnboardingScreen extends StatefulWidget {
@@ -14,23 +16,23 @@ class OnboardingScreen extends StatefulWidget {
 class _OnboardingScreenState extends State<OnboardingScreen> {
   final PageController _controller = PageController();
   int _page = 0;
-  static const Color brown = Color(0xFF795735);
-  static const Color gold = Color(0xFFB99455);
+  static const Color primary = KhademColors.primary;
+  static const Color gold = KhademColors.accent;
   static const pages = [
     (
       'العناية ببيوت الله',
       'جمعية العناية بالمساجد بمحافظة المزاحمية، تعمل على خدمة المساجد والعناية بمرافقها، وتهيئة بيئة مناسبة للمصلين.',
-      'assets/images/onboarding_1.jpg',
+      'assets/images/onboarding_1.webp',
     ),
     (
       'خدمات النظافة والعناية',
       'نهتم بنظافة المساجد وتعطيرها، وغسيل الفرش والسجاد، وسقيا الماء؛ للمحافظة على نظافة بيوت الله وراحة المصلين.',
-      'assets/images/onboarding_2.jpg',
+      'assets/images/onboarding_2.webp',
     ),
     (
       'الصيانة وخدمة المساجد',
       'نساهم في صيانة المكيفات والكهرباء والسباكة والصوتيات ومرافق المساجد، مع إتاحة طلبات الخدمة للأئمة والمؤذنين المعتمدين.',
-      'assets/images/onboarding_3.jpg',
+      'assets/images/onboarding_3.webp',
     ),
   ];
 
@@ -71,8 +73,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         children: [
                           Padding(
                             padding: const EdgeInsets.fromLTRB(18, 18, 18, 24),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(28),
+                            child: PhotoFrame(
+                              radius: 28,
                               child: Image.asset(
                                 item.$3,
                                 width: double.infinity,
@@ -91,7 +93,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                   style: const TextStyle(
                                     fontSize: 26,
                                     fontWeight: FontWeight.bold,
-                                    color: brown,
+                                    color: primary,
                                   ),
                                 ),
                                 const SizedBox(height: 12),
@@ -110,7 +112,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                   style: const TextStyle(
                                     fontSize: 16,
                                     height: 1.8,
-                                    color: Color(0xFF574C41),
+                                    color: KhademColors.body,
                                   ),
                                 ),
                               ],
@@ -134,12 +136,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   children: List.generate(
                     3,
                     (i) => AnimatedContainer(
-                      duration: const Duration(milliseconds: 200),
+                      duration: MediaQuery.disableAnimationsOf(context)
+                          ? Duration.zero
+                          : const Duration(milliseconds: 200),
                       margin: const EdgeInsets.symmetric(horizontal: 4),
                       width: _page == i ? 22 : 8,
                       height: 8,
                       decoration: BoxDecoration(
-                        color: _page == i ? brown : const Color(0xFFD8D0C4),
+                        color: _page == i ? primary : KhademColors.outline,
                         borderRadius: BorderRadius.circular(20),
                       ),
                     ),
@@ -150,13 +154,18 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   width: double.infinity,
                   height: 54,
                   child: FilledButton(
-                    style: FilledButton.styleFrom(backgroundColor: brown),
                     onPressed: _page == 2
                         ? _finish
-                        : () => _controller.nextPage(
-                            duration: const Duration(milliseconds: 320),
-                            curve: Curves.easeInOut,
-                          ),
+                        : () {
+                            if (MediaQuery.disableAnimationsOf(context)) {
+                              _controller.jumpToPage(_page + 1);
+                              return;
+                            }
+                            _controller.nextPage(
+                              duration: const Duration(milliseconds: 250),
+                              curve: Curves.easeInOut,
+                            );
+                          },
                     child: Text(
                       _page == 2 ? 'ابدأ باستخدام التطبيق' : 'التالي',
                       style: const TextStyle(
@@ -167,10 +176,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   ),
                 ),
                 if (_page != 2)
-                  TextButton(
-                    onPressed: _finish,
-                    child: const Text('تخطي', style: TextStyle(color: brown)),
-                  ),
+                  TextButton(onPressed: _finish, child: const Text('تخطي')),
               ],
             ),
           ),

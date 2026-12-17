@@ -14,7 +14,7 @@ class RiwaqImpactScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('أثر رِواق'), centerTitle: true),
+      appBar: AppBar(title: const Text('أثر خادم'), centerTitle: true),
       body: SafeArea(
         child: SingleChildScrollView(
           child: Column(
@@ -22,7 +22,7 @@ class RiwaqImpactScreen extends StatelessWidget {
               SizedBox(height: 20),
               ImpactIntroCard(),
               SizedBox(height: 20),
-              HomeStatsSection(),
+              HomeStatsSection(role: role),
               SizedBox(height: 24),
               ImpactServicesSection(
                 onViewAll: () {

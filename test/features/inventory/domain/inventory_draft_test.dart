@@ -9,7 +9,6 @@ InventoryDraft createDraft(List<InventoryItemDraft> items) {
     mosqueId: 1,
     supervisorName: 'Test Supervisor',
     supervisorPhone: '0500000000',
-    supervisorRole: 'مشرف مسجد',
     items: items,
   );
 }
@@ -159,7 +158,7 @@ void main() {
       final id = cubit.state.entries.first.id;
       final remainingId = cubit.state.entries.last.id;
 
-      cubit.removeItem(id);
+      cubit.removeGroup(id);
 
       expect(cubit.state.entries.length, 1);
       expect(cubit.state.entries.first.id, remainingId);
@@ -204,7 +203,7 @@ void main() {
         categoryName: 'التكييف',
       );
 
-      cubit.selectServiceItem(id, itemKey: 'split', itemName: 'مكيف سبليت');
+      cubit.selectGroupItems(id, {'split': 'مكيف سبليت'});
 
       final item = cubit.state.entries.first.item;
 
@@ -224,7 +223,7 @@ void main() {
         categoryName: 'التكييف',
       );
 
-      cubit.selectServiceItem(id, itemKey: 'split', itemName: 'مكيف سبليت');
+      cubit.selectGroupItems(id, {'split': 'مكيف سبليت'});
 
       cubit.selectCategory(
         id,
@@ -249,9 +248,9 @@ void main() {
         categoryName: 'التكييف',
       );
 
-      cubit.selectServiceItem(id, itemKey: 'split', itemName: 'مكيف سبليت');
+      cubit.selectGroupItems(id, {'split': 'مكيف سبليت'});
 
-      cubit.selectServiceItem(id, itemKey: 'other', itemName: 'أخرى');
+      cubit.selectGroupItems(id, {'other': 'أخرى'});
 
       final item = cubit.state.entries.first.item;
 

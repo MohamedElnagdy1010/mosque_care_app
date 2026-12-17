@@ -1,6 +1,8 @@
 import 'package:dio/dio.dart';
 
 import '../../../../core/network/api_client.dart';
+import '../../../../core/network/api_auth_mode.dart';
+import '../../../../core/network/api_endpoints.dart';
 
 class MosqueNeedsPage {
   const MosqueNeedsPage({
@@ -27,13 +29,14 @@ class MosqueNeedsRepository {
     int perPage = 9,
   }) async {
     final response = await _apiClient.dio.get<Map<String, dynamic>>(
-      'khadim/v1/needs',
+      ApiEndpoints.needs,
       queryParameters: {
         'mosque_id': mosqueId,
         'page': page,
         'per_page': perPage,
+        'lang': 'ar',
       },
-      options: Options(extra: {'requiresAuth': true}),
+      options: Options(extra: {'authMode': ApiAuthMode.none}),
     );
 
     final data = response.data;
