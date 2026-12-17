@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/network/api_client.dart';
@@ -51,8 +52,8 @@ class _ServiceRequestContent extends StatefulWidget {
 }
 
 class _ServiceRequestContentState extends State<_ServiceRequestContent> {
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
+  static const _ink = KhademColors.ink;
+  static const _gold = KhademColors.accent;
 
   final Map<String, RequestNeedDraft> _selected = {};
 
@@ -195,12 +196,12 @@ class _ServiceRequestContentState extends State<_ServiceRequestContent> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFFF4E2),
+      backgroundColor: KhademColors.background,
       appBar: AppBar(
         title: const Text('طلب خدمة'),
         centerTitle: true,
-        backgroundColor: const Color(0xFFFFF4E2),
-        foregroundColor: _brown,
+        backgroundColor: KhademColors.background,
+        foregroundColor: _ink,
       ),
       body: BlocBuilder<CatalogCubit, CatalogState>(
         builder: (context, state) {
@@ -255,21 +256,21 @@ class _ServiceRequestContentState extends State<_ServiceRequestContent> {
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
-                        color: _brown,
+                        color: _ink,
                       ),
                     ),
                     const SizedBox(height: 8),
                     const Text(
                       'يمكنك اختيار أكثر من احتياج '
                       'من أقسام مختلفة.',
-                      style: TextStyle(color: _brown),
+                      style: TextStyle(color: _ink),
                     ),
                     const SizedBox(height: 12),
                     Text(
                       'الاحتياجات المختارة: ${_selected.length}',
                       style: const TextStyle(
                         fontWeight: FontWeight.w600,
-                        color: _brown,
+                        color: _ink,
                       ),
                     ),
                   ],
@@ -315,13 +316,13 @@ class _ServiceRequestContentState extends State<_ServiceRequestContent> {
                               style: TextStyle(
                                 fontSize: 19,
                                 fontWeight: FontWeight.bold,
-                                color: _brown,
+                                color: _ink,
                               ),
                             ),
                             SizedBox(height: 6),
                             Text(
                               'اختر الخدمات المطلوبة من الأقسام التالية.',
-                              style: TextStyle(color: Color(0xFF8A7868)),
+                              style: TextStyle(color: KhademColors.muted),
                             ),
                           ],
                         ),
@@ -338,7 +339,7 @@ class _ServiceRequestContentState extends State<_ServiceRequestContent> {
                         children: [
                           const SizedBox(height: 18),
                           const Divider(
-                            color: Color(0xFFD6A343),
+                            color: KhademColors.accent,
                             thickness: 1.5,
                           ),
                           const SizedBox(height: 14),
@@ -347,13 +348,13 @@ class _ServiceRequestContentState extends State<_ServiceRequestContent> {
                             style: TextStyle(
                               fontSize: 19,
                               fontWeight: FontWeight.bold,
-                              color: _brown,
+                              color: _ink,
                             ),
                           ),
                           const SizedBox(height: 6),
                           const Text(
                             'راجع احتياجاتك وحدد الأولوية والملاحظات لكل عنصر.',
-                            style: TextStyle(color: Color(0xFF8A7868)),
+                            style: TextStyle(color: KhademColors.muted),
                           ),
                           const SizedBox(height: 16),
 
@@ -373,7 +374,7 @@ class _ServiceRequestContentState extends State<_ServiceRequestContent> {
                               icon: const Icon(Icons.fact_check_outlined),
                               label: const Text('مراجعة الطلب'),
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: _brown,
+                                backgroundColor: _ink,
                                 foregroundColor: Colors.white,
                                 padding: const EdgeInsets.symmetric(
                                   vertical: 16,
@@ -400,7 +401,7 @@ class _ServiceRequestContentState extends State<_ServiceRequestContent> {
                         title: Text(
                           category.name,
                           style: const TextStyle(
-                            color: _brown,
+                            color: _ink,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -411,7 +412,7 @@ class _ServiceRequestContentState extends State<_ServiceRequestContent> {
                           return CheckboxListTile(
                             title: Text(item.name),
                             value: _selected.containsKey(key),
-                            activeColor: _brown,
+                            activeColor: _ink,
                             controlAffinity: ListTileControlAffinity.leading,
 
                             onChanged: (checked) {

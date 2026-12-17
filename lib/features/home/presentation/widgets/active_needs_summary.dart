@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 
 class ActiveNeedsSummary extends StatefulWidget {
   const ActiveNeedsSummary({super.key, required this.itemCounts});
@@ -25,13 +26,13 @@ class _ActiveNeedsSummaryState extends State<ActiveNeedsSummary> {
             ListTile(
               leading: const Icon(
                 Icons.summarize_outlined,
-                color: Color(0xFF8A5A2B),
+                color: KhademColors.primary,
               ),
               title: const Text(
                 'ملخص الأعطال النشطة',
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF4A2A16),
+                  color: KhademColors.ink,
                 ),
               ),
               trailing: Icon(
@@ -72,7 +73,7 @@ class _ActiveNeedsSummaryState extends State<ActiveNeedsSummary> {
                                   Text(
                                     '${entry.value} مسجد',
                                     style: const TextStyle(
-                                      color: Color(0xFF8A5A2B),
+                                      color: KhademColors.primary,
                                       fontWeight: FontWeight.bold,
                                     ),
                                   ),

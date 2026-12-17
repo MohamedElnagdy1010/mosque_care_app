@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/network/api_client.dart';
@@ -133,16 +134,19 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
           }
         },
         child: Scaffold(
-          backgroundColor: const Color(0xFFFFF4E2),
+          backgroundColor: KhademColors.background,
           body: TweenAnimationBuilder<double>(
+            key: ValueKey(_currentIndex),
             tween: Tween<double>(begin: 0.0, end: 1.0),
-            duration: const Duration(milliseconds: 900),
+            duration: MediaQuery.disableAnimationsOf(context)
+                ? Duration.zero
+                : const Duration(milliseconds: 200),
             curve: Curves.easeOutCubic,
             builder: (context, value, child) {
               return Opacity(
                 opacity: value,
                 child: Transform.translate(
-                  offset: Offset(0, 24 * (1 - value)),
+                  offset: Offset(0, 6 * (1 - value)),
                   child: child,
                 ),
               );

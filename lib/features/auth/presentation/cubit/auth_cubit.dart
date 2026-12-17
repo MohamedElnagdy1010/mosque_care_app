@@ -1,5 +1,5 @@
-import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
+import '../../../../core/diagnostics/app_diagnostics.dart';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../domain/entities/auth_user.dart';
@@ -50,11 +50,7 @@ class AuthCubit extends Cubit<AuthState> {
     } catch (error) {
       if (isClosed) return;
 
-      debugPrint('AUTH ERROR TYPE: ${error.runtimeType}');
-
-      if (error is DioException) {
-        debugPrint('AUTH HTTP STATUS: ${error.response?.statusCode}');
-      }
+      logHandledError('Sign in', error);
 
       emit(
         const AuthState(
@@ -86,7 +82,7 @@ class AuthCubit extends Cubit<AuthState> {
     } catch (error) {
       if (isClosed) return;
 
-      debugPrint('SESSION RESTORE ERROR: ${error.runtimeType}');
+      logHandledError('Restore session', error);
 
       emit(
         const AuthState(
@@ -129,11 +125,7 @@ class AuthCubit extends Cubit<AuthState> {
       logoutError =
           'تم إنهاء الجلسة محليًا، لكن تعذر إكمال تسجيل الخروج بالكامل.';
 
-      debugPrint('LOGOUT ERROR TYPE: ${error.runtimeType}');
-
-      if (error is DioException) {
-        debugPrint('LOGOUT HTTP STATUS: ${error.response?.statusCode}');
-      }
+      logHandledError('Sign out', error);
     } finally {
       if (!isClosed) {
         emit(AuthState(status: AuthStatus.initial, errorMessage: logoutError));

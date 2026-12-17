@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../cubit/mosque_needs/mosque_needs_cubit.dart';
@@ -10,9 +11,9 @@ class MosqueNeedsCard extends StatelessWidget {
 
   final String mosqueId;
 
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
-  static const _muted = Color(0xFF9B8B7A);
+  static const _ink = KhademColors.ink;
+  static const _gold = KhademColors.accent;
+  static const _muted = KhademColors.muted;
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +22,7 @@ class MosqueNeedsCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFE8D9C3)),
+        border: Border.all(color: KhademColors.outline),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -35,7 +36,7 @@ class MosqueNeedsCard extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.bold,
-                  color: _brown,
+                  color: _ink,
                 ),
               ),
             ],
@@ -88,7 +89,7 @@ class MosqueNeedsCard extends StatelessWidget {
                           Text(
                             'لا توجد احتياجات مسجلة لهذا المسجد',
                             textAlign: TextAlign.center,
-                            style: TextStyle(color: _brown, fontSize: 14),
+                            style: TextStyle(color: _ink, fontSize: 14),
                           ),
                         ],
                       ),
@@ -114,7 +115,7 @@ class MosqueNeedsCard extends StatelessWidget {
         Text(
           'إجمالي الاحتياجات المسجلة: ${state.total}',
           style: const TextStyle(
-            color: _brown,
+            color: _ink,
             fontSize: 15,
             fontWeight: FontWeight.bold,
           ),
@@ -150,7 +151,7 @@ class MosqueNeedsCard extends StatelessWidget {
                     ? 'تعذر التحميل - إعادة المحاولة'
                     : 'عرض المزيد من الاحتياجات',
               ),
-              style: TextButton.styleFrom(foregroundColor: _brown),
+              style: TextButton.styleFrom(foregroundColor: _ink),
             ),
           ),
       ],
@@ -216,9 +217,9 @@ class _NeedsLoadingState extends State<_NeedsLoading>
           begin: Alignment(position - 1, 0),
           end: Alignment(position + 1, 0),
           colors: const [
-            Color(0xFFEDE3D6),
-            Color(0xFFFFFBF5),
-            Color(0xFFEDE3D6),
+            KhademColors.outline,
+            KhademColors.tint,
+            KhademColors.outline,
           ],
         ),
       ),

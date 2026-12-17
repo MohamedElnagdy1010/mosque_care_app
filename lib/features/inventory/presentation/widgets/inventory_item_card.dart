@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../cubit/inventory_cubit.dart';
@@ -16,18 +17,17 @@ class InventoryItemCard extends StatelessWidget {
   final bool initiallyExpanded;
   final int remainingPhotos;
 
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
+  static const _ink = KhademColors.ink;
 
   InputDecoration _decoration(String label) {
     return InputDecoration(
       labelText: label,
       filled: true,
-      fillColor: const Color(0xFFFFF9F0),
+      fillColor: KhademColors.tint,
       border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: _gold),
+        borderSide: const BorderSide(color: KhademColors.evergreen),
       ),
     );
   }
@@ -49,7 +49,7 @@ class InventoryItemCard extends StatelessWidget {
       childrenPadding: const EdgeInsets.only(bottom: 14),
       title: Text(
         item.title.isEmpty ? 'أخرى' : item.title,
-        style: const TextStyle(color: _brown, fontWeight: FontWeight.bold),
+        style: const TextStyle(color: _ink, fontWeight: FontWeight.bold),
       ),
       subtitle: Text('الصور المرفقة (${entry.photos.length})'),
       children: [

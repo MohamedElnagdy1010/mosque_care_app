@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 
 import '../../../mosques/presentation/pages/mosque_map_screen.dart';
 
@@ -35,7 +36,7 @@ class HomeServicesSection extends StatelessWidget {
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF4A2A16),
+              color: KhademColors.ink,
             ),
           ),
 

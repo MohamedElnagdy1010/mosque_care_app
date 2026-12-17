@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
+import 'package:mosque_care_app/core/widgets/photo_frame.dart';
 import 'package:image_picker/image_picker.dart';
 
 class InventoryPhotoGrid extends StatelessWidget {
@@ -79,14 +81,14 @@ class InventoryPhotoGrid extends StatelessWidget {
               button: true,
               child: GestureDetector(
                 onTap: () => _previewPhoto(context, image),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
+                child: PhotoFrame(
+                  radius: 12,
                   child: Image(
                     image: ResizeImage.resizeIfNeeded(400, null, image),
                     fit: BoxFit.cover,
                     errorBuilder: (_, error, stackTrace) {
                       return const ColoredBox(
-                        color: Color(0xFFF3EBDD),
+                        color: KhademColors.tint,
                         child: Center(
                           child: Icon(
                             Icons.broken_image_outlined,

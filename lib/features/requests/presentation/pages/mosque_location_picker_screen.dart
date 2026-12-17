@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
@@ -16,7 +17,7 @@ class MosqueLocationPickerScreen extends StatefulWidget {
 
 class _MosqueLocationPickerScreenState
     extends State<MosqueLocationPickerScreen> {
-  static const _brown = Color(0xFF4A2A16);
+  static const _ink = KhademColors.ink;
 
   static const _defaultCenter = LatLng(24.4686, 46.2736);
 
@@ -33,12 +34,12 @@ class _MosqueLocationPickerScreenState
     final location = _selectedLocation;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFFFF4E2),
+      backgroundColor: KhademColors.background,
       appBar: AppBar(
         title: const Text('تحديد موقع المسجد'),
         centerTitle: true,
-        foregroundColor: _brown,
-        backgroundColor: const Color(0xFFFFF4E2),
+        foregroundColor: _ink,
+        backgroundColor: KhademColors.background,
       ),
       body: Column(
         children: [
@@ -47,7 +48,7 @@ class _MosqueLocationPickerScreenState
             child: Text(
               'اضغط على موقع المسجد الصحيح على الخريطة.',
               textAlign: TextAlign.center,
-              style: TextStyle(color: _brown),
+              style: TextStyle(color: _ink),
             ),
           ),
           Expanded(
@@ -74,7 +75,7 @@ class _MosqueLocationPickerScreenState
                         alignment: Alignment.topCenter,
                         child: const Icon(
                           Icons.location_on,
-                          color: _brown,
+                          color: _ink,
                           size: 48,
                         ),
                       ),
@@ -96,7 +97,7 @@ class _MosqueLocationPickerScreenState
                         : '${location.latitude.toStringAsFixed(6)}, '
                               '${location.longitude.toStringAsFixed(6)}',
                     textAlign: TextAlign.center,
-                    style: const TextStyle(color: _brown),
+                    style: const TextStyle(color: _ink),
                   ),
                   const SizedBox(height: 12),
                   SizedBox(
@@ -110,7 +111,7 @@ class _MosqueLocationPickerScreenState
                       icon: const Icon(Icons.check),
                       label: const Text('تأكيد الموقع'),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: _brown,
+                        backgroundColor: _ink,
                         foregroundColor: Colors.white,
                         padding: const EdgeInsets.symmetric(vertical: 16),
                       ),

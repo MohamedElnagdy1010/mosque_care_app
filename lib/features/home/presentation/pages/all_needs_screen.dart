@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 
 import '../../data/catalog/need_categories.dart';
 import '../widgets/need_category_card.dart';
@@ -28,7 +29,7 @@ class AllNeedsScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('الاحتياجات والخدمات'),
         centerTitle: true,
-        foregroundColor: const Color(0xFF4A2A16),
+        foregroundColor: KhademColors.ink,
       ),
       body: SafeArea(
         child: ListView(
@@ -39,13 +40,13 @@ class AllNeedsScreen extends StatelessWidget {
               style: TextStyle(
                 fontSize: 21,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF4A2A16),
+                color: KhademColors.ink,
               ),
             ),
             const SizedBox(height: 6),
             const Text(
               'استكشف أقسام الصيانة والنظافة والعناية بمرافق المساجد.',
-              style: TextStyle(fontSize: 14, color: Color(0xFF75685F)),
+              style: TextStyle(fontSize: 14, color: KhademColors.muted),
             ),
             const SizedBox(height: 20),
             GridView.builder(

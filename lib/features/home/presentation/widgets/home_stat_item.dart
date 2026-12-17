@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 
 class HomeStatItem extends StatelessWidget {
   const HomeStatItem({
@@ -14,8 +15,8 @@ class HomeStatItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const darkBrown = Color(0xFF4A2A16);
-    const gold = Color(0xFFD6A343);
+    const ink = KhademColors.ink;
+    const gold = KhademColors.accent;
 
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -28,14 +29,14 @@ class HomeStatItem extends StatelessWidget {
           style: const TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.bold,
-            color: darkBrown,
+            color: ink,
           ),
         ),
         Text(
           label,
           maxLines: 1,
           textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: 9, color: darkBrown),
+          style: const TextStyle(fontSize: 9, color: ink),
         ),
       ],
     );

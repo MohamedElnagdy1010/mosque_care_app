@@ -1,3 +1,5 @@
+import '../../../../../core/diagnostics/app_diagnostics.dart';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../data/repositories/service_catalog_repository.dart';
@@ -19,7 +21,8 @@ class CatalogCubit extends Cubit<CatalogState> {
       if (isClosed) return;
 
       emit(CatalogLoaded(catalog));
-    } catch (_) {
+    } catch (error) {
+      logHandledError('Load the service catalogue', error);
       if (isClosed) return;
 
       emit(const CatalogError('تعذر تحميل أقسام الخدمات، حاول مرة أخرى.'));

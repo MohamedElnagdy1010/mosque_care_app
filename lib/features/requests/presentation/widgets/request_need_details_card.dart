@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 
 import '../../domain/entities/request_draft.dart';
 
@@ -24,8 +25,8 @@ class RequestNeedDetailsCard extends StatelessWidget {
   final XFile? photo;
   final ValueChanged<XFile?>? onPhotoChanged;
 
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
+  static const _ink = KhademColors.ink;
+  static const _gold = KhademColors.accent;
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +36,7 @@ class RequestNeedDetailsCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFE8D9C3)),
+        border: Border.all(color: KhademColors.outline),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -45,7 +46,7 @@ class RequestNeedDetailsCard extends StatelessWidget {
             style: const TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.bold,
-              color: _brown,
+              color: _ink,
             ),
           ),
           const SizedBox(height: 12),

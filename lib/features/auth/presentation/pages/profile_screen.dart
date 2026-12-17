@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../inventory/presentation/pages/inventory_history_screen.dart';
@@ -16,9 +17,9 @@ class ProfileScreen extends StatelessWidget {
 
   final VoidCallback? onLogout;
 
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
-  static const _background = Color(0xFFFFF4E2);
+  static const _ink = KhademColors.ink;
+  static const _gold = KhademColors.accent;
+  static const _background = KhademColors.background;
 
   @override
   Widget build(BuildContext context) {
@@ -31,10 +32,10 @@ class ProfileScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text(
           'حسابي',
-          style: TextStyle(color: _brown, fontWeight: FontWeight.bold),
+          style: TextStyle(color: _ink, fontWeight: FontWeight.bold),
         ),
         backgroundColor: _background,
-        foregroundColor: _brown,
+        foregroundColor: _ink,
         centerTitle: true,
         elevation: 0,
       ),
@@ -158,7 +159,7 @@ class ProfileScreen extends StatelessWidget {
                 const Text(
                   'خادم | منصة العناية ببيوت الله',
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Color(0xFF9B8B7A), fontSize: 12),
+                  style: TextStyle(color: KhademColors.muted, fontSize: 12),
                 ),
               ],
             );
@@ -172,7 +173,7 @@ class ProfileScreen extends StatelessWidget {
     return Text(
       title,
       style: const TextStyle(
-        color: _brown,
+        color: _ink,
         fontSize: 18,
         fontWeight: FontWeight.bold,
       ),
@@ -185,7 +186,7 @@ class ProfileScreen extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFE8D9C3)),
+        border: Border.all(color: KhademColors.outline),
       ),
       child: Column(children: children),
     );
@@ -202,9 +203,9 @@ class ProfileScreen extends StatelessWidget {
       leading: Icon(icon, color: _gold),
       title: Text(
         title,
-        style: const TextStyle(color: _brown, fontWeight: FontWeight.w500),
+        style: const TextStyle(color: _ink, fontWeight: FontWeight.w500),
       ),
-      trailing: const Icon(Icons.chevron_left_rounded, color: _brown),
+      trailing: const Icon(Icons.chevron_left_rounded, color: _ink),
       onTap: () {
         if (context.read<AuthCubit>().state.status !=
             AuthStatus.authenticated) {

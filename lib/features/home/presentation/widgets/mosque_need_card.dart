@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 
 import '../../domain/entities/mosque_need.dart';
 
@@ -33,7 +34,10 @@ class MosqueNeedCard extends StatelessWidget {
               Row(
                 textDirection: TextDirection.rtl,
                 children: [
-                  const Icon(Icons.mosque_outlined, color: Color(0xFF8A5A2B)),
+                  const Icon(
+                    Icons.mosque_outlined,
+                    color: KhademColors.primary,
+                  ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
@@ -42,14 +46,14 @@ class MosqueNeedCard extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF4A2A16),
+                        color: KhademColors.ink,
                       ),
                     ),
                   ),
                   Text(
                     '${needs.length} أعطال',
                     style: const TextStyle(
-                      color: Color(0xFF8A5A2B),
+                      color: KhademColors.primary,
                       fontSize: 12,
                     ),
                   ),
@@ -65,7 +69,7 @@ class MosqueNeedCard extends StatelessWidget {
                       const Icon(
                         Icons.build_outlined,
                         size: 16,
-                        color: Color(0xFF8A5A2B),
+                        color: KhademColors.primary,
                       ),
                       const SizedBox(width: 8),
                       Expanded(
@@ -78,7 +82,7 @@ class MosqueNeedCard extends StatelessWidget {
                         'الكمية: ${need.quantity}',
                         style: const TextStyle(
                           fontSize: 12,
-                          color: Color(0xFF8A5A2B),
+                          color: KhademColors.primary,
                         ),
                       ),
                     ],

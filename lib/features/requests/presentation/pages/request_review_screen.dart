@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../domain/entities/request_draft.dart';
@@ -30,8 +31,8 @@ class RequestReviewScreen extends StatefulWidget {
 }
 
 class _RequestReviewScreenState extends State<RequestReviewScreen> {
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
+  static const _ink = KhademColors.ink;
+  static const _gold = KhademColors.accent;
 
   bool _isSubmitting = false;
   int? _requestId;
@@ -99,12 +100,12 @@ class _RequestReviewScreenState extends State<RequestReviewScreen> {
     return PopScope(
       canPop: !_isSubmitting,
       child: Scaffold(
-        backgroundColor: const Color(0xFFFFF4E2),
+        backgroundColor: KhademColors.background,
         appBar: AppBar(
           title: const Text('مراجعة طلب الخدمة'),
           centerTitle: true,
-          backgroundColor: const Color(0xFFFFF4E2),
-          foregroundColor: _brown,
+          backgroundColor: KhademColors.background,
+          foregroundColor: _ink,
         ),
         body: _requestId != null
             ? _buildSuccessContent()
@@ -125,13 +126,13 @@ class _RequestReviewScreenState extends State<RequestReviewScreen> {
           style: TextStyle(
             fontSize: 19,
             fontWeight: FontWeight.bold,
-            color: _brown,
+            color: _ink,
           ),
         ),
         const SizedBox(height: 8),
         const Text(
           'يمكنك الرجوع لتعديل البيانات أو الاحتياجات.',
-          style: TextStyle(color: _brown),
+          style: TextStyle(color: _ink),
         ),
         const SizedBox(height: 20),
 
@@ -184,7 +185,7 @@ class _RequestReviewScreenState extends State<RequestReviewScreen> {
               const Text(
                 'سيتم إرسال بيانات المسجد الجديد '
                 'للإدارة للمراجعة والاعتماد.',
-                style: TextStyle(color: _brown, fontWeight: FontWeight.w600),
+                style: TextStyle(color: _ink, fontWeight: FontWeight.w600),
               ),
             ],
           ],
@@ -237,7 +238,7 @@ class _RequestReviewScreenState extends State<RequestReviewScreen> {
                         'صورة المشكلة',
                         style: TextStyle(
                           fontSize: 12,
-                          color: Color(0xFF8A7868),
+                          color: KhademColors.muted,
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -310,9 +311,9 @@ class _RequestReviewScreenState extends State<RequestReviewScreen> {
               style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
             ),
             style: ElevatedButton.styleFrom(
-              backgroundColor: _brown,
+              backgroundColor: _ink,
               foregroundColor: Colors.white,
-              disabledBackgroundColor: const Color(0xFFD6C9B8),
+              disabledBackgroundColor: KhademColors.outline,
               padding: const EdgeInsets.symmetric(vertical: 16),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(14),
@@ -349,7 +350,7 @@ class _RequestReviewScreenState extends State<RequestReviewScreen> {
               'تم إرسال طلب الخدمة بنجاح',
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: _brown,
+                color: _ink,
                 fontSize: 22,
                 fontWeight: FontWeight.bold,
               ),
@@ -361,7 +362,7 @@ class _RequestReviewScreenState extends State<RequestReviewScreen> {
                         'وسيتم مراجعتها من قبل الإدارة.'
                   : 'تم استلام طلبك وسيتم مراجعته من قبل الإدارة.',
               textAlign: TextAlign.center,
-              style: const TextStyle(color: Color(0xFF8A7868), fontSize: 15),
+              style: const TextStyle(color: KhademColors.muted, fontSize: 15),
             ),
             const SizedBox(height: 24),
             Container(
@@ -370,19 +371,19 @@ class _RequestReviewScreenState extends State<RequestReviewScreen> {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: const Color(0xFFE8D9C3)),
+                border: Border.all(color: KhademColors.outline),
               ),
               child: Column(
                 children: [
                   const Text(
                     'رقم الطلب',
-                    style: TextStyle(color: Color(0xFF8A7868)),
+                    style: TextStyle(color: KhademColors.muted),
                   ),
                   const SizedBox(height: 8),
                   Text(
                     '$_requestId',
                     style: const TextStyle(
-                      color: _brown,
+                      color: _ink,
                       fontSize: 28,
                       fontWeight: FontWeight.bold,
                     ),
@@ -396,7 +397,7 @@ class _RequestReviewScreenState extends State<RequestReviewScreen> {
               child: ElevatedButton(
                 onPressed: () => Navigator.of(context).pop(),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: _brown,
+                  backgroundColor: _ink,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 16),
                 ),
@@ -419,7 +420,7 @@ class _RequestReviewScreenState extends State<RequestReviewScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE8D9C3)),
+        border: Border.all(color: KhademColors.outline),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -431,7 +432,7 @@ class _RequestReviewScreenState extends State<RequestReviewScreen> {
               Text(
                 title,
                 style: const TextStyle(
-                  color: _brown,
+                  color: _ink,
                   fontSize: 17,
                   fontWeight: FontWeight.bold,
                 ),
@@ -453,7 +454,7 @@ class _RequestReviewScreenState extends State<RequestReviewScreen> {
         children: [
           Text(
             label,
-            style: const TextStyle(fontSize: 12, color: Color(0xFF8A7868)),
+            style: const TextStyle(fontSize: 12, color: KhademColors.muted),
           ),
           const SizedBox(height: 4),
           Text(
@@ -461,7 +462,7 @@ class _RequestReviewScreenState extends State<RequestReviewScreen> {
             style: const TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w600,
-              color: _brown,
+              color: _ink,
             ),
           ),
         ],

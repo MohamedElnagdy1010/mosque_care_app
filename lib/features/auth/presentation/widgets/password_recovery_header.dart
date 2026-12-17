@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 
 class PasswordRecoveryHeader extends StatelessWidget {
   const PasswordRecoveryHeader({super.key, required this.isSuccess});
 
   final bool isSuccess;
 
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
+  static const _ink = KhademColors.ink;
+  static const _gold = KhademColors.accent;
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +27,7 @@ class PasswordRecoveryHeader extends StatelessWidget {
                 ? Icons.mark_email_read_outlined
                 : Icons.lock_reset_rounded,
             size: 48,
-            color: _brown,
+            color: _ink,
           ),
         ),
         const SizedBox(height: 24),
@@ -36,7 +37,7 @@ class PasswordRecoveryHeader extends StatelessWidget {
           style: const TextStyle(
             fontSize: 26,
             fontWeight: FontWeight.bold,
-            color: _brown,
+            color: _ink,
           ),
         ),
         const SizedBox(height: 12),
@@ -48,7 +49,7 @@ class PasswordRecoveryHeader extends StatelessWidget {
           style: const TextStyle(
             fontSize: 15,
             height: 1.7,
-            color: Color(0xFF795735),
+            color: KhademColors.primary,
           ),
         ),
       ],

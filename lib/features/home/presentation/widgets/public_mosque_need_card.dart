@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 
 import '../../domain/entities/public_need.dart';
 
@@ -12,8 +13,8 @@ class PublicMosqueNeedCard extends StatelessWidget {
   final String mosqueName;
   final List<PublicNeed> needs;
 
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
+  static const _ink = KhademColors.ink;
+  static const _gold = KhademColors.accent;
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +36,7 @@ class PublicMosqueNeedCard extends StatelessWidget {
                 child: Text(
                   mosqueName,
                   style: const TextStyle(
-                    color: _brown,
+                    color: _ink,
                     fontSize: 17,
                     fontWeight: FontWeight.bold,
                   ),
@@ -82,7 +83,7 @@ class _NeedRow extends StatelessWidget {
         const Icon(
           Icons.build_circle_outlined,
           size: 22,
-          color: Color(0xFF8A5A2B),
+          color: KhademColors.primary,
         ),
         const SizedBox(width: 8),
         Expanded(

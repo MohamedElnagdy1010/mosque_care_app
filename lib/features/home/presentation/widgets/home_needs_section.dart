@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/network/api_client.dart';
@@ -46,7 +47,7 @@ class HomeNeedsSection extends StatelessWidget {
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF4A2A16),
+                color: KhademColors.ink,
               ),
             ),
             const SizedBox(height: 10),
@@ -58,7 +59,7 @@ class HomeNeedsSection extends StatelessWidget {
                     height: 130,
                     child: Center(
                       child: CircularProgressIndicator(
-                        color: Color(0xFFD6A343),
+                        color: KhademColors.primary,
                       ),
                     ),
                   );
@@ -115,9 +116,10 @@ class HomeNeedsSection extends StatelessWidget {
                 }
 
                 return SizedBox(
-                  height: 145,
+                  height: 154,
                   child: ListView.separated(
                     scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.only(top: 2, bottom: 7),
                     itemCount: cards.length,
                     separatorBuilder: (_, _) => const SizedBox(width: 8),
                     itemBuilder: (context, index) {

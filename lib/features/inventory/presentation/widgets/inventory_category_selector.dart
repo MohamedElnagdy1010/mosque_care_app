@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../requests/data/models/service_catalog_model.dart';
@@ -18,7 +19,7 @@ class InventoryCategorySelector extends StatelessWidget {
   final List<ServiceCatalogCategory> categories;
   final int selectionLimit;
 
-  static const _brown = Color(0xFF4A2A16);
+  static const _ink = KhademColors.ink;
   static const _maxPhotos = InventoryState.maxPhotosPerGroup;
 
   Future<bool> _confirmRemoval(BuildContext context, String action) async {
@@ -73,7 +74,7 @@ class InventoryCategorySelector extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 14),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: const BorderSide(color: Color(0xFFE8D9C3)),
+        side: const BorderSide(color: KhademColors.outline),
       ),
       child: Padding(
         padding: const EdgeInsets.all(14),
@@ -87,7 +88,7 @@ class InventoryCategorySelector extends StatelessWidget {
                     decoration: InputDecoration(
                       labelText: 'الخدمة الرئيسية',
                       filled: true,
-                      fillColor: const Color(0xFFFFF9F0),
+                      fillColor: KhademColors.tint,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
@@ -136,7 +137,7 @@ class InventoryCategorySelector extends StatelessWidget {
                 ),
                 IconButton(
                   tooltip: 'حذف المجموعة',
-                  icon: const Icon(Icons.delete_outline, color: _brown),
+                  icon: const Icon(Icons.delete_outline, color: _ink),
                   onPressed: () async {
                     if (entries.any(_hasDetails) &&
                         !await _confirmRemoval(
@@ -194,7 +195,7 @@ class InventoryCategorySelector extends StatelessWidget {
                   padding: const EdgeInsets.only(top: 4, bottom: 8),
                   child: Text(
                     'البنود المختارة ${selected.length} · صور المجموعة $photoCount من $_maxPhotos',
-                    style: const TextStyle(color: _brown),
+                    style: const TextStyle(color: _ink),
                   ),
                 ),
                 for (var index = 0; index < selected.length; index++)

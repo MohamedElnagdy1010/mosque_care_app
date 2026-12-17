@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/network/api_client.dart';
@@ -50,8 +51,8 @@ class _InventoryContent extends StatefulWidget {
 }
 
 class _InventoryContentState extends State<_InventoryContent> {
-  static const _brown = Color(0xFF4A2A16);
-  static const _background = Color(0xFFFFF4E2);
+  static const _ink = KhademColors.ink;
+  static const _background = KhademColors.background;
 
   final _nameController = TextEditingController();
   final _phoneController = TextEditingController();
@@ -153,7 +154,7 @@ class _InventoryContentState extends State<_InventoryContent> {
         title: const Text('توثيق الموجودات'),
         centerTitle: true,
         backgroundColor: _background,
-        foregroundColor: _brown,
+        foregroundColor: _ink,
         actions: [
           IconButton(
             tooltip: 'سجل توثيقاتي',
@@ -211,7 +212,7 @@ class _InventoryContentState extends State<_InventoryContent> {
                   const Text(
                     'بيانات المسجد',
                     style: TextStyle(
-                      color: _brown,
+                      color: _ink,
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                     ),
@@ -244,7 +245,7 @@ class _InventoryContentState extends State<_InventoryContent> {
             Text(
               'الموجودات (${state.entries.length}/${InventoryDraft.maxItems})',
               style: const TextStyle(
-                color: _brown,
+                color: _ink,
                 fontSize: 19,
                 fontWeight: FontWeight.bold,
               ),
@@ -268,7 +269,7 @@ class _InventoryContentState extends State<_InventoryContent> {
               icon: const Icon(Icons.fact_check_outlined),
               label: const Text('مراجعة التوثيق'),
               style: ElevatedButton.styleFrom(
-                backgroundColor: _brown,
+                backgroundColor: _ink,
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.all(16),
                 shape: RoundedRectangleBorder(

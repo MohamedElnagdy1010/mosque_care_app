@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 
 class ProfileInfoTile extends StatelessWidget {
   const ProfileInfoTile({
@@ -14,9 +15,9 @@ class ProfileInfoTile extends StatelessWidget {
   final String value;
   final bool isLtr;
 
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
-  static const _muted = Color(0xFF9B8B7A);
+  static const _ink = KhademColors.ink;
+  static const _gold = KhademColors.accent;
+  static const _muted = KhademColors.muted;
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +31,7 @@ class ProfileInfoTile extends StatelessWidget {
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: const Color(0xFFFFF4E2),
+              color: KhademColors.background,
               borderRadius: BorderRadius.circular(12),
             ),
             child: Icon(icon, color: _gold),
@@ -51,7 +52,7 @@ class ProfileInfoTile extends StatelessWidget {
                       ? TextDirection.ltr
                       : TextDirection.rtl,
                   style: const TextStyle(
-                    color: _brown,
+                    color: _ink,
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
                   ),

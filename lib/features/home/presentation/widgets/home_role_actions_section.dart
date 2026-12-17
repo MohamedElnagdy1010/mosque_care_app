@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 
 import '../association_links.dart';
 import '../models/user_role.dart';
@@ -20,8 +21,8 @@ class HomeRoleActionsSection extends StatelessWidget {
   final UserRole role;
   final ValueChanged<int>? onTabSelected;
 
-  static const Color darkBrown = Color(0xFF4A2A16);
-  static const Color gold = Color(0xFFD6A343);
+  static const Color ink = KhademColors.ink;
+  static const Color gold = KhademColors.accent;
 
   String get sectionTitle {
     return role == UserRole.visitor ? 'خدمات الزائر' : 'خدمات المستخدم';
@@ -114,7 +115,7 @@ class HomeRoleActionsSection extends StatelessWidget {
               Text(
                 sectionTitle,
                 style: const TextStyle(
-                  color: darkBrown,
+                  color: ink,
                   fontSize: 17,
                   fontWeight: FontWeight.bold,
                 ),

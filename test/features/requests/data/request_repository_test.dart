@@ -105,6 +105,50 @@ void main() {
     );
   });
 
+  test(
+    'reads the signed-in account’s latest requests for a single mosque',
+    () async {
+      final client = ApiClient(FakeTokenStorage('test-token'));
+      final pagesRead = <int>[];
+      Map<String, dynamic> request(int id, int mosque) => {
+        'id': id,
+        'mosque_id': mosque,
+        'title': 'Request $id',
+        'status': 'under_review',
+        'created_at':
+            '2026-12-0$id'
+            'T10:00:00',
+      };
+      client.dio.interceptors.add(
+        InterceptorsWrapper(
+          onRequest: (options, handler) {
+            expect(options.headers['Authorization'], 'Bearer test-token');
+            final page = options.queryParameters['page'] as int;
+            pagesRead.add(page);
+            handler.resolve(
+              Response(
+                requestOptions: options,
+                statusCode: 200,
+                data: {
+                  'items': page == 1
+                      ? [request(3, 1486), request(7, 700), request(2, 1486)]
+                      : [request(8, 1486), request(3, 1486), request(1, 1486)],
+                  'page': page,
+                  'total': 25,
+                },
+              ),
+            );
+          },
+        ),
+      );
+
+      final requests = await RequestRepository(client)
+          .getRecentRequestsForMosque(1486);
+      expect(pagesRead, [1, 2]);
+      expect(requests.map((request) => request.id), [8, 3, 2]);
+    },
+  );
+
   test('يمنع إرسال الطلب بدون تسجيل دخول', () async {
     final client = ApiClient(FakeTokenStorage(null));
     final repository = RequestRepository(client);

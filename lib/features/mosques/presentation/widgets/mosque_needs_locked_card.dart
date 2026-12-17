@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 
 class MosqueNeedsLockedCard extends StatelessWidget {
   const MosqueNeedsLockedCard({super.key, required this.onLogin});
 
   final VoidCallback onLogin;
 
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
-  static const _muted = Color(0xFF9B8B7A);
+  static const _ink = KhademColors.ink;
+  static const _gold = KhademColors.accent;
+  static const _muted = KhademColors.muted;
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +18,7 @@ class MosqueNeedsLockedCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFE8D9C3)),
+        border: Border.all(color: KhademColors.outline),
       ),
       child: Column(
         children: [
@@ -43,7 +44,7 @@ class MosqueNeedsLockedCard extends StatelessWidget {
             style: TextStyle(
               fontSize: 17,
               fontWeight: FontWeight.bold,
-              color: _brown,
+              color: _ink,
             ),
           ),
 
@@ -69,7 +70,7 @@ class MosqueNeedsLockedCard extends StatelessWidget {
                 style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
               ),
               style: FilledButton.styleFrom(
-                backgroundColor: const Color(0xFF795735),
+                backgroundColor: KhademColors.primary,
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),

@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 
+import '../../../../core/diagnostics/app_diagnostics.dart';
 import '../../../../core/storage/token_storage.dart';
 import '../../domain/entities/auth_user.dart';
 import '../../domain/repositories/auth_repository.dart';
@@ -32,8 +33,8 @@ class AuthRepositoryImpl implements AuthRepository {
     } catch (_) {
       try {
         await _remoteDataSource.logout();
-      } catch (_) {
-        // Continue local cleanup if remote logout fails.
+      } catch (error) {
+        logHandledError('Clean up an incomplete sign-in', error);
       } finally {
         await _tokenStorage.deleteToken();
       }

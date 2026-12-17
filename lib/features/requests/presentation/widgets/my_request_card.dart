@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 
 import '../../domain/entities/request_summary.dart';
 import 'request_status_badge.dart';
@@ -9,7 +10,7 @@ class MyRequestCard extends StatelessWidget {
   final RequestSummary request;
   final VoidCallback onTap;
 
-  static const darkBrown = Color(0xFF4A2A16);
+  static const ink = KhademColors.ink;
 
   String get formattedDate {
     final date = request.createdAt.toLocal();
@@ -23,7 +24,7 @@ class MyRequestCard extends StatelessWidget {
       color: Colors.white,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18),
-        side: const BorderSide(color: Color(0xFFE5D7B9)),
+        side: const BorderSide(color: KhademColors.outline),
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -39,7 +40,7 @@ class MyRequestCard extends StatelessWidget {
                     child: Text(
                       'طلب رقم #${request.id}',
                       style: const TextStyle(
-                        color: darkBrown,
+                        color: ink,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -51,7 +52,7 @@ class MyRequestCard extends StatelessWidget {
               Text(
                 request.title,
                 style: const TextStyle(
-                  color: darkBrown,
+                  color: ink,
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
                 ),
@@ -62,7 +63,7 @@ class MyRequestCard extends StatelessWidget {
                   const Icon(
                     Icons.calendar_today_outlined,
                     size: 16,
-                    color: darkBrown,
+                    color: ink,
                   ),
                   const SizedBox(width: 8),
                   Expanded(
@@ -71,8 +72,8 @@ class MyRequestCard extends StatelessWidget {
                       style: const TextStyle(color: Colors.black54),
                     ),
                   ),
-                  const Text('التفاصيل', style: TextStyle(color: darkBrown)),
-                  const Icon(Icons.chevron_left, color: darkBrown),
+                  const Text('التفاصيل', style: TextStyle(color: ink)),
+                  const Icon(Icons.chevron_left, color: ink),
                 ],
               ),
             ],

@@ -1,3 +1,5 @@
+import '../../../../../core/diagnostics/app_diagnostics.dart';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../data/repositories/mosque_needs_repository.dart';
@@ -33,7 +35,8 @@ class MosqueNeedsCubit extends Cubit<MosqueNeedsState> {
           totalPages: result.totalPages,
         ),
       );
-    } catch (_) {
+    } catch (error) {
+      logHandledError('Load mosque needs', error);
       if (isClosed || revision != _revision) return;
 
       emit(
@@ -93,7 +96,8 @@ class MosqueNeedsCubit extends Cubit<MosqueNeedsState> {
           loadMoreError: false,
         ),
       );
-    } catch (_) {
+    } catch (error) {
+      logHandledError('Load more mosque needs', error);
       if (isClosed || revision != _revision) return;
 
       emit(current.copyWith(isLoadingMore: false, loadMoreError: true));

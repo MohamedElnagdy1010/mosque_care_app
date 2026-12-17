@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mosque_care_app/core/theme/khadem_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../cubit/password_recovery_cubit.dart';
@@ -15,9 +16,9 @@ class ForgotPasswordScreen extends StatefulWidget {
 }
 
 class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
-  static const _brown = Color(0xFF4A2A16);
-  static const _gold = Color(0xFFD6A343);
-  static const _background = Color(0xFFFFF4E2);
+  static const _ink = KhademColors.ink;
+  static const _gold = KhademColors.accent;
+  static const _background = KhademColors.background;
 
   final _formKey = GlobalKey<FormState>();
 
@@ -52,7 +53,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       backgroundColor: _background,
       appBar: AppBar(
         backgroundColor: _background,
-        foregroundColor: _brown,
+        foregroundColor: _ink,
         elevation: 0,
         centerTitle: true,
         title: const Text('استعادة كلمة المرور'),
@@ -82,7 +83,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       border: Border.all(color: _gold.withValues(alpha: 0.45)),
                       boxShadow: const [
                         BoxShadow(
-                          color: Color(0x16795735),
+                          color: KhademColors.shadow,
                           blurRadius: 20,
                           offset: Offset(0, 8),
                         ),
@@ -122,7 +123,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                                 labelText: 'اسم المستخدم',
                                 prefixIcon: const Icon(
                                   Icons.person_outline,
-                                  color: _brown,
+                                  color: _ink,
                                 ),
                                 filled: true,
                                 fillColor: _background,
@@ -150,7 +151,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                           FilledButton(
                             onPressed: isLoading ? null : _submit,
                             style: FilledButton.styleFrom(
-                              backgroundColor: _brown,
+                              backgroundColor: _ink,
                               foregroundColor: Colors.white,
                               minimumSize: const Size.fromHeight(54),
                               shape: RoundedRectangleBorder(
@@ -163,7 +164,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                                     height: 23,
                                     child: CircularProgressIndicator(
                                       strokeWidth: 2,
-                                      color: _brown,
+                                      color: _ink,
                                     ),
                                   )
                                 : const Text(
@@ -187,7 +188,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                               state.message ?? '',
                               textAlign: TextAlign.center,
                               style: const TextStyle(
-                                color: _brown,
+                                color: _ink,
                                 fontSize: 15,
                                 height: 1.7,
                               ),
@@ -203,7 +204,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                           child: const Text(
                             'العودة إلى تسجيل الدخول',
                             style: TextStyle(
-                              color: _brown,
+                              color: _ink,
                               fontWeight: FontWeight.w600,
                             ),
                           ),

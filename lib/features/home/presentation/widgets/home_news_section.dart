@@ -13,7 +13,6 @@ class HomeNewsSection extends StatelessWidget {
       child: HomeNewsCard(
         title: 'أخبار الجمعية',
         description: 'تابع مشاريع العناية والصيانة في مساجد المحافظة',
-        image: 'assets/images/home/news_ac.png',
         onTap: () => AssociationLinks.open(context, AssociationLinks.news),
       ),
     );
